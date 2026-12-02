@@ -15,10 +15,10 @@ import {
 import { btnPrimary, btnSecondary, card } from "@/lib/styles";
 
 const ACCENT_BG = {
-  jade: "bg-jade-50 text-jade-700 ring-jade-200",
-  amber: "bg-honey-100 text-honey-700 ring-honey-200",
-  sky: "bg-ink-50 text-ink-700 ring-ink-100",
-  violet: "bg-violet-50 text-violet-700 ring-violet-200",
+  accent: "bg-accent-50 text-accent-700 ring-accent-200",
+  cobalt: "bg-cobalt-100 text-cobalt-700 ring-cobalt-200",
+  slate: "bg-ink-50 text-ink-700 ring-ink-100",
+  ink: "bg-ink-900 text-white ring-ink-800",
 } as const;
 
 export function generateStaticParams() {
@@ -84,7 +84,7 @@ export default async function RutaPage({
         title={ruta.titulo}
         description={ruta.resumen}
       >
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-sand-200">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300">
           <span className="rounded-full border border-white/20 px-3 py-1.5">{ruta.nivel}</span>
           <span className="rounded-full border border-white/20 px-3 py-1.5">
             {ruta.duracion}
@@ -100,7 +100,7 @@ export default async function RutaPage({
           <a
             href={`/rutas-ia/${ruta.slug}/guia`}
             download={`guia-${ruta.slug}.txt`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-jade-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-jade-300"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-accent-300"
           >
             Descargar la guía
             <Icon name="arrow" className="size-4" />
@@ -121,7 +121,7 @@ export default async function RutaPage({
               Para quién es esta ruta
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-700">{ruta.descripcion}</p>
-            <p className="mt-3 rounded-xl border border-sand-200 bg-white p-4 text-sm text-ink-700">
+            <p className="mt-3 rounded-xl border border-surface-200 bg-white p-4 text-sm text-ink-700">
               <span className="font-semibold text-ink-900">Requisitos: </span>
               {ruta.requisitos}
             </p>
@@ -135,9 +135,9 @@ export default async function RutaPage({
               {ruta.resultados.map((resultado) => (
                 <li
                   key={resultado}
-                  className="flex gap-2.5 rounded-xl border border-sand-200 bg-white p-4 text-sm text-ink-700"
+                  className="flex gap-2.5 rounded-xl border border-surface-200 bg-white p-4 text-sm text-ink-700"
                 >
-                  <Icon name="check" className="mt-0.5 size-4 shrink-0 text-jade-600" />
+                  <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-600" />
                   <span>{resultado}</span>
                 </li>
               ))}
@@ -164,7 +164,7 @@ export default async function RutaPage({
                     {modulo.titulo}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-700">{modulo.descripcion}</p>
-                  <p className="mt-3 flex items-start gap-2 text-sm font-medium text-jade-800">
+                  <p className="mt-3 flex items-start gap-2 text-sm font-medium text-accent-800">
                     <Icon name="book" className="mt-0.5 size-4 shrink-0" />
                     <span>
                       <span className="font-semibold">Entregable:</span> {modulo.entregable}
@@ -179,16 +179,16 @@ export default async function RutaPage({
             <div className="relative overflow-hidden rounded-2xl bg-ink-900 p-6 text-white sm:p-8">
               <div aria-hidden="true" className="absolute inset-0 hero-grid opacity-70" />
               <div className="relative">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-jade-200">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-200">
                   Proyecto final
                 </p>
                 <h2 id="proyecto-final" className="mt-2 font-display text-2xl font-semibold">
                   Lo que te llevas para enseñar
                 </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-200">
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
                   {ruta.proyectoFinal}
                 </p>
-                <p className="mt-4 text-xs text-sand-300">
+                <p className="mt-4 text-xs text-slate-400">
                   Al terminarlo puedes pedir revisión en el foro y presentarlo en la feria de
                   talento.
                 </p>
@@ -204,7 +204,7 @@ export default async function RutaPage({
               {ruta.herramientaClave.map((herramienta) => (
                 <li
                   key={herramienta}
-                  className="rounded-full border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700"
+                  className="rounded-full border border-surface-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700"
                 >
                   {herramienta}
                 </li>
@@ -235,7 +235,7 @@ export default async function RutaPage({
                 <dt className="text-xs font-semibold uppercase tracking-wide text-ink-500">
                   Coste
                 </dt>
-                <dd className="mt-0.5 font-semibold text-jade-800">Gratis</dd>
+                <dd className="mt-0.5 font-semibold text-accent-800">Gratis</dd>
               </div>
             </dl>
             <a
@@ -247,7 +247,7 @@ export default async function RutaPage({
             </a>
           </div>
 
-          <div className="rounded-2xl border border-sand-200 bg-sand-50 p-5">
+          <div className="rounded-2xl border border-surface-200 bg-surface-50 p-5">
             <h2 className="font-display text-base font-semibold text-ink-900">
               Cómo estudiarla
             </h2>
@@ -262,7 +262,7 @@ export default async function RutaPage({
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-sand-200 bg-white p-5">
+          <div className="rounded-2xl border border-surface-200 bg-white p-5">
             <h2 className="font-display text-base font-semibold text-ink-900">
               Otras rutas
             </h2>
@@ -271,7 +271,7 @@ export default async function RutaPage({
                 <li key={otra.slug}>
                   <Link
                     href={`/rutas-ia/${otra.slug}`}
-                    className="text-sm font-medium text-ink-800 hover:text-jade-700"
+                    className="text-sm font-medium text-ink-800 hover:text-accent-700"
                   >
                     {otra.titulo}
                   </Link>
@@ -282,7 +282,7 @@ export default async function RutaPage({
         </aside>
       </div>
 
-      <section className="border-t border-sand-200 bg-white">
+      <section className="border-t border-surface-200 bg-white">
         <div className="shell flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ${ACCENT_BG[ruta.accent]}`}>

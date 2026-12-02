@@ -12,28 +12,28 @@ const LEGAL = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-ink-950 text-sand-100">
+    <footer className="mt-24 bg-ink-950 text-slate-300">
       <div className="shell grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-semibold text-white">
-            Formación<span className="text-jade-300">&</span>cia
+            Formación<span className="text-accent-300">&</span>cia
           </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-200">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
             Comunidad tecnológica gratuita, cantera de talento junior y formación aplicada en
             IA para Valdemorillo y la Sierra Oeste de Madrid.
           </p>
-          <p className="mt-5 text-sm text-sand-200">
+          <p className="mt-5 text-sm text-slate-300">
             Escríbenos:{" "}
             <ObfuscatedEmail
               subject={CONTACT.subjectPrefix}
-              className="font-semibold text-jade-200 underline decoration-jade-500/60 underline-offset-4 hover:text-white"
+              className="font-semibold text-accent-200 underline decoration-accent-500/60 underline-offset-4 hover:text-white"
             />
           </p>
-          <p className="mt-2 text-xs text-sand-300/80">{CONTACT.responseTime}</p>
+          <p className="mt-2 text-xs text-slate-400/80">{CONTACT.responseTime}</p>
         </div>
 
         <nav aria-label="Pilares de Formación&cia">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-jade-300">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-300">
             Explora
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -41,7 +41,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sand-200 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -51,7 +51,7 @@ export function SiteFooter() {
         </nav>
 
         <nav aria-label="Ecosistema &cia">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-jade-300">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-300">
             Ecosistema
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -59,14 +59,14 @@ export function SiteFooter() {
               <li key={item.name}>
                 {item.current ? (
                   <span className="text-white" aria-current="page">
-                    {item.name} <span className="text-xs text-jade-300">· estás aquí</span>
+                    {item.name} <span className="text-xs text-accent-300">· estás aquí</span>
                   </span>
                 ) : (
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sand-200 transition-colors hover:text-white"
+                    className="text-slate-300 transition-colors hover:text-white"
                   >
                     {item.name}
                   </a>
@@ -77,7 +77,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-jade-300">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-300">
             Legal
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -85,17 +85,17 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sand-200 transition-colors hover:text-white"
+                  className="text-slate-300 transition-colors hover:text-white"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <CookieSettingsButton className="text-left text-sand-200 transition-colors hover:text-white" />
+              <CookieSettingsButton className="text-left text-slate-300 transition-colors hover:text-white" />
             </li>
           </ul>
-          <p className="mt-5 text-xs leading-relaxed text-sand-300/80">
+          <p className="mt-5 text-xs leading-relaxed text-slate-400/80">
             Sede en {SITE.locality}, {SITE.region}. Proyecto del ecosistema Web&cia ·
             Design&cia · Formación&cia.
           </p>
@@ -103,7 +103,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="shell flex flex-col gap-2 py-6 text-xs text-sand-300/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="shell flex flex-col gap-2 py-6 text-xs text-slate-400/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.legalName}. Todos los derechos reservados.
           </p>

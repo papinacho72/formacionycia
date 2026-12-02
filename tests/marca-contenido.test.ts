@@ -1,5 +1,5 @@
-import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { ALIADOS } from "@/lib/data/alianzas";
@@ -18,8 +18,17 @@ import { AREAS, MODALIDADES, MUNICIPIOS, NAV, SITE, TIPOS_OFERTA } from "@/lib/s
 
 const ROOT = process.cwd();
 
-function read(relative: string): string {
-  return readFileSync(join(ROOT, relative), "utf8");
+function read(relativePath: string): string {
+  return readFileSync(join(ROOT, relativePath), "utf8");
+}
+
+function walk(directory: string): string[] {
+  const entries = readdirSync(join(ROOT, directory), { withFileTypes: true });
+  return entries.flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return walk(path);
+    return [path];
+  });
 }
 
 describe("identidad de marca", () => {
@@ -38,11 +47,12 @@ describe("identidad de marca", () => {
     expect(SITE.description).toContain("Sierra Oeste de Madrid");
   });
 
-  it("la portada renderiza la propuesta de valor y la sinergia con Coliseum", () => {
+  it("la portada renderiza la propuesta de valor y el ecosistema propio", () => {
     const home = read("src/app/page.tsx");
     expect(home).toContain("Tu carrera tech y tu salto en IA empiezan aquí");
     expect(home).toContain("Comunidad, prácticas y formación aplicada en");
-    expect(home).toContain("Coliseum");
+    expect(home).toContain("Web&cia");
+    expect(home).toContain("Design&cia");
     expect(home).toContain("Unirme gratis a la comunidad");
   });
 
@@ -238,8 +248,9 @@ describe("comunidad y alianzas", () => {
     expect(HILOS_SEED.reduce((total, hilo) => total + hilo.respuestas.length, 0)).toBeGreaterThan(5);
   });
 
-  it("incluye a Coliseum como aliado académico", () => {
-    expect(ALIADOS.some((aliado) => aliado.nombre.includes("Coliseum"))).toBe(true);
+  it("incluye a Web&cia y Design&cia como respaldo del ecosistema", () => {
+    expect(ALIADOS.some((aliado) => aliado.nombre.includes("Web&cia"))).toBe(true);
+    expect(ALIADOS.some((aliado) => aliado.nombre.includes("Design&cia"))).toBe(true);
     expect(ALIADOS.some((aliado) => aliado.nombre.includes("Ayuntamiento de Valdemorillo"))).toBe(true);
   });
 
@@ -251,5 +262,46 @@ describe("comunidad y alianzas", () => {
       expect(testimonio.cita.length).toBeGreaterThan(60);
       expect(MUNICIPIOS).toContain(testimonio.municipio);
     }
+  });
+});
+
+describe("fase MVP · ecosistema propio", () => {
+  const sources = [
+    ...walk("src").filter((file) => file.endsWith(".ts") || file.endsWith(".tsx")),
+    ...walk("odd/tasks").filter((file) => file.endsWith(".md")),
+    "AGENTS.md",
+    "README.md",
+    "feature_list.json",
+  ];
+
+  it("no menciona marcas externas sin convenio firmado", () => {
+    const offenders = sources.filter((file) => /coliseum/i.test(readFileSync(join(ROOT, file), "utf8")));
+    expect(offenders.map((file) => relative(ROOT, join(ROOT, file)))).toEqual([]);
+  });
+
+  it("mantiene la oferta de prácticas anclada al estudio propio", () => {
+    const practica = OFERTAS.find((oferta) => oferta.tipo === "Prácticas curriculares");
+    expect(practica?.empresa).toBe("Web&cia");
+  });
+});
+
+describe("paleta Web&cia", () => {
+  const css = read("src/app/globals.css");
+
+  it("define superficies claras, navy, naranja y cobalto", () => {
+    expect(css).toContain("--color-accent-500: #f97316");
+    expect(css).toContain("--color-accent-600: #ea580c");
+    expect(css).toContain("--color-ink-900: #0f172a");
+    expect(css).toContain("--color-surface-50: #ffffff");
+    expect(css).toContain("--color-cobalt-500: #2563eb");
+  });
+
+  it("elimina los tokens verde y crema anteriores", () => {
+    const legacy = /jade-|sand-|honey-|emerald/;
+    const guard = join("tests", "marca-contenido.test.ts");
+    const offenders = [...walk("src"), ...walk("tests")]
+      .filter((file) => file !== guard)
+      .filter((file) => legacy.test(readFileSync(join(ROOT, file), "utf8")));
+    expect(offenders.map((file) => relative(ROOT, file))).toEqual([]);
   });
 });

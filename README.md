@@ -34,7 +34,7 @@ cp .env.example .env.local
 
 ## Rutas
 
-- `/` · portada, métricas, cinco pilares, sinergia Coliseum y testimonios
+- `/` · portada, métricas, cinco pilares, ecosistema Web&cia × Design&cia y testimonios
 - `/ofertas` · bolsa junior con filtros, modal de detalle y candidatura
 - `/eventos` · agenda por mes y formato con inscripción en un clic
 - `/rutas-ia` · cuatro itinerarios; `/rutas-ia/[slug]` y guía descargable

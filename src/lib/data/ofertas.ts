@@ -8,10 +8,10 @@ import type { Oferta } from "@/lib/types";
  */
 export const OFERTAS: Oferta[] = [
   {
-    id: "coliseum-practicas-fullstack-ia",
+    id: "webycia-practicas-fullstack-ia",
     titulo: "Prácticas en Desarrollo Fullstack con Agentes de IA",
-    empresa: "Coliseum Centro de Formación",
-    empresaTipo: "Centro formativo",
+    empresa: "Web&cia",
+    empresaTipo: "Estudio digital",
     municipio: "Valdemorillo",
     modalidad: "Híbrido",
     tipo: "Prácticas curriculares",
@@ -21,10 +21,10 @@ export const OFERTAS: Oferta[] = [
     incorporacion: "Enero 2027",
     compensacion: "Bolsa de prácticas 420 €/mes",
     descripcion:
-      "Acompañas al equipo docente de Coliseum en el lanzamiento de su aula digital: construyes materiales interactivos, automatizas corrección de ejercicios con agentes de IA y mantienes el portal del alumnado. Pensado para estudiantes de DAM, DAW o bootcamp que necesitan su primera práctica curricular con tutoría real.",
+      "Te incorporas al estudio de ingeniería de Web&cia en Valdemorillo para construir producto digital real: componentes React y rutas de Next.js para clientes de la Sierra Oeste, automatizaciones con agentes de IA y pipelines de contenido. Pensado para estudiantes de DAM, DAW o bootcamp que necesitan su primera práctica curricular con tutoría real y código en producción.",
     responsabilidades: [
-      "Desarrollar componentes React y rutas de Next.js para el aula digital",
-      "Integrar un agente de IA que corrige ejercicios con rúbricas del profesorado",
+      "Desarrollar componentes React y rutas de Next.js para productos de clientes",
+      "Integrar agentes de IA que automatizan tareas internas y de soporte",
       "Documentar cada entrega y participar en la revisión de código semanal",
     ],
     requisitos: [

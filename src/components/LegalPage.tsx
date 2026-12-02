@@ -21,7 +21,7 @@ export function LegalPage({
       <Breadcrumbs items={[{ name: breadcrumb }]} />
       <div className="shell py-12 sm:py-16">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-jade-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-700">
             Información legal
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-ink-900 sm:text-4xl">
@@ -33,12 +33,12 @@ export function LegalPage({
 
         <article className="prose-legal mt-8">
           {children}
-          <hr className="my-8 border-sand-200" />
+          <hr className="my-8 border-surface-200" />
           <p>
             Para cualquier duda sobre este documento puedes escribir a{" "}
             <ObfuscatedEmail
               subject="Consulta legal Formación&cia"
-              className="font-semibold text-jade-700 underline underline-offset-2"
+              className="font-semibold text-accent-700 underline underline-offset-2"
             />
             {" "}o consultar la{" "}
             <a href="/legal/privacidad">política de privacidad</a> y la{" "}

@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "linear-gradient(135deg, #04101f 0%, #071a30 45%, #0a2a46 100%)",
-          color: "#fbf8f2",
+          background: "linear-gradient(135deg, #090d16 0%, #0f172a 45%, #1e293b 100%)",
+          color: "#ffffff",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -30,8 +30,8 @@ export default function OpengraphImage() {
               width: 72,
               height: 72,
               borderRadius: 20,
-              background: "#0a7f59",
-              color: "#cdf5e3",
+              background: "#f97316",
+              color: "#0f172a",
               fontSize: 44,
               fontFamily: "Georgia, serif",
             }}
@@ -40,14 +40,14 @@ export default function OpengraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 42, fontWeight: 700, display: "flex" }}>
-              Formación<span style={{ color: "#63d9b2" }}>&amp;</span>cia
+              Formación<span style={{ color: "#f97316" }}>&amp;</span>cia
             </div>
             <div
               style={{
                 fontSize: 18,
                 letterSpacing: 6,
                 textTransform: "uppercase",
-                color: "#9dead0",
+                color: "#94a3b8",
                 fontFamily: "Helvetica, Arial, sans-serif",
               }}
             >
@@ -63,7 +63,7 @@ export default function OpengraphImage() {
           <div
             style={{
               fontSize: 26,
-              color: "#d8c9ae",
+              color: "#94a3b8",
               fontFamily: "Helvetica, Arial, sans-serif",
               maxWidth: 880,
             }}
@@ -78,7 +78,7 @@ export default function OpengraphImage() {
             gap: 14,
             fontFamily: "Helvetica, Arial, sans-serif",
             fontSize: 20,
-            color: "#cdf5e3",
+            color: "#94a3b8",
           }}
         >
           <span>Prácticas junior</span>

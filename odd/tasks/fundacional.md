@@ -50,7 +50,7 @@ Estado: implementación completa, puertas de calidad en ejecución.
 > como **comunidad tecnológica gratuita, cantera de talento junior, hub de eventos locales y
 > plataforma de formación aplicada en IA** para **Valdemorillo y toda la Sierra Oeste de Madrid**
 > (inspirada en el espíritu cercano y práctico de Primer Commit, pero anclada en la Sierra Oeste
-> y en la alianza con centros formativos locales como Coliseum y pymes de la zona).
+> y en el respaldo técnico del ecosistema Web&cia · Design&cia y las pymes de la zona).
 >
 > 1. **Entorno Fast & Furious & Gobernanza del Repositorio (obligatorio):** `AGENTS.md`
 >    (≤ 8.600 bytes) con reglas editoriales, marca, arquitectura, flujo y puertas de calidad;
@@ -76,10 +76,10 @@ Estado: implementación completa, puertas de calidad en ejecución.
 
 ### L2 · Decisiones de implementación
 
-- Tailwind v4 con `@theme` y tokens `ink/jade/honey/sand`; tipografía serif de sistema para
-  titulares (sin dependencia de red en build).
+- Tailwind v4 con `@theme` y tokens `ink/accent/cobalt/surface`; tipografía serif de sistema
+  para titulares (sin dependencia de red en build).
 - Datos de demostración tipados en `src/lib/data/*`; 12 ofertas, 9 eventos, 4 rutas, 6 hilos,
-  8 aliados. Empresas ficticias salvo referencias públicas (Coliseum, ayuntamientos).
+  8 aliados. Empresas ficticias salvo referencias públicas (Web&cia, Design&cia, ayuntamientos).
 - Persistencia: Supabase si hay credenciales; si no, memoria de proceso para el foro y cola de
   formularios. Documentado en AGENTS.md y en la portada de la comunidad.
 - CMP propio sin dependencias: consentimiento versionado (`fyc-consent`), bloqueo previo total

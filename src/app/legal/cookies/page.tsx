@@ -75,7 +75,7 @@ export default function CookiesPage() {
       </p>
       <p>
         Puedes revisar o retirar tu consentimiento en cualquier momento desde{" "}
-        <CookieSettingsButton className="font-semibold text-jade-700 underline underline-offset-2" />
+        <CookieSettingsButton className="font-semibold text-accent-700 underline underline-offset-2" />
         {" "}en el pie de página, o borrando los datos del sitio en tu navegador.
       </p>
 

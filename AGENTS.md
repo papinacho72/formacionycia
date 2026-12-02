@@ -9,13 +9,13 @@ Operational contract for agents working in this repository. Read it before writi
 - Tagline: “Tu carrera tech y tu salto en IA empiezan aquí · Comunidad, prácticas y formación aplicada en Valdemorillo y la Sierra Oeste de Madrid”.
 - Voice: warm, direct, local, senior-mentor. Spanish (es-ES) for UI, docs for end users and editorial content. No hype, no invented metrics, no promises of employment.
 - Technical artifacts (code, identifiers, commit subjects, comments) are English unless a file is user-facing copy.
-- Palette: deep ink blue (`ink-*`), jade/emerald accent (`jade-*`), warm honey (`honey-*`), paper (`sand-*`). Display type is serif; body is sans. No decorative noise.
+- Palette (Web&cia brand system): slate ink for type (`ink-*`: `#0F172A` headings, `#475569` body), pure white and technical grey surfaces (`surface-*`: `#FFFFFF`, `#F8FAFC`, `#F1F5F9`, borders `#E2E8F0`), vibrant orange primary action (`accent-*`: `#F97316`, hover `#EA580C`) and cobalt secondary accent (`cobalt-*`: `#2563EB` with slate `#334155`). Orange buttons use `ink-950` text for AA (7.4:1); never white text on `accent-500/600`. No green, no cream. Display type is serif; body is sans.
 
 ## 2. Product map
 
 | Pillar | Route | Purpose |
 | --- | --- | --- |
-| Portada | `/` | Value proposition, metrics, 5 pillars, Coliseum synergy, stories |
+| Portada | `/` | Value proposition, metrics, 5 pillars, Web&cia × Design&cia ecosystem block, stories |
 | 1. Bolsa | `/ofertas` | Filter by municipio, modalidad, tipo, área; detail modal; application API |
 | 2. Agenda | `/eventos` | Agenda by month/format; one-click registration API |
 | 3. Rutas IA | `/rutas-ia`, `/rutas-ia/[slug]` | Four itineraries + downloadable text guide `/rutas-ia/[slug]/guia` |
@@ -82,6 +82,7 @@ npm run build
 ## 6. Content and data rules
 
 - Seed data is fictional except public institutions/partners explicitly cited; never attach invented quotes to real people.
+- MVP rule: no external brand or centre is named without a signed agreement. Ecosystem messaging uses Web&cia and Design&cia only; alliances with local centres stay open and unclaimed.
 - Dates are ISO `YYYY-MM-DD`; render with `src/lib/format.ts` (`Europe/Madrid`).
 - Adding an offer/event/route requires: type-safe data, unique `id`/`slug`, tests, and sitemap entry when it creates a route.
 - All user-facing strings in Spanish, neutral register; UI labels short and action-oriented.

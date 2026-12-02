@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Comunidad tech, prácticas junior y formación aplicada en IA en Valdemorillo y la Sierra Oeste de Madrid.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fbf8f2",
-    theme_color: "#071a30",
+    background_color: "#ffffff",
+    theme_color: "#0f172a",
     lang: "es-ES",
     icons: [
       {

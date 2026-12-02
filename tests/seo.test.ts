@@ -117,7 +117,8 @@ describe("GEO · llms.txt", () => {
     expect(llms).toContain("# Formación&cia");
     expect(llms).toContain("Valdemorillo");
     expect(llms).toContain("Sierra Oeste de Madrid");
-    expect(llms).toContain("Coliseum");
+    expect(llms).toContain("Web&cia");
+    expect(llms).not.toContain("Coliseum");
     expect(llms).toContain("gratuito");
   });
 

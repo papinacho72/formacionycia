@@ -37,7 +37,7 @@ export default function ComunidadPage() {
         title="Un tablón donde las preguntas se responden de verdad"
         description="Presentaciones, dudas de código e IA, revisión honesta de portfolio y equipos para proyectos de la Sierra Oeste. Sin cuotas, sin spam y sin respuestas de «depende»."
       >
-        <ul className="flex flex-wrap gap-2 text-xs font-medium text-sand-200">
+        <ul className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <li className="rounded-full border border-white/20 px-3 py-1.5">
             {HILOS_SEED.length} hilos abiertos
           </li>
@@ -52,7 +52,7 @@ export default function ComunidadPage() {
 
       <ComunidadBoard hilosIniciales={HILOS_SEED} categorias={CATEGORIAS} />
 
-      <section className="border-t border-sand-200 bg-white" aria-labelledby="normas-titulo">
+      <section className="border-t border-surface-200 bg-white" aria-labelledby="normas-titulo">
         <div className="shell py-14 sm:py-16">
           <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
@@ -85,8 +85,8 @@ export default function ComunidadPage() {
                     "No se permite reclutamiento masivo, cursos de pago encubiertos ni datos de terceros.",
                 },
               ].map((norma, index) => (
-                <li key={norma.titulo} className="rounded-2xl border border-sand-200 bg-sand-50 p-5">
-                  <span className="font-display text-sm font-semibold text-jade-700">
+                <li key={norma.titulo} className="rounded-2xl border border-surface-200 bg-surface-50 p-5">
+                  <span className="font-display text-sm font-semibold text-accent-700">
                     0{index + 1}
                   </span>
                   <h3 className="mt-2 font-display text-base font-semibold text-ink-900">

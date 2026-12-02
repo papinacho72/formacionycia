@@ -13,7 +13,7 @@ export const SITE = {
   description:
     "Comunidad tecnológica gratuita, cantera de talento junior, hub de eventos locales y plataforma de formación aplicada en IA en Valdemorillo y toda la Sierra Oeste de Madrid.",
   longDescription:
-    "Formación&cia conecta a estudiantes, personas en reconversión profesional y pymes de la Sierra Oeste de Madrid con prácticas reales, eventos gratuitos, itinerarios de IA aplicada y una comunidad que responde. Tercer pilar del ecosistema Web&cia · Design&cia · Formación&cia y aliado académico de centros como Coliseum.",
+    "Formación&cia conecta a estudiantes, personas en reconversión profesional y pymes de la Sierra Oeste de Madrid con prácticas reales, eventos gratuitos, itinerarios de IA aplicada y una comunidad que responde. Tercer pilar del ecosistema Web&cia · Design&cia · Formación&cia, con la ingeniería de producto de Web&cia y el diseño UX/UI de Design&cia como respaldo técnico en Valdemorillo.",
   email: "hola@formacionycia.com",
   locality: "Valdemorillo",
   region: "Comunidad de Madrid",

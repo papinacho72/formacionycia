@@ -22,9 +22,9 @@ import { formatFecha } from "@/lib/format";
 import { buildFaqJsonLd, buildJsonLdGraph } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import {
-  badgeAmber,
-  badgeJade,
-  badgeSky,
+  badgeCobalt,
+  badgeAccent,
+  badgeSlate,
   btnGhostOnDark,
   btnPrimary,
   btnPrimaryOnDark,
@@ -105,7 +105,7 @@ const PILARES: Pilar[] = [
     titulo: "Empresas, Centros Formativos & FUNDAE",
     href: "/empresas-alianzas",
     descripcion:
-      "Convenios con centros como Coliseum y pymes de la Sierra Oeste. Talento junior validado y formación corporativa bonificable.",
+      "Alianzas abiertas con centros de FP, academias y pymes de la Sierra Oeste, respaldadas por la ingeniería de Web&cia y el diseño de Design&cia. Talento junior validado y formación corporativa bonificable.",
     puntos: [
       "Convenio de prácticas sin coste",
       "Preselección de tres perfiles por vacante",
@@ -128,14 +128,14 @@ export default function HomePage() {
         <div aria-hidden="true" className="absolute inset-0 hero-grid" />
         <div className="shell relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.16fr_0.84fr] lg:items-center">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-jade-200">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-jade-300" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-200">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent-300" />
               Comunidad tech gratuita · Sierra Oeste de Madrid
             </p>
             <h1 className="mt-6 max-w-3xl font-display text-[2.6rem] font-semibold leading-[1.03] tracking-tight sm:text-6xl">
               Tu carrera tech y tu salto en IA empiezan aquí
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-sand-200">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
               Comunidad, prácticas y formación aplicada en{" "}
               <strong className="font-semibold text-white">Valdemorillo</strong> y la{" "}
               <strong className="font-semibold text-white">Sierra Oeste de Madrid</strong>.
@@ -149,14 +149,14 @@ export default function HomePage() {
                 Ver ofertas junior
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-sand-200">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-slate-300">
               {[
                 "Gratis para siempre",
                 "Sin experiencia previa",
                 "6 municipios y remoto",
               ].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
-                  <Icon name="check" className="size-4 text-jade-300" />
+                  <Icon name="check" className="size-4 text-accent-300" />
                   {item}
                 </li>
               ))}
@@ -169,23 +169,23 @@ export default function HomePage() {
               className="relative rounded-3xl border border-white/15 bg-white/[0.06] p-6 shadow-float backdrop-blur-sm sm:p-7"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-jade-200">
+                <span className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-200">
                   Próximo encuentro
                 </span>
-                <span className="rounded-full bg-jade-400/15 px-2.5 py-1 text-[0.68rem] font-semibold text-jade-200 ring-1 ring-jade-400/30">
+                <span className="rounded-full bg-accent-400/15 px-2.5 py-1 text-[0.68rem] font-semibold text-accent-200 ring-1 ring-accent-400/30">
                   Gratis
                 </span>
               </div>
-              <p className="mt-4 text-sm text-sand-200">
+              <p className="mt-4 text-sm text-slate-300">
                 {formatFecha(proximoEvento.fecha)} · {proximoEvento.hora} h
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold leading-snug text-white">
                 {proximoEvento.titulo}
               </h2>
-              <p className="mt-2 text-sm text-sand-200">
+              <p className="mt-2 text-sm text-slate-300">
                 {proximoEvento.lugar} · {proximoEvento.municipio}
               </p>
-              <div className="mt-5 flex items-center gap-2 text-xs text-jade-200">
+              <div className="mt-5 flex items-center gap-2 text-xs text-accent-200">
                 <Icon name="users" className="size-4" />
                 <span>
                   {proximoEvento.plazasLibres} plazas libres de {proximoEvento.plazas}
@@ -193,12 +193,12 @@ export default function HomePage() {
               </div>
               <Link
                 href={`/eventos#${proximoEvento.id}`}
-                className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-sand-100"
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-surface-100"
               >
                 Reservar mi plaza
                 <Icon name="arrow" className="size-4" />
               </Link>
-              <p className="mt-3 text-center text-[0.68rem] text-sand-300">
+              <p className="mt-3 text-center text-[0.68rem] text-slate-400">
                 Inscripción en un clic, sin cuenta.
               </p>
             </aside>
@@ -227,7 +227,7 @@ export default function HomePage() {
           {PILARES.map((pilar) => (
             <li key={pilar.numero} className={`${card} card-hover flex flex-col p-6`}>
               <div className="flex items-center justify-between">
-                <span className="grid size-11 place-items-center rounded-xl bg-jade-50 text-jade-700 ring-1 ring-jade-200">
+                <span className="grid size-11 place-items-center rounded-xl bg-accent-50 text-accent-700 ring-1 ring-accent-200">
                   <Icon name={pilar.icono} className="size-5" />
                 </span>
                 <span aria-hidden="true" className="font-display text-sm font-semibold text-ink-500">
@@ -241,14 +241,14 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2 text-sm text-ink-700">
                 {pilar.puntos.map((punto) => (
                   <li key={punto} className="flex items-start gap-2">
-                    <Icon name="check" className="mt-0.5 size-4 shrink-0 text-jade-600" />
+                    <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-600" />
                     <span>{punto}</span>
                   </li>
                 ))}
               </ul>
               <Link
                 href={pilar.href}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-jade-700 hover:text-jade-800"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800"
               >
                 Explorar
                 <span className="sr-only"> {pilar.titulo}</span>
@@ -260,19 +260,19 @@ export default function HomePage() {
           <li className="relative overflow-hidden rounded-2xl bg-ink-900 p-6 text-white shadow-card">
             <div aria-hidden="true" className="absolute inset-0 hero-grid opacity-70" />
             <div className="relative flex h-full flex-col">
-              <span className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-jade-200">
+              <span className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-200">
                 Empieza hoy
               </span>
               <p className="mt-3 font-display text-2xl font-semibold leading-snug">
                 ¿No sabes por dónde entrar?
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-sand-200">
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 Elige una ruta de cero, apúntate al próximo meetup y publica tu primer proyecto.
                 En cuatro semanas tienes algo que enseñar.
               </p>
               <Link
                 href="/rutas-ia"
-                className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-sm font-semibold text-jade-200 hover:text-white"
+                className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-sm font-semibold text-accent-200 hover:text-white"
               >
                 Ver rutas de cero
                 <Icon name="arrow" className="size-4" />
@@ -282,29 +282,33 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="border-y border-sand-200 bg-white" aria-labelledby="sinergia-titulo">
+      <section className="border-y border-surface-200 bg-white" aria-labelledby="sinergia-titulo">
         <div className="shell grid gap-8 py-16 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="relative overflow-hidden rounded-3xl bg-ink-900 p-8 text-white">
             <div aria-hidden="true" className="absolute inset-0 hero-grid opacity-70" />
             <div className="relative">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-jade-200">
-                Sinergia académica y empresas
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-200">
+                Ecosistema Web&cia · Design&cia · Formación&cia
               </p>
-              <p className="mt-4 font-display text-3xl font-semibold leading-tight">
-                Coliseum <span className="text-jade-300">×</span> Formación&cia
+              <p className="mt-4 font-display text-2xl font-semibold leading-tight">
+                Web&cia <span className="text-accent-300">×</span> Design&cia{" "}
+                <span className="text-accent-300">×</span> Formación&cia
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-sand-200">
-                El aula aporta rigor pedagógico; la comunidad aporta contexto real. Juntas
-                convierten un temario en una persona contratable.
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                Ingeniería de IA, producto digital y diseño UX/UI desde nuestros estudios en
+                Valdemorillo. Proyectos reales que se convierten en el primer portfolio de la
+                comunidad.
               </p>
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 text-sm">
+              <dl className="mt-6 grid gap-4 border-t border-white/15 pt-5 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-sand-300">Alumnado en prácticas</dt>
-                  <dd className="mt-1 font-display text-2xl font-semibold text-white">34</dd>
+                  <dt className="text-slate-400">Ingeniería y producto</dt>
+                  <dd className="mt-1 font-display text-lg font-semibold text-white">Web&cia</dd>
                 </div>
                 <div>
-                  <dt className="text-sand-300">Convenios activos</dt>
-                  <dd className="mt-1 font-display text-2xl font-semibold text-white">12</dd>
+                  <dt className="text-slate-400">Diseño y experiencia</dt>
+                  <dd className="mt-1 font-display text-lg font-semibold text-white">
+                    Design&cia
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -318,9 +322,10 @@ export default function HomePage() {
               Del aula a la empresa, sin salir de la Sierra Oeste
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-700">
-              Trabajamos con centros formativos locales como Coliseum y con pymes que necesitan
-              talento pero no pueden competir con las grandes consultoras de Madrid. Nuestro
-              papel es hacer de puente, con criterio y sin promesas infladas.
+              Nuestra red está abierta a centros de FP, academias y pymes de la Sierra Oeste, con
+              la ingeniería de Web&cia y el diseño de Design&cia detrás. Hacemos de puente entre el
+              aula y proyectos reales de producto digital e IA, con criterio y sin promesas
+              infladas.
             </p>
             <ul className="mt-6 space-y-4">
               {[
@@ -341,7 +346,7 @@ export default function HomePage() {
                 },
               ].map((item) => (
                 <li key={item.titulo} className="flex gap-3">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-jade-50 text-jade-700 ring-1 ring-jade-200">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent-50 text-accent-700 ring-1 ring-accent-200">
                     <Icon name="check" className="size-3.5" />
                   </span>
                   <div>
@@ -382,7 +387,7 @@ export default function HomePage() {
             <li key={evento.id} className={`${card} card-hover flex flex-col`}>
               <div className="flex items-start gap-4 p-6">
                 <div className="flex w-14 shrink-0 flex-col items-center rounded-xl bg-ink-900 py-2.5 text-white">
-                  <span className="text-[0.6rem] font-semibold uppercase tracking-widest text-jade-200">
+                  <span className="text-[0.6rem] font-semibold uppercase tracking-widest text-accent-200">
                     {new Intl.DateTimeFormat("es-ES", { month: "short", timeZone: "Europe/Madrid" })
                       .format(new Date(`${evento.fecha}T12:00:00+01:00`))
                       .replace(".", "")}
@@ -392,25 +397,25 @@ export default function HomePage() {
                   </span>
                 </div>
                 <div>
-                  <span className={badgeSky}>{evento.tipo}</span>
+                  <span className={badgeSlate}>{evento.tipo}</span>
                   <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink-900">
                     {evento.titulo}
                   </h3>
                 </div>
               </div>
-              <div className="mt-auto space-y-2 border-t border-sand-100 px-6 py-4 text-xs text-ink-600">
+              <div className="mt-auto space-y-2 border-t border-surface-100 px-6 py-4 text-xs text-ink-600">
                 <p className="inline-flex items-center gap-1.5">
-                  <Icon name="pin" className="size-3.5 text-jade-600" />
+                  <Icon name="pin" className="size-3.5 text-accent-600" />
                   {evento.municipio} · {evento.formato}
                 </p>
                 <p className="inline-flex items-center gap-1.5">
-                  <Icon name="clock" className="size-3.5 text-jade-600" />
+                  <Icon name="clock" className="size-3.5 text-accent-600" />
                   {evento.hora} h · {evento.duracion}
                 </p>
               </div>
               <Link
                 href={`/eventos#${evento.id}`}
-                className="flex items-center justify-between border-t border-sand-100 px-6 py-3.5 text-sm font-semibold text-jade-700 hover:bg-jade-50/60"
+                className="flex items-center justify-between border-t border-surface-100 px-6 py-3.5 text-sm font-semibold text-accent-700 hover:bg-accent-50/60"
               >
                 Apuntarme
                 <Icon name="arrow" className="size-4" />
@@ -420,7 +425,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="border-y border-sand-200 bg-sand-100/60" aria-labelledby="rutas-titulo">
+      <section className="border-y border-surface-200 bg-surface-100/60" aria-labelledby="rutas-titulo">
         <div className="shell py-16 sm:py-24">
           <SectionHeading
             eyebrow="Rutas formativas"
@@ -439,7 +444,7 @@ export default function HomePage() {
             {RUTAS.map((ruta) => (
               <li key={ruta.slug} className={`${card} card-hover p-6`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={badgeJade}>{ruta.area}</span>
+                  <span className={badgeAccent}>{ruta.area}</span>
                   <span className="text-xs font-medium text-ink-600">{ruta.nivel}</span>
                 </div>
                 <h3 className="mt-3 font-display text-xl font-semibold text-ink-900">
@@ -451,7 +456,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   href={`/rutas-ia/${ruta.slug}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-jade-700 hover:text-jade-800"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800"
                 >
                   Ver la guía
                   <span className="sr-only"> de {ruta.titulo}</span>
@@ -482,11 +487,11 @@ export default function HomePage() {
             <li key={oferta.id} className={`${card} overflow-hidden`}>
               <Link
                 href={`/ofertas#${oferta.id}`}
-                className="flex flex-col gap-4 p-6 transition-colors hover:bg-jade-50/40 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 p-6 transition-colors hover:bg-accent-50/40 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={badgeAmber}>{oferta.tipo}</span>
+                    <span className={badgeCobalt}>{oferta.tipo}</span>
                     <span className="text-xs font-medium text-ink-600">
                       {oferta.municipio} · {oferta.modalidad}
                     </span>
@@ -499,7 +504,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                  <span className="text-sm font-semibold text-jade-700">
+                  <span className="text-sm font-semibold text-accent-700">
                     {oferta.compensacion}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-600">
@@ -513,7 +518,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="border-y border-sand-200 bg-white" aria-labelledby="historias-titulo">
+      <section className="border-y border-surface-200 bg-white" aria-labelledby="historias-titulo">
         <div className="shell py-16 sm:py-24">
           <SectionHeading
             eyebrow="Historias de primeros pasos"

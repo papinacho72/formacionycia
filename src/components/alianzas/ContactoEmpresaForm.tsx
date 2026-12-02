@@ -60,10 +60,10 @@ export function ContactoEmpresaForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-jade-200 bg-jade-50 p-6">
-        <h3 className="font-display text-lg font-semibold text-jade-800">Solicitud recibida</h3>
-        <p className="mt-2 text-sm leading-relaxed text-jade-800">{message}</p>
-        <p className="mt-2 text-sm text-jade-800">
+      <div role="status" className="rounded-2xl border border-accent-200 bg-accent-50 p-6">
+        <h3 className="font-display text-lg font-semibold text-accent-800">Solicitud recibida</h3>
+        <p className="mt-2 text-sm leading-relaxed text-accent-800">{message}</p>
+        <p className="mt-2 text-sm text-accent-800">
           Si prefieres escribir directamente, usa el correo del pie de página.
         </p>
       </div>
@@ -220,7 +220,7 @@ export function ContactoEmpresaForm() {
             onChange={(event) =>
               setValues((current) => ({ ...current, privacidad: event.target.checked }))
             }
-            className="mt-0.5 size-4 shrink-0 accent-jade-600"
+            className="mt-0.5 size-4 shrink-0 accent-accent-600"
             required
             aria-invalid={Boolean(errors.privacidad)}
           />
@@ -230,7 +230,7 @@ export function ContactoEmpresaForm() {
               href="/legal/privacidad"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-jade-700 underline underline-offset-2"
+              className="font-semibold text-accent-700 underline underline-offset-2"
             >
               política de privacidad
             </a>{" "}

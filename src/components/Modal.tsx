@@ -96,7 +96,7 @@ export function Modal({ open, onClose, labelledBy, children, size = "lg" }: Moda
           onClick={onClose}
           data-autofocus
           aria-label="Cerrar ventana"
-          className="absolute right-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full border border-sand-200 bg-white/95 text-ink-700 shadow-sm transition-colors hover:bg-sand-100"
+          className="absolute right-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full border border-surface-200 bg-white/95 text-ink-700 shadow-sm transition-colors hover:bg-surface-100"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />

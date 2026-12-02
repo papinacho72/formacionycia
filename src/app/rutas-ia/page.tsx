@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, CtaBand, PageHero, SectionHeading } from "@/components/sections";
 import { RUTAS } from "@/lib/data/rutas";
 import { buildBreadcrumbJsonLd, buildJsonLdGraph, buildPageSocial } from "@/lib/seo";
-import { badgeAmber, badgeJade, badgeSky, badgeViolet, btnPrimary, btnSecondary, card } from "@/lib/styles";
+import { badgeAccent, badgeCobalt, badgeInk, badgeSlate, btnPrimary, btnSecondary, card } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Rutas formativas y recursos de IA aplicada",
@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 };
 
 const BADGES = {
-  jade: badgeJade,
-  amber: badgeAmber,
-  sky: badgeSky,
-  violet: badgeViolet,
+  accent: badgeAccent,
+  cobalt: badgeCobalt,
+  slate: badgeSlate,
+  ink: badgeInk,
 } as const;
 
 const METODO = [
@@ -80,7 +80,7 @@ export default function RutasPage() {
         title="Cuatro rutas para pasar de la curiosidad al proyecto real"
         description="Itinerarios estructurados con módulos, entregables y proyecto final, pensados con rigor pedagógico y contexto de la Sierra Oeste. Cada ruta incluye una guía legible y descargable para empezar desde cero."
       >
-        <div className="flex flex-wrap gap-2 text-xs font-medium text-sand-200">
+        <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <span className="rounded-full border border-white/20 px-3 py-1.5">4 rutas · 260 h</span>
           <span className="rounded-full border border-white/20 px-3 py-1.5">Guías gratuitas</span>
           <span className="rounded-full border border-white/20 px-3 py-1.5">
@@ -109,7 +109,7 @@ export default function RutasPage() {
               <ul className="mt-4 space-y-2 text-sm text-ink-700">
                 {ruta.resultados.slice(0, 3).map((resultado) => (
                   <li key={resultado} className="flex items-start gap-2">
-                    <Icon name="check" className="mt-0.5 size-4 shrink-0 text-jade-600" />
+                    <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-600" />
                     <span>{resultado}</span>
                   </li>
                 ))}
@@ -138,7 +138,7 @@ export default function RutasPage() {
         </ul>
       </section>
 
-      <section className="border-y border-sand-200 bg-white" aria-labelledby="metodo">
+      <section className="border-y border-surface-200 bg-white" aria-labelledby="metodo">
         <div className="shell py-16 sm:py-20">
           <SectionHeading
             eyebrow="Cómo aprovechar una ruta"
@@ -150,8 +150,8 @@ export default function RutasPage() {
           </h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {METODO.map((paso, index) => (
-              <li key={paso.titulo} className="rounded-2xl border border-sand-200 bg-sand-50 p-5">
-                <span className="font-display text-sm font-semibold text-jade-700">
+              <li key={paso.titulo} className="rounded-2xl border border-surface-200 bg-surface-50 p-5">
+                <span className="font-display text-sm font-semibold text-accent-700">
                   0{index + 1}
                 </span>
                 <h3 className="mt-2 font-display text-lg font-semibold text-ink-900">

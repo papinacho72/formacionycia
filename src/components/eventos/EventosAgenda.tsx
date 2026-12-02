@@ -8,9 +8,9 @@ import { formatFecha, formatMes } from "@/lib/format";
 import { navigateHash, useHash } from "@/lib/hash-store";
 import { MUNICIPIOS } from "@/lib/site";
 import {
-  badgeAmber,
-  badgeJade,
-  badgeSky,
+  badgeCobalt,
+  badgeAccent,
+  badgeSlate,
   btnPrimary,
   btnSmall,
   card,
@@ -140,7 +140,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                 className={`min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   formato === option
                     ? "border-ink-900 bg-ink-900 text-white"
-                    : "border-sand-300 bg-white text-ink-700 hover:border-jade-400 hover:text-jade-700"
+                    : "border-surface-300 bg-white text-ink-700 hover:border-accent-400 hover:text-accent-700"
                 }`}
               >
                 {option === "Todos" ? "Todos los formatos" : option}
@@ -155,7 +155,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
       </div>
 
       {filtrados.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-sand-300 bg-white p-10 text-center">
+        <div className="mt-8 rounded-2xl border border-dashed border-surface-300 bg-white p-10 text-center">
           <p className="font-display text-xl font-semibold text-ink-900">
             Aún no hay encuentros de este formato
           </p>
@@ -175,7 +175,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                 className="flex items-center gap-3 font-display text-xl font-semibold text-ink-900"
               >
                 {formatMes(lista[0]!.fecha)} {lista[0]!.fecha.slice(0, 4)}
-                <span className="h-px flex-1 bg-sand-200" aria-hidden="true" />
+                <span className="h-px flex-1 bg-surface-200" aria-hidden="true" />
               </h2>
               <ul className="mt-4 space-y-4">
                 {lista.map((evento, index) => (
@@ -187,7 +187,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                         <span className="font-display text-3xl font-semibold leading-none text-ink-900">
                           {evento.fecha.slice(8, 10)}
                         </span>
-                        <span className="text-xs font-semibold uppercase tracking-widest text-jade-700">
+                        <span className="text-xs font-semibold uppercase tracking-widest text-accent-700">
                           {formatMes(evento.fecha).slice(0, 3)}
                         </span>
                         <span className="text-xs text-ink-600">{evento.hora} h</span>
@@ -195,10 +195,10 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={badgeSky}>{evento.tipo}</span>
-                          <span className={badgeJade}>{evento.formato}</span>
+                          <span className={badgeSlate}>{evento.tipo}</span>
+                          <span className={badgeAccent}>{evento.formato}</span>
                           {key === grupos[0]?.[0] && index === 0 ? (
-                            <span className={badgeAmber}>Próximo</span>
+                            <span className={badgeCobalt}>Próximo</span>
                           ) : null}
                         </div>
                         <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink-900">
@@ -209,11 +209,11 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                         </p>
                         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-600">
                           <span className="inline-flex items-center gap-1.5">
-                            <Icon name="pin" className="size-3.5 text-jade-600" />
+                            <Icon name="pin" className="size-3.5 text-accent-600" />
                             {evento.lugar}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <Icon name="users" className="size-3.5 text-jade-600" />
+                            <Icon name="users" className="size-3.5 text-accent-600" />
                             {evento.plazasLibres} de {evento.plazas} plazas
                           </span>
                         </p>
@@ -243,10 +243,10 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
       <Modal open={Boolean(selected)} onClose={closeEvento} labelledBy="evento-titulo">
         {selected ? (
           <div className="max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl">
-            <div className="border-b border-sand-200 bg-sand-50 p-6 pr-16 sm:p-8">
+            <div className="border-b border-surface-200 bg-surface-50 p-6 pr-16 sm:p-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className={badgeSky}>{selected.tipo}</span>
-                <span className={badgeJade}>{selected.formato}</span>
+                <span className={badgeSlate}>{selected.tipo}</span>
+                <span className={badgeAccent}>{selected.formato}</span>
                 <span className="text-xs font-medium text-ink-600">{selected.nivel}</span>
               </div>
               <h2
@@ -263,7 +263,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
             <div className="space-y-6 p-6 sm:p-8">
               <p className="text-sm leading-relaxed text-ink-700">{selected.descripcion}</p>
 
-              <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-sand-200 bg-white p-4 text-sm">
+              <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-surface-200 bg-white p-4 text-sm">
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wide text-ink-500">
                     Lugar
@@ -288,7 +288,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                   <dt className="text-xs font-semibold uppercase tracking-wide text-ink-500">
                     Precio
                   </dt>
-                  <dd className="mt-1 font-semibold text-jade-800">{selected.precio}</dd>
+                  <dd className="mt-1 font-semibold text-accent-800">{selected.precio}</dd>
                 </div>
               </dl>
 
@@ -299,7 +299,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                 <ol className="mt-2 space-y-2 text-sm text-ink-700">
                   {selected.programa.map((item) => (
                     <li key={item} className="flex gap-2">
-                      <Icon name="check" className="mt-0.5 size-4 shrink-0 text-jade-600" />
+                      <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-600" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -315,7 +315,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
 
               <section
                 aria-labelledby="inscripcion-titulo"
-                className="rounded-2xl border border-sand-200 bg-sand-50 p-5 sm:p-6"
+                className="rounded-2xl border border-surface-200 bg-surface-50 p-5 sm:p-6"
               >
                 <h3
                   id="inscripcion-titulo"
@@ -328,9 +328,9 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                 </p>
 
                 {status === "success" ? (
-                  <div role="status" className="mt-4 rounded-xl border border-jade-200 bg-jade-50 p-4">
-                    <p className="font-semibold text-jade-800">¡Plaza reservada!</p>
-                    <p className="mt-1 text-sm text-jade-800">{message}</p>
+                  <div role="status" className="mt-4 rounded-xl border border-accent-200 bg-accent-50 p-4">
+                    <p className="font-semibold text-accent-800">¡Plaza reservada!</p>
+                    <p className="mt-1 text-sm text-accent-800">{message}</p>
                   </div>
                 ) : (
                   <form onSubmit={onSubmit} noValidate className="mt-4 space-y-4">
@@ -443,7 +443,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                             }))
                           }
                           aria-invalid={Boolean(errors.privacidad)}
-                          className="mt-0.5 size-4 shrink-0 accent-jade-600"
+                          className="mt-0.5 size-4 shrink-0 accent-accent-600"
                         />
                         <span>
                           Acepto la{" "}
@@ -451,7 +451,7 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                             href="/legal/privacidad"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-jade-700 underline underline-offset-2"
+                            className="font-semibold text-accent-700 underline underline-offset-2"
                           >
                             política de privacidad
                           </a>

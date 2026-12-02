@@ -77,12 +77,12 @@ export function CandidaturaForm({ oferta }: Props) {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-jade-200 bg-jade-50 p-6" role="status">
-        <h3 className="font-display text-lg font-semibold text-jade-800">
+      <div className="rounded-2xl border border-accent-200 bg-accent-50 p-6" role="status">
+        <h3 className="font-display text-lg font-semibold text-accent-800">
           Candidatura enviada
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-jade-800">{serverMessage}</p>
-        <p className="mt-2 text-sm text-jade-800">
+        <p className="mt-2 text-sm leading-relaxed text-accent-800">{serverMessage}</p>
+        <p className="mt-2 text-sm text-accent-800">
           Te responderemos en menos de 48 horas laborables. Puedes cerrar esta ventana.
         </p>
       </div>
@@ -242,13 +242,13 @@ export function CandidaturaForm({ oferta }: Props) {
             }
             aria-invalid={Boolean(errors.privacidad)}
             aria-describedby={errors.privacidad ? "cand-privacidad-error" : undefined}
-            className="mt-0.5 size-4 shrink-0 accent-jade-600"
+            className="mt-0.5 size-4 shrink-0 accent-accent-600"
           />
           <span>
             He leído y acepto la{" "}
             <a
               href="/legal/privacidad"
-              className="font-semibold text-jade-700 underline underline-offset-2"
+              className="font-semibold text-accent-700 underline underline-offset-2"
               target="_blank"
               rel="noopener noreferrer"
             >

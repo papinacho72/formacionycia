@@ -68,12 +68,12 @@ export function CookieConsent() {
       <section
         aria-labelledby="cmp-title"
         aria-describedby="cmp-desc"
-        className="pointer-events-auto mx-auto w-full max-w-3xl rounded-2xl border border-sand-200 bg-white/98 p-5 shadow-float backdrop-blur sm:p-6"
+        className="pointer-events-auto mx-auto w-full max-w-3xl rounded-2xl border border-surface-200 bg-white/98 p-5 shadow-float backdrop-blur sm:p-6"
       >
         <div className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-jade-50 text-jade-700 ring-1 ring-jade-200"
+            className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-700 ring-1 ring-accent-200"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" />
@@ -88,7 +88,7 @@ export function CookieConsent() {
               Usamos almacenamiento esencial para que la web funcione. La analítica y las
               preferencias solo se activan si las aceptas. Nada no esencial se carga antes de
               tu decisión.{" "}
-              <Link href="/legal/cookies" className="font-semibold text-jade-700 underline underline-offset-2">
+              <Link href="/legal/cookies" className="font-semibold text-accent-700 underline underline-offset-2">
                 Política de cookies
               </Link>
               .
@@ -97,7 +97,7 @@ export function CookieConsent() {
         </div>
 
         {isConfig ? (
-          <fieldset className="mt-5 rounded-xl border border-sand-200 bg-sand-50 p-4">
+          <fieldset className="mt-5 rounded-xl border border-surface-200 bg-surface-50 p-4">
             <legend className="px-1 text-sm font-semibold text-ink-900">
               Configura tus preferencias
             </legend>
@@ -107,7 +107,7 @@ export function CookieConsent() {
                   type="checkbox"
                   checked
                   disabled
-                  className="mt-1 size-4 shrink-0 rounded border-sand-300 accent-jade-600"
+                  className="mt-1 size-4 shrink-0 rounded border-surface-300 accent-accent-600"
                   aria-describedby="cmp-necessary-desc"
                 />
                 <span>
@@ -125,7 +125,7 @@ export function CookieConsent() {
                   onChange={(event) =>
                     setChoice((current) => ({ ...current, analytics: event.target.checked }))
                   }
-                  className="mt-1 size-4 shrink-0 rounded border-sand-300 accent-jade-600"
+                  className="mt-1 size-4 shrink-0 rounded border-surface-300 accent-accent-600"
                   aria-describedby="cmp-analytics-desc"
                 />
                 <span>
@@ -143,7 +143,7 @@ export function CookieConsent() {
                   onChange={(event) =>
                     setChoice((current) => ({ ...current, preferences: event.target.checked }))
                   }
-                  className="mt-1 size-4 shrink-0 rounded border-sand-300 accent-jade-600"
+                  className="mt-1 size-4 shrink-0 rounded border-surface-300 accent-accent-600"
                   aria-describedby="cmp-preferences-desc"
                 />
                 <span>
@@ -161,7 +161,7 @@ export function CookieConsent() {
                   onChange={(event) =>
                     setChoice((current) => ({ ...current, marketing: event.target.checked }))
                   }
-                  className="mt-1 size-4 shrink-0 rounded border-sand-300 accent-jade-600"
+                  className="mt-1 size-4 shrink-0 rounded border-surface-300 accent-accent-600"
                   aria-describedby="cmp-marketing-desc"
                 />
                 <span>

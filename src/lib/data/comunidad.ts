@@ -142,18 +142,18 @@ export const HILOS_SEED: HiloForo[] = [
     ],
   },
   {
-    id: "practicas-coliseum-experiencia",
+    id: "practicas-webycia-experiencia",
     categoriaId: "presentaciones",
-    titulo: "Mi experiencia en las prácticas de Coliseum",
+    titulo: "Mi experiencia en las prácticas de Web&cia",
     autor: "Carmen D.",
     rol: "Miembro",
     contenido:
-      "Terminé las prácticas de fullstack en Coliseum en septiembre y me renovaron. Lo que más me ayudó no fue el código: fue aprender a pedir revisión y a documentar. Si estáis dudando si aplicar, aplicad. El equipo responde dudas de verdad.",
+      "Terminé las prácticas de fullstack en Web&cia en septiembre y me renovaron. Lo que más me ayudó no fue el código: fue aprender a pedir revisión y a documentar. Si estáis dudando si aplicar, aplicad. El equipo responde dudas de verdad.",
     fecha: "2026-10-29",
     vistas: 231,
     respuestas: [
       {
-        id: "r-coliseum-1",
+        id: "r-webycia-1",
         autor: "Equipo Formación&cia",
         rol: "Administración",
         contenido:
@@ -191,7 +191,7 @@ export const TESTIMONIOS: Testimonio[] = [
     edad: 24,
     municipio: "Valdemorillo",
     antes: "Grado en Historia, sin experiencia técnica",
-    ahora: "Desarrolladora junior en Coliseum",
+    ahora: "Desarrolladora junior en Web&cia",
     cita:
       "Entré sin saber qué era una rama de Git. Nueve meses después tengo un contrato y reviso código de otras personas. Lo que cambió no fue un curso: fue tener gente que respondía mis preguntas los martes.",
     ruta: "Fullstack con agentes de IA",

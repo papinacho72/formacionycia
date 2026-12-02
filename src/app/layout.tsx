@@ -28,7 +28,8 @@ export const metadata: Metadata = {
     "cursos IA gratuitos",
     "empleo junior El Escorial",
     "eventos tecnología Valdemorillo",
-    "Coliseum formación",
+    "Web&cia ingeniería digital",
+    "Design&cia diseño UX",
     "FUNDAE formación IA",
   ],
   authors: [{ name: SITE.legalName, url: SITE_URL }],
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071a30",
+  themeColor: "#0f172a",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -86,7 +87,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="min-h-dvh bg-sand-50 text-ink-900 antialiased">
+      <body className="min-h-dvh bg-surface-50 text-ink-900 antialiased">
         <JsonLd data={buildJsonLdGraph([buildOrganizationJsonLd(), buildWebSiteJsonLd()])} />
         <SkipLink />
         <SiteHeader />

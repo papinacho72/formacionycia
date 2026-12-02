@@ -67,7 +67,7 @@ export default function EventosPage() {
         title="Encuentros que ocurren cerca de ti"
         description="Meetups, talleres prácticos, hackathons y charlas de empleabilidad. Presenciales en la Sierra Oeste y online para quien no puede acercarse. Todos gratuitos y con inscripción en un clic."
       >
-        <div className="flex flex-wrap gap-2 text-xs font-medium text-sand-200">
+        <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <span className="rounded-full border border-white/20 px-3 py-1.5">
             {EVENTOS.length} encuentros programados
           </span>
@@ -82,10 +82,10 @@ export default function EventosPage() {
 
       <EventosAgenda eventos={EVENTOS} />
 
-      <section className="border-t border-sand-200 bg-white" aria-labelledby="como-son">
+      <section className="border-t border-surface-200 bg-white" aria-labelledby="como-son">
         <div className="shell py-14 sm:py-16">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-jade-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-700">
               Cómo son nuestros encuentros
             </p>
             <h2
@@ -103,7 +103,7 @@ export default function EventosPage() {
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {FORMATOS.map((formato) => (
               <li key={formato.titulo} className={`${card} p-6`}>
-                <span className="grid size-10 place-items-center rounded-xl bg-jade-50 text-jade-700 ring-1 ring-jade-200">
+                <span className="grid size-10 place-items-center rounded-xl bg-accent-50 text-accent-700 ring-1 ring-accent-200">
                   <Icon name={formato.icono} className="size-5" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink-900">
@@ -114,7 +114,7 @@ export default function EventosPage() {
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-sand-200 bg-sand-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-surface-200 bg-surface-50 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-ink-900">
                 ¿Tienes una sala, un reto o un tema que enseñar?

@@ -22,6 +22,7 @@ export type Area =
 
 export type EmpresaTipo =
   | "Centro formativo"
+  | "Estudio digital"
   | "Startup"
   | "Pyme local"
   | "Consultora"
@@ -92,7 +93,7 @@ export interface RutaFormativa {
   modulos: ModuloRuta[];
   proyectoFinal: string;
   requisitos: string;
-  accent: "jade" | "amber" | "sky" | "violet";
+  accent: "accent" | "cobalt" | "slate" | "ink";
 }
 
 export interface RespuestaForo {

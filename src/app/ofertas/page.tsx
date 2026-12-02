@@ -7,7 +7,7 @@ import { OfertasExplorer } from "@/components/ofertas/OfertasExplorer";
 import { Breadcrumbs, CtaBand, PageHero } from "@/components/sections";
 import { OFERTAS } from "@/lib/data/ofertas";
 import { buildBreadcrumbJsonLd, buildJsonLdGraph, buildPageSocial, absoluteUrl } from "@/lib/seo";
-import { badgeJade, btnSecondary, card } from "@/lib/styles";
+import { badgeAccent, btnSecondary, card } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Bolsa de prácticas y primer empleo junior",
@@ -72,7 +72,7 @@ export default function OfertasPage() {
         title="Prácticas y primer empleo junior, con las condiciones a la vista"
         description="Ofertas reales de empresas y centros de la Sierra Oeste. Filtra por municipio, modalidad, tipo y área; abre el detalle y envía tu candidatura sin crear una cuenta."
       >
-        <ul className="flex flex-wrap gap-2 text-xs font-medium text-sand-200">
+        <ul className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <li className="rounded-full border border-white/20 px-3 py-1.5">
             {OFERTAS.length} ofertas activas
           </li>
@@ -87,10 +87,10 @@ export default function OfertasPage() {
 
       <OfertasExplorer ofertas={OFERTAS} />
 
-      <section className="border-t border-sand-200 bg-white" aria-labelledby="como-funciona">
+      <section className="border-t border-surface-200 bg-white" aria-labelledby="como-funciona">
         <div className="shell py-16 sm:py-20">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-jade-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-700">
               Cómo funciona
             </p>
             <h2
@@ -108,7 +108,7 @@ export default function OfertasPage() {
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {PASOS.map((paso, index) => (
               <li key={paso.titulo} className={`${card} p-6`}>
-                <span className="grid size-9 place-items-center rounded-full bg-ink-900 font-display text-sm font-semibold text-jade-200">
+                <span className="grid size-9 place-items-center rounded-full bg-ink-900 font-display text-sm font-semibold text-accent-200">
                   {index + 1}
                 </span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink-900">
@@ -119,9 +119,9 @@ export default function OfertasPage() {
             ))}
           </ol>
 
-          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-honey-200 bg-honey-100/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-cobalt-200 bg-cobalt-100/60 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex gap-3">
-              <Icon name="spark" className="mt-0.5 size-5 shrink-0 text-honey-600" />
+              <Icon name="spark" className="mt-0.5 size-5 shrink-0 text-cobalt-600" />
               <div>
                 <p className="text-sm font-semibold text-ink-900">
                   ¿Eres empresa y quieres publicar una vacante?
@@ -138,7 +138,7 @@ export default function OfertasPage() {
           </div>
 
           <p className="mt-6 flex flex-wrap items-center gap-2 text-xs text-ink-600">
-            <span className={badgeJade}>Consejo</span>
+            <span className={badgeAccent}>Consejo</span>
             <span>
               Aplica a tres ofertas bien elegidas, no a veinte al azar. Un mensaje específico
               multiplica las respuestas.

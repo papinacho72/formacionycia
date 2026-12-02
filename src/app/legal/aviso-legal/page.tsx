@@ -29,7 +29,7 @@ export default function AvisoLegalPage() {
       </p>
       <p>
         El proyecto forma parte del ecosistema <strong>Web&cia · Design&cia · Formación&cia</strong>.
-        Las marcas y nombres de terceros mencionados (Coliseum, empresas colaboradoras y centros
+        Las marcas y nombres de terceros mencionados (empresas colaboradoras y centros
         formativos) pertenecen a sus respectivos titulares y se citan con finalidad informativa.
       </p>
 

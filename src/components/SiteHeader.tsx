@@ -25,7 +25,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sand-200/80 bg-sand-50/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-surface-200/80 bg-surface-50/90 backdrop-blur-md">
       <div className="shell flex h-[4.6rem] items-center justify-between gap-4">
         <Link href="/" className="rounded-lg">
           <Logo />
@@ -43,8 +43,8 @@ export function SiteHeader() {
                     aria-current={active ? "page" : undefined}
                     className={`rounded-full px-3 py-2 text-[0.84rem] font-medium transition-colors ${
                       active
-                        ? "bg-ink-900 text-sand-50"
-                        : "text-ink-700 hover:bg-sand-100 hover:text-ink-900"
+                        ? "bg-ink-900 text-surface-50"
+                        : "text-ink-700 hover:bg-surface-100 hover:text-ink-900"
                     }`}
                   >
                     {item.label}
@@ -56,7 +56,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <Link href="/comunidad" className="rounded-full px-3 py-2 text-sm font-semibold text-ink-800 transition-colors hover:text-jade-700">
+          <Link href="/comunidad" className="rounded-full px-3 py-2 text-sm font-semibold text-ink-800 transition-colors hover:text-accent-700">
             Entrar
           </Link>
           <Link href="/comunidad#unirse" className={btnPrimary}>
@@ -66,7 +66,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-xl border border-sand-300 bg-white text-ink-800 xl:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-xl border border-surface-300 bg-white text-ink-800 xl:hidden"
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
@@ -85,7 +85,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div id="menu-movil" className="border-t border-sand-200 bg-sand-50 xl:hidden">
+        <div id="menu-movil" className="border-t border-surface-200 bg-surface-50 xl:hidden">
           <nav aria-label="Navegación móvil" className="shell py-4">
             <ul className="flex flex-col gap-1">
               {NAV.map((item) => (
@@ -96,8 +96,8 @@ export function SiteHeader() {
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={`block rounded-xl px-3 py-3 text-base font-medium ${
                       isActive(item.href)
-                        ? "bg-ink-900 text-sand-50"
-                        : "text-ink-800 hover:bg-sand-100"
+                        ? "bg-ink-900 text-surface-50"
+                        : "text-ink-800 hover:bg-surface-100"
                     }`}
                   >
                     {item.label}

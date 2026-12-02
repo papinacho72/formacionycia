@@ -37,3 +37,4 @@ yarn-error.log*
 
 # local tooling scratch
 /.scratch
+/.atl

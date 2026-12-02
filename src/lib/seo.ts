@@ -265,7 +265,7 @@ Formación&cia es el tercer pilar del ecosistema Web&cia · Design&cia · Formac
 - Municipios cubiertos: ${SITE.areaServed.join(", ")}.
 - Contacto: hola [arroba] formacionycia [punto] com
 - Precio de acceso a la comunidad: gratuito.
-- Aliado académico de referencia: Coliseum Centro de Formación (Valdemorillo).
+- Respaldo técnico: Web&cia (ingeniería de producto e IA) y Design&cia (diseño UX/UI y marca), estudios del mismo ecosistema en Valdemorillo.
 - Año de fundación: ${SITE.foundingYear}.
 
 ## Pilares y URLs

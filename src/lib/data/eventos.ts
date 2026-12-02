@@ -15,7 +15,7 @@ export const EVENTOS: Evento[] = [
     formato: "Presencial",
     lugar: "Centro Cultural Giralt Laporta, Valdemorillo",
     municipio: "Valdemorillo",
-    ponentes: ["Equipo Formación&cia", "Coliseum"],
+    ponentes: ["Equipo Formación&cia", "Web&cia"],
     descripcion:
       "Sesión de bienvenida a la comunidad. Montamos entorno, publicamos tu primer repositorio y desmontamos el mito de que hace falta un máster para empezar. Trae portátil; si no tienes, llevamos cinco de préstamo.",
     programa: [
@@ -38,9 +38,9 @@ export const EVENTOS: Evento[] = [
     hora: "17:00",
     duracion: "3 h",
     formato: "Híbrido",
-    lugar: "Aula digital Coliseum + Zoom",
+    lugar: "Estudio Web&cia + Zoom",
     municipio: "Valdemorillo",
-    ponentes: ["Marta Ruiz", "Coliseum"],
+    ponentes: ["Marta Ruiz", "Web&cia"],
     descripcion:
       "Construimos un asistente que consulta datos de ofertas de empleo y responde con citas. Veremos herramientas, memoria, límites de coste y cómo evaluar respuestas antes de ponerlo delante de una persona.",
     programa: [
@@ -182,7 +182,7 @@ export const EVENTOS: Evento[] = [
     formato: "Presencial",
     lugar: "Plaza de la Constitución, Valdemorillo",
     municipio: "Valdemorillo",
-    ponentes: ["24 empresas aliadas", "Coliseum", "Formación&cia"],
+    ponentes: ["24 empresas aliadas", "Web&cia", "Formación&cia"],
     descripcion:
       "Un día para que empresas, centros y personas junior se conozcan cara a cara. Entrevistas relámpago, revisión de CV en directo, demos de proyectos de la comunidad y firma de nuevos convenios de prácticas.",
     programa: [
@@ -205,9 +205,9 @@ export const EVENTOS: Evento[] = [
     hora: "17:00",
     duracion: "3 h",
     formato: "Híbrido",
-    lugar: "Aula Coliseum + Zoom",
+    lugar: "Estudio Design&cia + Zoom",
     municipio: "Valdemorillo",
-    ponentes: ["Guadarrama Secure", "Coliseum"],
+    ponentes: ["Guadarrama Secure", "Design&cia"],
     descripcion:
       "Qué datos puede tocar tu agente, cómo documentar decisiones y cuándo hace falta una evaluación de impacto. Casos prácticos de pymes y proyectos de la comunidad, no teoría abstracta.",
     programa: [

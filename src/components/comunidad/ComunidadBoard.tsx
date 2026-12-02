@@ -6,8 +6,8 @@ import { Icon, type IconName } from "@/components/icons";
 import { Modal } from "@/components/Modal";
 import { formatFecha } from "@/lib/format";
 import {
-  badgeAmber,
-  badgeJade,
+  badgeCobalt,
+  badgeAccent,
   btnPrimary,
   btnSecondary,
   btnSmall,
@@ -189,11 +189,11 @@ export function ComunidadBoard({
               onClick={() => setCategoria(cat.id)}
               aria-pressed={categoria === cat.id}
               className={`${card} card-hover flex h-full flex-col p-5 text-left ${
-                categoria === cat.id ? "border-jade-400 ring-2 ring-jade-200" : ""
+                categoria === cat.id ? "border-accent-400 ring-2 ring-accent-200" : ""
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="grid size-10 place-items-center rounded-xl bg-jade-50 text-jade-700 ring-1 ring-jade-200">
+                <span className="grid size-10 place-items-center rounded-xl bg-accent-50 text-accent-700 ring-1 ring-accent-200">
                   <Icon name={ICONOS[cat.icono] ?? "chat"} className="size-5" />
                 </span>
                 <span className="text-xs font-semibold text-ink-500">
@@ -209,7 +209,7 @@ export function ComunidadBoard({
         })}
       </div>
 
-      <div className="mt-8 flex flex-col gap-3 border-b border-sand-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-3 border-b border-surface-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -218,7 +218,7 @@ export function ComunidadBoard({
             className={`min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
               categoria === "todas"
                 ? "border-ink-900 bg-ink-900 text-white"
-                : "border-sand-300 bg-white text-ink-700 hover:border-jade-400"
+                : "border-surface-300 bg-white text-ink-700 hover:border-accent-400"
             }`}
           >
             Todas
@@ -232,7 +232,7 @@ export function ComunidadBoard({
               className={`min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
                 categoria === cat.id
                   ? "border-ink-900 bg-ink-900 text-white"
-                  : "border-sand-300 bg-white text-ink-700 hover:border-jade-400"
+                  : "border-surface-300 bg-white text-ink-700 hover:border-accent-400"
               }`}
             >
               {cat.nombre}
@@ -263,11 +263,11 @@ export function ComunidadBoard({
                     onClick={() => setAbierto(abiertoAhora ? null : hilo.id)}
                     aria-expanded={abiertoAhora}
                     aria-controls={`hilo-cuerpo-${hilo.id}`}
-                    className="flex w-full flex-col gap-2 p-5 text-left transition-colors hover:bg-jade-50/40 sm:p-6"
+                    className="flex w-full flex-col gap-2 p-5 text-left transition-colors hover:bg-accent-50/40 sm:p-6"
                   >
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className={badgeJade}>{cat?.nombre ?? "General"}</span>
-                      {hilo.fijado ? <span className={badgeAmber}>Fijado</span> : null}
+                      <span className={badgeAccent}>{cat?.nombre ?? "General"}</span>
+                      {hilo.fijado ? <span className={badgeCobalt}>Fijado</span> : null}
                       <span className="text-xs text-ink-500">
                         {hilo.vistas} vistas · {hilo.respuestas.length} respuestas
                       </span>
@@ -284,7 +284,7 @@ export function ComunidadBoard({
                 <div
                   id={`hilo-cuerpo-${hilo.id}`}
                   hidden={!abiertoAhora}
-                  className="border-t border-sand-100 bg-sand-50/60 p-5 sm:p-6"
+                  className="border-t border-surface-100 bg-surface-50/60 p-5 sm:p-6"
                 >
                   <p className="whitespace-pre-line text-sm leading-relaxed text-ink-800">
                     {hilo.contenido}
@@ -302,7 +302,7 @@ export function ComunidadBoard({
                     ) : (
                       <ul className="mt-3 space-y-3">
                         {hilo.respuestas.map((reply) => (
-                          <li key={reply.id} className="rounded-xl border border-sand-200 bg-white p-4">
+                          <li key={reply.id} className="rounded-xl border border-surface-200 bg-white p-4">
                             <p className="text-xs font-semibold text-ink-800">
                               {reply.autor}{" "}
                               <span className="font-normal text-ink-500">
@@ -318,7 +318,7 @@ export function ComunidadBoard({
                     )}
                   </section>
 
-                  <section aria-label="Responder al hilo" className="mt-5 rounded-xl border border-sand-200 bg-white p-4">
+                  <section aria-label="Responder al hilo" className="mt-5 rounded-xl border border-surface-200 bg-white p-4">
                     <h4 className="text-sm font-semibold text-ink-900">Responder</h4>
                     <form
                       onSubmit={(event) => enviarRespuesta(event, hilo.id)}
@@ -357,7 +357,7 @@ export function ComunidadBoard({
                                   privacidad: event.target.checked,
                                 }))
                               }
-                              className="mt-0.5 size-4 shrink-0 accent-jade-600"
+                              className="mt-0.5 size-4 shrink-0 accent-accent-600"
                               required
                             />
                             <span>Acepto las normas de la comunidad.</span>
@@ -404,7 +404,7 @@ export function ComunidadBoard({
       </ul>
 
       {visibles.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-sand-300 bg-white p-8 text-center">
+        <div className="mt-6 rounded-2xl border border-dashed border-surface-300 bg-white p-8 text-center">
           <p className="font-display text-lg font-semibold text-ink-900">
             Esta categoría todavía está vacía
           </p>
@@ -426,13 +426,13 @@ export function ComunidadBoard({
       >
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-jade-200">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-200">
               Unirme gratis
             </p>
             <h2 id="unirse-titulo" className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
               No hay formulario de alta. Hay una primera conversación.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-sand-200 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
               Preséntate en el tablón, cuéntanos qué quieres aprender y responde a alguien que
               esté empezando como tú. Eso es unirte. Gratis, sin cuotas y sin spam.
             </p>
@@ -440,7 +440,7 @@ export function ComunidadBoard({
               <button
                 type="button"
                 onClick={() => abrirNuevo("presentaciones")}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-jade-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-jade-300"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-accent-300"
               >
                 Presentarme en la comunidad
                 <Icon name="arrow" className="size-4" />
@@ -453,14 +453,14 @@ export function ComunidadBoard({
               </a>
             </div>
           </div>
-          <ul className="space-y-3 text-sm text-sand-200">
+          <ul className="space-y-3 text-sm text-slate-300">
             {[
               "Pregunta con contexto: qué probaste, qué error ves y qué esperabas.",
               "Crítica honesta y respetuosa. Sin humo ni «esto es una tontería».",
               "Nada de ventas, reclutamiento masivo ni datos personales de terceros.",
             ].map((norma) => (
               <li key={norma} className="flex gap-2.5">
-                <Icon name="check" className="mt-0.5 size-4 shrink-0 text-jade-300" />
+                <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-300" />
                 <span>{norma}</span>
               </li>
             ))}
@@ -576,7 +576,7 @@ export function ComunidadBoard({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, privacidad: event.target.checked }))
                 }
-                className="mt-0.5 size-4 shrink-0 accent-jade-600"
+                className="mt-0.5 size-4 shrink-0 accent-accent-600"
                 required
               />
               <span>
@@ -585,7 +585,7 @@ export function ComunidadBoard({
                   href="/legal/privacidad"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-jade-700 underline underline-offset-2"
+                  className="font-semibold text-accent-700 underline underline-offset-2"
                 >
                   política de privacidad
                 </a>

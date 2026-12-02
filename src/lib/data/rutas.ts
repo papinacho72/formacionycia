@@ -71,7 +71,7 @@ export const RUTAS: RutaFormativa[] = [
     proyectoFinal:
       "Automatización real de un proceso de tu organización con informe de ahorro, política de uso y sesión de formación al equipo.",
     requisitos: "Ninguno técnico. Manejo básico de hojas de cálculo y correo.",
-    accent: "amber",
+    accent: "cobalt",
   },
   {
     slug: "fullstack-agentes-ia",
@@ -139,7 +139,7 @@ export const RUTAS: RutaFormativa[] = [
       "Aplicación fullstack con agente desplegada, suite de evaluación y documento de arquitectura de dos páginas.",
     requisitos:
       "JavaScript intermedio, HTML/CSS y haber terminado algún proyecto propio. Git básico.",
-    accent: "jade",
+    accent: "accent",
   },
   {
     slug: "data-science-analitica",
@@ -207,7 +207,7 @@ export const RUTAS: RutaFormativa[] = [
       "Análisis completo de un problema local con datos abiertos, modelo evaluado y presentación de diez minutos.",
     requisitos:
       "Ninguno de programación. Se agradece comodidad con porcentajes y gráficos.",
-    accent: "sky",
+    accent: "slate",
   },
   {
     slug: "ciberseguridad-rgpd-ia",
@@ -275,7 +275,7 @@ export const RUTAS: RutaFormativa[] = [
       "Auditoría de un producto con IA: registro de tratamiento, análisis de riesgos, EIPD y plan de incidentes.",
     requisitos:
       "Nociones de desarrollo o administración de sistemas. No se exige experiencia legal.",
-    accent: "violet",
+    accent: "ink",
   },
 ];
 

@@ -3,7 +3,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
     <span className="inline-flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="grid size-9 place-items-center rounded-xl bg-ink-900 text-lg font-semibold text-jade-300 shadow-sm ring-1 ring-ink-800/40"
+        className="grid size-9 place-items-center rounded-xl bg-ink-900 text-lg font-semibold text-accent-300 shadow-sm ring-1 ring-ink-800/40"
       >
         <svg
           viewBox="0 0 24 24"
@@ -22,7 +22,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       </span>
       <span className="flex flex-col leading-none">
         <span className="font-display text-[1.32rem] font-semibold tracking-tight text-ink-900">
-          Formación<span className="text-jade-600">&</span>cia
+          Formación<span className="text-accent-600">&</span>cia
         </span>
         {!compact ? (
           <span className="mt-1 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-ink-500">

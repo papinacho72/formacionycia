@@ -2,11 +2,18 @@ import type { Aliado, ConvenioModalidad, FaqItem } from "@/lib/types";
 
 export const ALIADOS: Aliado[] = [
   {
-    nombre: "Coliseum Centro de Formación",
-    tipo: "Centro formativo",
+    nombre: "Web&cia",
+    tipo: "Empresa",
     municipio: "Valdemorillo",
     aporta:
-      "Convenio de prácticas curriculares, aula digital y profesorado mentor para las rutas de fullstack e IA aplicada.",
+      "Estudio de producto digital e ingeniería de IA del ecosistema: prácticas reales de desarrollo fullstack, automatización y agentes, con tutoría de una persona senior.",
+  },
+  {
+    nombre: "Design&cia",
+    tipo: "Empresa",
+    municipio: "Valdemorillo",
+    aporta:
+      "Estudio de marca, UX/UI y accesibilidad: mentoría de portfolio, revisión de interfaces y plazas junior de diseño de producto.",
   },
   {
     nombre: "Sierra Data Labs",
@@ -27,7 +34,7 @@ export const ALIADOS: Aliado[] = [
     tipo: "Empresa",
     municipio: "Colmenarejo",
     aporta:
-      "Mentoría de portfolio, revisión de interfaces y plazas junior de diseño de producto.",
+      "Retos de e-commerce, mentoría en front-end y plazas junior de desarrollo de producto.",
   },
   {
     nombre: "Ayuntamiento de Valdemorillo",
@@ -73,9 +80,9 @@ export const BENEFICIOS_EMPRESA: BeneficioEmpresa[] = [
     detalle: "Proceso de selección en 10 días laborables.",
   },
   {
-    titulo: "Convenio de prácticas sin coste",
+    titulo: "Alianzas abiertas, sin coste",
     descripcion:
-      "Firmamos el convenio con tu centro o empresa y gestionamos la documentación con el centro educativo.",
+      "Centros de FP, academias y pymes de la Sierra Oeste firman un convenio de prácticas abierto, respaldado por la ingeniería de Web&cia y el diseño de Design&cia.",
     detalle: "Compatibilidad con FP dual y prácticas curriculares.",
   },
   {
