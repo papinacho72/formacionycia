@@ -1,0 +1,101 @@
+import type { Metadata, Viewport } from "next";
+
+import { CookieConsent } from "@/components/CookieConsent";
+import { JsonLd } from "@/components/JsonLd";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SkipLink } from "@/components/SkipLink";
+import { buildJsonLdGraph, buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
+import { SITE, SITE_URL } from "@/lib/site";
+
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Formación&cia · Comunidad tech y formación en IA en la Sierra Oeste",
+    template: "%s · Formación&cia",
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
+  generator: "Next.js",
+  keywords: [
+    "Formación&cia",
+    "formacionycia",
+    "comunidad tech Sierra Oeste",
+    "prácticas junior Valdemorillo",
+    "formación IA Madrid",
+    "cursos IA gratuitos",
+    "empleo junior El Escorial",
+    "eventos tecnología Valdemorillo",
+    "Coliseum formación",
+    "FUNDAE formación IA",
+  ],
+  authors: [{ name: SITE.legalName, url: SITE_URL }],
+  creator: SITE.legalName,
+  publisher: SITE.legalName,
+  category: "education",
+  alternates: { canonical: "/" },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: "/",
+    siteName: SITE.name,
+    title: "Formación&cia · Tu carrera tech y tu salto en IA empiezan aquí",
+    description: SITE.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Formación&cia, comunidad tech y formación aplicada en IA en la Sierra Oeste de Madrid",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Formación&cia · Comunidad tech en la Sierra Oeste",
+    description: SITE.description,
+    images: ["/opengraph-image"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { email: false, address: false, telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#071a30",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es">
+      <body className="min-h-dvh bg-sand-50 text-ink-900 antialiased">
+        <JsonLd data={buildJsonLdGraph([buildOrganizationJsonLd(), buildWebSiteJsonLd()])} />
+        <SkipLink />
+        <SiteHeader />
+        <main id="contenido" tabIndex={-1} className="min-h-[60vh] focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        <CookieConsent />
+      </body>
+    </html>
+  );
+}

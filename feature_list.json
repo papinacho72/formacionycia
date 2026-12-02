@@ -1,0 +1,113 @@
+{
+  "project": "Formación&cia",
+  "domain": "formacionycia.com",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "owner": "Formación&cia · ecosistema Web&cia · Design&cia",
+  "qualityGates": [
+    "npm run typecheck",
+    "npm run lint",
+    "npm run test",
+    "npm run build"
+  ],
+  "features": [
+    {
+      "id": "F-001",
+      "name": "Portada, identidad de marca y gobernanza",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Portada",
+      "routes": ["/"],
+      "acceptance": [
+        "Propuesta de valor exacta y hero con CTA a la comunidad",
+        "Métricas de impacto, cinco pilares y sinergia Coliseum × Formación&cia",
+        "Testimonios de primeros pasos y FAQ con JSON-LD FAQPage",
+        "AGENTS.md <= 8600 bytes, feature_list.json y odd/tasks fundacional",
+        "Cabecera con 5 pilares y botón Unirme gratis a la comunidad; footer de ecosistema y legal"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/a11y.test.tsx"]
+    },
+    {
+      "id": "F-002",
+      "name": "Bolsa de prácticas y primer empleo junior",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Prácticas y empleo",
+      "routes": ["/ofertas", "/api/candidaturas"],
+      "acceptance": [
+        "Filtros reales por municipio, modalidad, tipo y área, con búsqueda de texto",
+        "Modal de detalle accesible con condiciones, responsabilidades y requisitos",
+        "Formulario de candidatura validado, con honeypot y rate limit",
+        "Persistencia en Supabase cuando está configurado; fallback en memoria documentado"
+      ],
+      "verification": ["tests/filtros.test.ts", "tests/validacion.test.ts", "tests/api.test.ts"]
+    },
+    {
+      "id": "F-003",
+      "name": "Eventos, meetups y talleres",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Eventos",
+      "routes": ["/eventos", "/api/inscripciones"],
+      "acceptance": [
+        "Agenda agrupada por mes con filtro por formato",
+        "Inscripción en un clic con validación y plaza confirmada",
+        "Eventos presenciales de la Sierra Oeste y sesiones online",
+        "JSON-LD EducationEvent por cada encuentro"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/api.test.ts"]
+    },
+    {
+      "id": "F-004",
+      "name": "Rutas formativas y recursos de IA",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Rutas IA",
+      "routes": ["/rutas-ia", "/rutas-ia/[slug]", "/rutas-ia/[slug]/guia"],
+      "acceptance": [
+        "Cuatro itinerarios con módulos, entregables y proyecto final",
+        "Guía paso a paso legible y descargable en texto plano",
+        "JSON-LD Course gratuito con nivel y carga lectiva",
+        "Enlaces desde portada, agenda y comunidad"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/guia.test.ts"]
+    },
+    {
+      "id": "F-005",
+      "name": "Foro y comunidad",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Comunidad",
+      "routes": ["/comunidad", "/api/comunidad/hilos", "/api/comunidad/hilos/[id]/respuestas"],
+      "acceptance": [
+        "Cuatro categorías con hilos semilla y contadores",
+        "Creación de hilos y respuestas persistentes durante la sesión del servidor",
+        "Modales accesibles, validación y rate limit por IP",
+        "Sección Unirme gratis sin formulario de alta"
+      ],
+      "verification": ["tests/comunidad.test.ts", "tests/validacion.test.ts", "tests/a11y.test.tsx"]
+    },
+    {
+      "id": "F-006",
+      "name": "Empresas, centros formativos y FUNDAE",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Alianzas",
+      "routes": ["/empresas-alianzas", "/api/contacto-empresa"],
+      "acceptance": [
+        "Convenios de prácticas, talento junior, FUNDAE y retos locales",
+        "Red de aliados con Coliseum como referencia académica",
+        "Formulario B2B validado y persistido",
+        "FAQ con JSON-LD FAQPage"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/api.test.ts"]
+    }
+  ],
+  "nonFunctional": {
+    "seo": ["sitemap", "robots", "llms.txt", "OpenGraph", "JSON-LD", "canonicals"],
+    "a11y": ["WCAG 2.1 AA", "landmarks", "focus visible", "modales con focus trap", "contraste AA"],
+    "security": ["CSP", "HSTS", "X-Frame-Options", "validación", "rate limit", "honeypot", "email ofuscado"],
+    "privacy": ["CMP con bloqueo previo", "consentimiento versionado", "RGPD/LOPDGDD", "cookies"],
+    "tests": ["Vitest", "Testing Library", "jsdom"]
+  }
+}
