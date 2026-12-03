@@ -224,3 +224,70 @@ efecto hasta retirar la variable de entorno (la respuesta lo indica en `note`).
 
 Cuando una tabla está vacía o Supabase no está configurado, el sitio usa el seed
 de `src/lib/data` automáticamente.
+
+## Portal del alumno · `/api/sync/students`
+
+Autenticación idéntica al resto (`Authorization: Bearer <FORMATION_SYNC_TOKEN>`). Requiere
+`SUPABASE_SERVICE_ROLE_KEY` porque escribe con el rol de servicio. El campo `resource` elige el
+recurso: `student`, `enrollment` o `diploma`.
+
+### Alta o actualización de alumno
+
+```json
+{
+  "resource": "student",
+  "action": "upsert",
+  "student": {
+    "email": "lucia@example.com",
+    "fullName": "Lucía Gómez Pérez",
+    "password": "Sierra2026",
+    "municipality": "Valdemorillo",
+    "profile": "Estudiante",
+    "level": "Desde cero",
+    "areas": ["IA Aplicada", "Data Science"]
+  }
+}
+```
+
+`password` solo es obligatorio si la cuenta no existe. Para desactivar una cuenta:
+
+```json
+{ "resource": "student", "action": "delete", "student": { "email": "lucia@example.com" } }
+```
+
+### Matrícula en una ruta
+
+```json
+{
+  "resource": "enrollment",
+  "action": "upsert",
+  "enrollment": {
+    "email": "lucia@example.com",
+    "routeSlug": "ia-aplicada-negocio",
+    "groupName": "Grupo Sierra · Otoño 2026",
+    "progress": 40,
+    "status": "active"
+  }
+}
+```
+
+### Diploma verificable
+
+```json
+{
+  "resource": "diploma",
+  "action": "upsert",
+  "diploma": {
+    "code": "FYC-2026-A1B2",
+    "email": "lucia@example.com",
+    "title": "IA aplicada a negocio y productividad",
+    "routeSlug": "ia-aplicada-negocio",
+    "hours": 40,
+    "level": "Desde cero",
+    "issuedAt": "2026-05-20"
+  }
+}
+```
+
+El código debe cumplir `^FYC-[0-9]{4}-[A-Z0-9]{4}$`. El alumno lo ve en `/mi-campus` y puede
+imprimirlo o guardarlo en PDF desde `/mi-campus/diplomas/<código>`.

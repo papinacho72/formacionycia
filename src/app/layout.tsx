@@ -8,6 +8,7 @@ import { SkipLink } from "@/components/SkipLink";
 import { buildJsonLdGraph, buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 import { SITE, SITE_URL } from "@/lib/site";
 import { resolveSiteLock } from "@/lib/site-lock";
+import { getSessionStudent } from "@/lib/student-session";
 
 import "./globals.css";
 
@@ -94,13 +95,15 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const student = await getSessionStudent();
+
   return (
     <html lang="es">
       <body className="min-h-dvh bg-surface-50 text-ink-900 antialiased">
         <JsonLd data={buildJsonLdGraph([buildOrganizationJsonLd(), buildWebSiteJsonLd()])} />
         <SkipLink />
-        <SiteHeader />
+        <SiteHeader studentName={student?.fullName ?? null} />
         <main id="contenido" tabIndex={-1} className="min-h-[60vh] focus:outline-none">
           {children}
         </main>

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { OfertasExplorer } from "@/components/ofertas/OfertasExplorer";
 import { Breadcrumbs, CtaBand, PageHero } from "@/components/sections";
 import { getOfertas } from "@/lib/data/queries";
+import { getSessionStudent } from "@/lib/student-session";
 import { buildBreadcrumbJsonLd, buildJsonLdGraph, buildPageSocial, absoluteUrl } from "@/lib/seo";
 import { badgeAccent, btnSecondary, card } from "@/lib/styles";
 
@@ -42,7 +43,7 @@ const PASOS = [
 export const revalidate = 0;
 
 export default async function OfertasPage() {
-  const ofertas = await getOfertas();
+  const [ofertas, student] = await Promise.all([getOfertas(), getSessionStudent()]);
 
   const itemList = {
     "@type": "ItemList",
@@ -89,7 +90,11 @@ export default async function OfertasPage() {
         </ul>
       </PageHero>
 
-      <OfertasExplorer ofertas={ofertas} />
+      <OfertasExplorer
+        ofertas={ofertas}
+        studentName={student?.fullName ?? null}
+        studentEmail={student?.email ?? null}
+      />
 
       <section className="border-t border-surface-200 bg-white" aria-labelledby="como-funciona">
         <div className="shell py-16 sm:py-20">

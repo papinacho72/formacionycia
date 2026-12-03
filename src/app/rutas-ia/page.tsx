@@ -172,7 +172,7 @@ export default async function RutasPage() {
         <CtaBand
           title="Elige tu ruta y empieza esta semana"
           description="Abre la guía, bloquea dos sesiones y publica el primer entregable. Si te atascas, el foro está abierto."
-          primaryHref="/comunidad#unirse"
+          primaryHref="/unirme"
           primaryLabel="Unirme a la comunidad"
           secondaryHref="/eventos"
           secondaryLabel="Ver talleres prácticos"

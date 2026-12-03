@@ -146,7 +146,7 @@ export default async function HomePage() {
               <strong className="font-semibold text-white">Sierra Oeste de Madrid</strong>.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/comunidad#unirse" className={btnPrimaryOnDark}>
+              <Link href="/unirme" className={btnPrimaryOnDark}>
                 Unirme gratis a la comunidad
                 <Icon name="arrow" className="size-4" />
               </Link>
@@ -547,7 +547,7 @@ export default async function HomePage() {
       <CtaBand
         title="Tu primer paso no requiere experiencia. Requiere decidirlo."
         description="Únete gratis, elige una ruta y apúntate al próximo encuentro. La comunidad está hecha de gente que empezó igual que tú."
-        primaryHref="/comunidad#unirse"
+        primaryHref="/unirme"
         primaryLabel="Unirme gratis"
         secondaryHref="/rutas-ia"
         secondaryLabel="Elegir mi ruta"

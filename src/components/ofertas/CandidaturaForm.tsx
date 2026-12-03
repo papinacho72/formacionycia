@@ -10,6 +10,8 @@ type Status = "idle" | "sending" | "success" | "error";
 
 interface Props {
   oferta: Oferta;
+  studentName?: string | null;
+  studentEmail?: string | null;
 }
 
 const initial = {
@@ -22,8 +24,17 @@ const initial = {
   website: "",
 };
 
-export function CandidaturaForm({ oferta }: Props) {
-  const [values, setValues] = useState(initial);
+export function CandidaturaForm({
+  oferta,
+  studentName = null,
+  studentEmail = null,
+}: Props) {
+  const resetValues = () => ({
+    ...initial,
+    nombre: studentName ?? "",
+    email: studentEmail ?? "",
+  });
+  const [values, setValues] = useState(resetValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
@@ -68,7 +79,7 @@ export function CandidaturaForm({ oferta }: Props) {
 
       setStatus("success");
       setServerMessage(data.message ?? "Candidatura recibida.");
-      setValues(initial);
+      setValues(resetValues());
     } catch {
       setStatus("error");
       setServerMessage("Ha fallado la conexión. Revisa tu red e inténtalo otra vez.");
@@ -85,6 +96,11 @@ export function CandidaturaForm({ oferta }: Props) {
         <p className="mt-2 text-sm text-accent-800">
           Te responderemos en menos de 48 horas laborables. Puedes cerrar esta ventana.
         </p>
+        {studentName ? (
+          <p className="mt-2 text-sm text-accent-800">
+            La tienes guardada en Mis Candidaturas dentro de Mi Campus.
+          </p>
+        ) : null}
       </div>
     );
   }
@@ -275,7 +291,9 @@ export function CandidaturaForm({ oferta }: Props) {
           {status === "sending" ? "Enviando…" : "Enviar candidatura"}
         </button>
         <p className="text-xs text-ink-600">
-          Sin cuenta. Sin coste. Respuesta en 48 h laborables.
+          {studentName
+            ? "Vinculada a tu cuenta de Mi Campus."
+            : "Sin cuenta. Sin coste. Respuesta en 48 h laborables."}
         </p>
       </div>
     </form>

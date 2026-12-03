@@ -12,7 +12,7 @@ const LEGAL = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-ink-950 text-slate-300">
+    <footer className="mt-24 bg-ink-950 text-slate-300 print:hidden">
       <div className="shell grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-semibold text-white">

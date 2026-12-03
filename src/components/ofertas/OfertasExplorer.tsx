@@ -28,6 +28,8 @@ import type { Oferta } from "@/lib/types";
 
 interface Props {
   ofertas: Oferta[];
+  studentName?: string | null;
+  studentEmail?: string | null;
 }
 
 function SelectFilter({
@@ -70,7 +72,11 @@ function SelectFilter({
   );
 }
 
-export function OfertasExplorer({ ofertas }: Props) {
+export function OfertasExplorer({
+  ofertas,
+  studentName = null,
+  studentEmail = null,
+}: Props) {
   const [filtros, setFiltros] = useState<OfertaFiltros>(FILTROS_VACIOS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const hash = useHash();
@@ -389,7 +395,11 @@ export function OfertasExplorer({ ofertas }: Props) {
                   Se envía directamente a {selected.empresa}. Sin intermediarios.
                 </p>
                 <div className="mt-4">
-                  <CandidaturaForm oferta={selected} />
+                  <CandidaturaForm
+                    oferta={selected}
+                    studentName={studentName}
+                    studentEmail={studentEmail}
+                  />
                 </div>
               </section>
             </div>

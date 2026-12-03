@@ -43,6 +43,18 @@ tabla está vacía o Supabase no está configurado. La API autenticada `/api/syn
 Webycia OS crear, actualizar, publicar y conmutar el cortafuegos. Contrato completo en
 [`docs/webycia-os-sync.md`](./docs/webycia-os-sync.md).
 
+## Portal del alumno (`/mi-campus`)
+
+`Unirme gratis a la comunidad` y `Entrar` abren el alta y el acceso reales. Las cuentas viven en
+`fyc_students` con hash scrypt de contraseña, consentimiento RGPD y una cookie de sesión firmada
+(`fyc_student_session`, HTTP-only). Sin Supabase, el portal usa un almacén en memoria para que el
+desarrollo local y los tests funcionen. Define `FORMATION_SESSION_SECRET` en producción.
+
+El campus muestra perfil editable, rutas con progreso, eventos inscritos, candidaturas y diplomas
+verificables (`FYC-2026-XXXX`). Webycia OS provisiona matrículas y diplomas con
+`POST /api/sync/students` y, si `WEBYCIA_OS_WEBHOOK_URL` está definido, recibe el evento de alta
+al instante. Contrato en [`docs/webycia-os-sync.md`](./docs/webycia-os-sync.md).
+
 ## Scripts
 
 | Script | Qué hace |
@@ -63,6 +75,10 @@ Webycia OS crear, actualizar, publicar y conmutar el cortafuegos. Contrato compl
 - `/rutas-ia` · cuatro itinerarios; `/rutas-ia/[slug]` y guía descargable
 - `/comunidad` · categorías, hilos, respuestas y presentaciones
 - `/empresas-alianzas` · convenios, talento, FUNDAE y formulario B2B
+- `/unirme` · alta real de alumno con consentimiento RGPD
+- `/entrar` · inicio de sesión de alumno
+- `/mi-campus` · área privada: perfil, rutas, eventos, candidaturas y diplomas
+- `/mi-campus/diplomas/[code]` · diploma imprimible verificable
 - `/legal/*` · aviso legal, privacidad y cookies
 - `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.webmanifest`, `/opengraph-image`
 

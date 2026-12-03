@@ -264,3 +264,94 @@ create trigger fyc_registration_decrements_seats
   for each row
   when (new.status = 'confirmed')
   execute function public.fyc_decrement_event_seats();
+
+-- ---------------------------------------------------------------------------
+-- Student portal (Mi Campus)
+-- Accounts are created only by the server API: scrypt password hash, signed
+-- HTTP-only session cookie and RGPD consent timestamp. Webycia OS provisions
+-- enrollments and diplomas through `/api/sync/students`.
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.fyc_students (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  email text not null,
+  password_hash text not null,
+  municipality text not null default '',
+  profile text not null default 'Estudiante',
+  level text not null default 'Desde cero',
+  areas text[] not null default '{}',
+  bio text not null default '',
+  github text not null default '',
+  linkedin text not null default '',
+  rgpd_accepted_at timestamptz not null default now(),
+  rgpd_version text not null default '2026-01',
+  status text not null default 'active'
+    check (status in ('active','suspended','deleted')),
+  session_version integer not null default 1 check (session_version > 0),
+  last_login_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create unique index if not exists fyc_students_email_lower_idx
+  on public.fyc_students (lower(email));
+
+create table if not exists public.fyc_student_courses (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid not null references public.fyc_students(id) on delete cascade,
+  route_slug text not null,
+  group_name text not null default '',
+  progress integer not null default 0 check (progress between 0 and 100),
+  status text not null default 'active'
+    check (status in ('active','completed','paused')),
+  enrolled_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (student_id, route_slug, group_name)
+);
+
+create table if not exists public.fyc_diplomas (
+  id uuid primary key default gen_random_uuid(),
+  code text not null unique,
+  student_id uuid not null references public.fyc_students(id) on delete cascade,
+  title text not null,
+  route_slug text not null default '',
+  hours integer not null default 0 check (hours >= 0),
+  level text not null default '',
+  issued_by text not null default 'Webycia OS',
+  issued_at date not null default current_date,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  constraint fyc_diploma_code_format check (code ~ '^FYC-[0-9]{4}-[A-Z0-9]{4}$')
+);
+
+create table if not exists public.fyc_student_sync_log (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid references public.fyc_students(id) on delete cascade,
+  event text not null,
+  delivered boolean not null default false,
+  payload jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter table public.fyc_registrations
+  add column if not exists student_id uuid references public.fyc_students(id) on delete set null;
+
+alter table public.fyc_applications
+  add column if not exists student_id uuid references public.fyc_students(id) on delete set null;
+
+create index if not exists fyc_students_status_idx on public.fyc_students (status, created_at desc);
+create index if not exists fyc_student_courses_student_idx on public.fyc_student_courses (student_id, enrolled_at desc);
+create index if not exists fyc_diplomas_student_idx on public.fyc_diplomas (student_id, issued_at desc);
+create index if not exists fyc_student_sync_log_student_idx on public.fyc_student_sync_log (student_id, created_at desc);
+create index if not exists fyc_registrations_student_idx on public.fyc_registrations (student_id, created_at desc);
+create index if not exists fyc_applications_student_idx on public.fyc_applications (student_id, created_at desc);
+
+alter table public.fyc_students enable row level security;
+alter table public.fyc_student_courses enable row level security;
+alter table public.fyc_diplomas enable row level security;
+alter table public.fyc_student_sync_log enable row level security;
+
+-- No policies on purpose: students, enrollments and diplomas are read and
+-- written only by the server with the service role key. Anonymous access is
+-- denied, so password hashes never reach the browser or a public API.

@@ -171,8 +171,8 @@ describe("estructura del documento", () => {
     const layout = readFileSync(join(process.cwd(), "src/app/layout.tsx"), "utf8");
     expect(layout).toContain('<html lang="es">');
     expect(layout).toContain('id="contenido"');
-    expect(layout.indexOf("<SkipLink />")).toBeLessThan(layout.indexOf("<SiteHeader />"));
-    expect(layout.indexOf("<SiteHeader />")).toBeLessThan(layout.indexOf("<main"));
+    expect(layout.indexOf("<SkipLink />")).toBeLessThan(layout.indexOf("<SiteHeader"));
+    expect(layout.indexOf("<SiteHeader")).toBeLessThan(layout.indexOf("<main"));
     expect(layout.indexOf("<main")).toBeLessThan(layout.indexOf("<SiteFooter />"));
   });
 

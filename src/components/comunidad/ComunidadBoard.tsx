@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { Icon, type IconName } from "@/components/icons";
@@ -430,20 +431,27 @@ export function ComunidadBoard({
               Unirme gratis
             </p>
             <h2 id="unirse-titulo" className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
-              No hay formulario de alta. Hay una primera conversación.
+              Crea tu cuenta y entra a Mi Campus. La conversación empieza después.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Preséntate en el tablón, cuéntanos qué quieres aprender y responde a alguien que
-              esté empezando como tú. Eso es unirte. Gratis, sin cuotas y sin spam.
+              El alta es gratuita y real: tu cuenta guarda las rutas, los eventos a los que te
+              apuntas, tus candidaturas y tus diplomas verificables. Después, preséntate en el
+              tablón y responde a alguien que esté empezando como tú.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/unirme"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-accent-300"
+              >
+                Crear mi cuenta gratis
+                <Icon name="arrow" className="size-4" />
+              </Link>
               <button
                 type="button"
                 onClick={() => abrirNuevo("presentaciones")}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-accent-300"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
               >
                 Presentarme en la comunidad
-                <Icon name="arrow" className="size-4" />
               </button>
               <a
                 href="/eventos"

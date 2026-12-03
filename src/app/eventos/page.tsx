@@ -6,6 +6,7 @@ import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, CtaBand, PageHero } from "@/components/sections";
 import { getEventos } from "@/lib/data/queries";
+import { getSessionStudent } from "@/lib/student-session";
 import {
   buildBreadcrumbJsonLd,
   buildEventJsonLd,
@@ -50,7 +51,7 @@ const FORMATOS = [
 export const revalidate = 0;
 
 export default async function EventosPage() {
-  const eventos = await getEventos();
+  const [eventos, student] = await Promise.all([getEventos(), getSessionStudent()]);
 
   return (
     <>
@@ -84,7 +85,7 @@ export default async function EventosPage() {
         </div>
       </PageHero>
 
-      <EventosAgenda eventos={eventos} />
+      <EventosAgenda eventos={eventos} studentName={student?.fullName ?? null} />
 
       <section className="border-t border-surface-200 bg-white" aria-labelledby="como-son">
         <div className="shell py-14 sm:py-16">
@@ -138,7 +139,7 @@ export default async function EventosPage() {
         <CtaBand
           title="Aprender rodeado de gente de tu comarca cambia el resultado"
           description="Apúntate a un taller, trae tu portátil y conoce a quien está en tu misma situación. Después, preséntate en el foro."
-          primaryHref="/comunidad#unirse"
+          primaryHref="/unirme"
           primaryLabel="Unirme gratis"
           secondaryHref="/rutas-ia"
           secondaryLabel="Ver rutas formativas"

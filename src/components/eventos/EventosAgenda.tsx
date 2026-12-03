@@ -31,7 +31,13 @@ const initialForm = {
   website: "",
 };
 
-export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
+export function EventosAgenda({
+  eventos,
+  studentName = null,
+}: {
+  eventos: Evento[];
+  studentName?: string | null;
+}) {
   const [formato, setFormato] = useState<FormatoFiltro>("Todos");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const hash = useHash();
@@ -117,6 +123,43 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
       setStatus("success");
       setMessage(data.message ?? "Inscripción confirmada.");
       setForm(initialForm);
+    } catch {
+      setStatus("error");
+      setMessage("Fallo de conexión. Inténtalo de nuevo en unos segundos.");
+    }
+  }
+
+  async function onOneClick() {
+    if (!selected) return;
+    setStatus("sending");
+    setErrors({});
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/alumnos/eventos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ eventoId: selected.id }),
+      });
+      const data = (await response.json()) as {
+        ok: boolean;
+        message?: string;
+        errors?: Record<string, string>;
+      };
+
+      if (!response.ok || !data.ok) {
+        setErrors(data.errors ?? { _: "No hemos podido completar la inscripción." });
+        setStatus("error");
+        setMessage(
+          response.status === 429
+            ? "Demasiadas inscripciones seguidas. Espera un minuto."
+            : "",
+        );
+        return;
+      }
+
+      setStatus("success");
+      setMessage(data.message ?? "Inscripción confirmada.");
     } catch {
       setStatus("error");
       setMessage("Fallo de conexión. Inténtalo de nuevo en unos segundos.");
@@ -324,13 +367,38 @@ export function EventosAgenda({ eventos }: { eventos: Evento[] }) {
                   Inscripción en un clic
                 </h3>
                 <p className="mt-1 text-sm text-ink-700">
-                  Sin cuenta. Te enviamos la confirmación y el recordatorio por correo.
+                  {studentName
+                    ? "Con tu cuenta de Mi Campus: sin formularios y guardado en Mis Eventos."
+                    : "Sin cuenta. Te enviamos la confirmación y el recordatorio por correo."}
                 </p>
 
                 {status === "success" ? (
                   <div role="status" className="mt-4 rounded-xl border border-accent-200 bg-accent-50 p-4">
                     <p className="font-semibold text-accent-800">¡Plaza reservada!</p>
                     <p className="mt-1 text-sm text-accent-800">{message}</p>
+                  </div>
+                ) : studentName ? (
+                  <div className="mt-4 space-y-4">
+                    <p className="text-sm text-ink-700">
+                      Sesión iniciada como <strong className="text-ink-900">{studentName}</strong>.
+                      Confirmamos tu plaza con los datos de tu cuenta.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={onOneClick}
+                      className={btnPrimary}
+                      disabled={status === "sending"}
+                    >
+                      {status === "sending" ? "Reservando…" : "Inscribirme en 1 clic"}
+                    </button>
+                    {message || errors._ ? (
+                      <p
+                        role="alert"
+                        className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+                      >
+                        {message || errors._}
+                      </p>
+                    ) : null}
                   </div>
                 ) : (
                   <form onSubmit={onSubmit} noValidate className="mt-4 space-y-4">

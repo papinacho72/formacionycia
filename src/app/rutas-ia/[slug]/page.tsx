@@ -261,7 +261,7 @@ export default async function RutaPage({
               <li>3. Revisión en el foro antes de continuar.</li>
               <li>4. Proyecto final presentado en la comunidad.</li>
             </ol>
-            <Link href="/comunidad#unirse" className={`${btnSecondary} mt-4 w-full`}>
+            <Link href="/unirme" className={`${btnSecondary} mt-4 w-full`}>
               Pedir revisión
             </Link>
           </div>

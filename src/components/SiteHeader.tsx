@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+
+import { LogoutButton } from "@/components/auth/LogoutButton";
 import { NAV } from "@/lib/site";
+import { firstName } from "@/lib/student-types";
 import { btnPrimary } from "@/lib/styles";
 import { Logo } from "./Logo";
 
-export function SiteHeader() {
+interface Props {
+  studentName?: string | null;
+}
+
+export function SiteHeader({ studentName = null }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -24,8 +31,35 @@ export function SiteHeader() {
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
+  const accountLinks = studentName ? (
+    <>
+      <span className="max-w-[11rem] truncate text-sm font-semibold text-ink-800">
+        Hola, {firstName(studentName)}
+      </span>
+      <Link
+        href="/mi-campus"
+        className="inline-flex min-h-9 items-center rounded-full bg-ink-900 px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+      >
+        Mi Campus
+      </Link>
+      <LogoutButton className="rounded-full px-3 py-2 text-sm font-semibold text-ink-600 transition-colors hover:text-accent-700" />
+    </>
+  ) : (
+    <>
+      <Link
+        href="/entrar"
+        className="rounded-full px-3 py-2 text-sm font-semibold text-ink-800 transition-colors hover:text-accent-700"
+      >
+        Entrar
+      </Link>
+      <Link href="/unirme" className={btnPrimary}>
+        Unirme gratis a la comunidad
+      </Link>
+    </>
+  );
+
   return (
-    <header className="sticky top-0 z-50 border-b border-surface-200/80 bg-surface-50/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-surface-200/80 bg-surface-50/90 backdrop-blur-md print:hidden">
       <div className="shell flex h-[4.6rem] items-center justify-between gap-4">
         <Link href="/" className="rounded-lg">
           <Logo />
@@ -55,14 +89,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 xl:flex">
-          <Link href="/comunidad" className="rounded-full px-3 py-2 text-sm font-semibold text-ink-800 transition-colors hover:text-accent-700">
-            Entrar
-          </Link>
-          <Link href="/comunidad#unirse" className={btnPrimary}>
-            Unirme gratis a la comunidad
-          </Link>
-        </div>
+        <div className="hidden items-center gap-2 xl:flex">{accountLinks}</div>
 
         <button
           type="button"
@@ -105,13 +132,39 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <Link
-              href="/comunidad#unirse"
-              onClick={() => setOpen(false)}
-              className={`${btnPrimary} mt-4 w-full`}
-            >
-              Unirme gratis a la comunidad
-            </Link>
+
+            {studentName ? (
+              <div className="mt-4 space-y-2 border-t border-surface-200 pt-4">
+                <p className="px-3 text-sm font-semibold text-ink-800">
+                  Hola, {firstName(studentName)}
+                </p>
+                <Link
+                  href="/mi-campus"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl bg-ink-900 px-3 py-3 text-base font-semibold text-white"
+                >
+                  Mi Campus
+                </Link>
+                <LogoutButton className="block w-full rounded-xl px-3 py-3 text-left text-base font-medium text-ink-800 hover:bg-surface-100" />
+              </div>
+            ) : (
+              <div className="mt-4 space-y-2 border-t border-surface-200 pt-4">
+                <Link
+                  href="/entrar"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-3 text-base font-medium text-ink-800 hover:bg-surface-100"
+                >
+                  Entrar
+                </Link>
+                <Link
+                  href="/unirme"
+                  onClick={() => setOpen(false)}
+                  className={`${btnPrimary} w-full`}
+                >
+                  Unirme gratis a la comunidad
+                </Link>
+              </div>
+            )}
           </nav>
         </div>
       ) : null}
