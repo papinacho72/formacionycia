@@ -12,9 +12,10 @@ import { Logo } from "./Logo";
 
 interface Props {
   studentName?: string | null;
+  associateName?: string | null;
 }
 
-export function SiteHeader({ studentName = null }: Props) {
+export function SiteHeader({ studentName = null, associateName = null }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -44,8 +45,30 @@ export function SiteHeader({ studentName = null }: Props) {
       </Link>
       <LogoutButton className="rounded-full px-3 py-2 text-sm font-semibold text-ink-600 transition-colors hover:text-accent-700" />
     </>
+  ) : associateName ? (
+    <>
+      <span className="max-w-[11rem] truncate text-sm font-semibold text-ink-800">
+        {associateName}
+      </span>
+      <Link
+        href="/portal-asociado"
+        className="inline-flex min-h-9 items-center rounded-full bg-ink-900 px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+      >
+        Portal asociado
+      </Link>
+      <LogoutButton
+        endpoint="/api/asociados/logout"
+        className="rounded-full px-3 py-2 text-sm font-semibold text-ink-600 transition-colors hover:text-accent-700"
+      />
+    </>
   ) : (
     <>
+      <Link
+        href="/entrar?rol=empresa"
+        className="rounded-full px-3 py-2 text-sm font-semibold text-ink-700 transition-colors hover:text-accent-700"
+      >
+        Empresas
+      </Link>
       <Link
         href="/entrar"
         className="rounded-full px-3 py-2 text-sm font-semibold text-ink-800 transition-colors hover:text-accent-700"
@@ -147,6 +170,21 @@ export function SiteHeader({ studentName = null }: Props) {
                 </Link>
                 <LogoutButton className="block w-full rounded-xl px-3 py-3 text-left text-base font-medium text-ink-800 hover:bg-surface-100" />
               </div>
+            ) : associateName ? (
+              <div className="mt-4 space-y-2 border-t border-surface-200 pt-4">
+                <p className="px-3 text-sm font-semibold text-ink-800">{associateName}</p>
+                <Link
+                  href="/portal-asociado"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl bg-ink-900 px-3 py-3 text-base font-semibold text-white"
+                >
+                  Portal asociado
+                </Link>
+                <LogoutButton
+                  endpoint="/api/asociados/logout"
+                  className="block w-full rounded-xl px-3 py-3 text-left text-base font-medium text-ink-800 hover:bg-surface-100"
+                />
+              </div>
             ) : (
               <div className="mt-4 space-y-2 border-t border-surface-200 pt-4">
                 <Link
@@ -155,6 +193,13 @@ export function SiteHeader({ studentName = null }: Props) {
                   className="block rounded-xl px-3 py-3 text-base font-medium text-ink-800 hover:bg-surface-100"
                 >
                   Entrar
+                </Link>
+                <Link
+                  href="/entrar?rol=empresa"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-3 text-base font-medium text-ink-800 hover:bg-surface-100"
+                >
+                  Portal empresas y centros
                 </Link>
                 <Link
                   href="/unirme"

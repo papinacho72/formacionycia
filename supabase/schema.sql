@@ -355,3 +355,130 @@ alter table public.fyc_student_sync_log enable row level security;
 -- No policies on purpose: students, enrollments and diplomas are read and
 -- written only by the server with the service role key. Anonymous access is
 -- denied, so password hashes never reach the browser or a public API.
+
+-- ---------------------------------------------------------------------------
+-- Associate portal (Empresas & Centros Asociados)
+-- Second private role. Created only by the server API: scrypt password hash,
+-- signed HTTP-only cookie with purpose tag `associate`. Webycia OS validates
+-- the convenio and provisions offers, trainees and FUNDAE trainings through
+-- `/api/sync/asociados`.
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.fyc_associates (
+  id uuid primary key default gen_random_uuid(),
+  razon_social text not null,
+  nombre_comercial text not null default '',
+  cif text not null,
+  tipo_entidad text not null default 'Empresa acogedora / empleadora',
+  municipality text not null default '',
+  contact_name text not null default '',
+  email text not null,
+  phone text not null default '',
+  password_hash text not null,
+  modalidades text[] not null default '{}',
+  sede text not null default '',
+  aulas integer not null default 0 check (aulas >= 0),
+  convenio_status text not null default 'pending'
+    check (convenio_status in ('pending','active','suspended')),
+  status text not null default 'active'
+    check (status in ('active','suspended','deleted')),
+  session_version integer not null default 1 check (session_version > 0),
+  last_login_at timestamptz,
+  rgpd_accepted_at timestamptz not null default now(),
+  rgpd_version text not null default '2026-01',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create unique index if not exists fyc_associates_email_lower_idx
+  on public.fyc_associates (lower(email));
+
+create table if not exists public.fyc_associate_offers (
+  id text primary key default ('aso-' || gen_random_uuid()::text),
+  associate_id uuid not null references public.fyc_associates(id) on delete cascade,
+  company_name text not null default '',
+  company_type text not null default 'Entidad asociada',
+  title text not null,
+  municipality text not null default '',
+  mode text not null default '',
+  type text not null default '',
+  area text not null default '',
+  duration text not null default '',
+  schedule text not null default '',
+  start_date text not null default '',
+  compensation text not null default '',
+  description text not null default '',
+  responsibilities text[] not null default '{}',
+  requirements text[] not null default '{}',
+  seats integer not null default 1 check (seats between 1 and 20),
+  status text not null default 'draft'
+    check (status in ('draft','review','published','closed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.fyc_associate_trainees (
+  id text primary key default ('tra-' || gen_random_uuid()::text),
+  associate_id uuid not null references public.fyc_associates(id) on delete cascade,
+  student_name text not null,
+  student_email text not null default '',
+  program text not null default 'Convenio de prácticas',
+  route_slug text not null default '',
+  group_name text not null default '',
+  hours integer not null default 0 check (hours >= 0),
+  progress integer not null default 0 check (progress between 0 and 100),
+  status text not null default 'active'
+    check (status in ('active','completed','paused')),
+  start_date date,
+  end_date date,
+  tutor text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.fyc_associate_trainings (
+  id text primary key default ('for-' || gen_random_uuid()::text),
+  associate_id uuid not null references public.fyc_associates(id) on delete cascade,
+  title text not null,
+  group_name text not null default '',
+  hours integer not null default 0 check (hours >= 0),
+  participants integer not null default 0 check (participants >= 0),
+  bonified boolean not null default false,
+  status text not null default 'planned'
+    check (status in ('planned','in_progress','completed')),
+  start_date date,
+  end_date date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.fyc_associate_sync_log (
+  id uuid primary key default gen_random_uuid(),
+  associate_id uuid references public.fyc_associates(id) on delete cascade,
+  event text not null,
+  delivered boolean not null default false,
+  payload jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists fyc_associates_convenio_idx
+  on public.fyc_associates (convenio_status, created_at desc);
+create index if not exists fyc_associate_offers_associate_idx
+  on public.fyc_associate_offers (associate_id, updated_at desc);
+create index if not exists fyc_associate_offers_published_idx
+  on public.fyc_associate_offers (status, updated_at desc);
+create index if not exists fyc_associate_trainees_associate_idx
+  on public.fyc_associate_trainees (associate_id, start_date desc);
+create index if not exists fyc_associate_trainings_associate_idx
+  on public.fyc_associate_trainings (associate_id, start_date desc);
+create index if not exists fyc_associate_sync_log_associate_idx
+  on public.fyc_associate_sync_log (associate_id, created_at desc);
+
+alter table public.fyc_associates enable row level security;
+alter table public.fyc_associate_offers enable row level security;
+alter table public.fyc_associate_trainees enable row level security;
+alter table public.fyc_associate_trainings enable row level security;
+alter table public.fyc_associate_sync_log enable row level security;
+
+-- No policies on purpose: every associate row is server-only. The browser
+-- never reads password hashes, candidate data or FUNDAE records directly.

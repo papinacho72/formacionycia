@@ -1,4 +1,8 @@
 import { listarHilos } from "@/lib/community-store";
+import {
+  listPublishedAssociateOfferIds,
+  listPublishedAssociateOffers,
+} from "@/lib/associate-store";
 import { ALIADOS } from "@/lib/data/alianzas";
 import { EVENTOS } from "@/lib/data/eventos";
 import { OFERTAS } from "@/lib/data/ofertas";
@@ -173,6 +177,50 @@ function mapAliado(row: Row): Aliado {
 /** Offers from Supabase, or the curated seed when the table is empty/unavailable. */
 export async function getOfertas(): Promise<Oferta[]> {
   const supabase = getSupabaseServer();
+  const base = await baseOfertas(supabase);
+  const associateOffers = await publishedAssociateOfertas();
+  return [...associateOffers, ...base];
+}
+
+/**
+ * Published offers created from `/portal-asociado` are real listings in
+ * `/ofertas`: same filters, same detail modal, same application API.
+ */
+async function publishedAssociateOfertas(): Promise<Oferta[]> {
+  try {
+    const published = await listPublishedAssociateOffers();
+    return published.map(({ offer, companyName }) => ({
+      id: offer.id,
+      titulo: offer.titulo,
+      empresa: companyName,
+      empresaTipo: "Entidad asociada",
+      municipio: normalizarMunicipio(offer.municipio),
+      modalidad: (offer.modalidad as Modalidad) ?? "Presencial",
+      tipo: (offer.tipo as TipoOferta) ?? "Junior",
+      area: (offer.area as Area) ?? "Desarrollo Web & IA",
+      duracion: offer.duracion,
+      jornada: offer.jornada,
+      incorporacion: offer.incorporacion,
+      compensacion: offer.compensacion,
+      descripcion: offer.descripcion,
+      responsabilidades: offer.responsabilidades,
+      requisitos: offer.requisitos,
+      extras: [],
+      publicada: offer.updatedAt.slice(0, 10),
+      plazas: offer.plazas,
+      destacada: false,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+function normalizarMunicipio(value: string): Municipio {
+  if (value === "Remoto" || value === "Madrid") return "Madrid / Remoto";
+  return value as Municipio;
+}
+
+async function baseOfertas(supabase: ReturnType<typeof getSupabaseServer>): Promise<Oferta[]> {
   if (!supabase) return OFERTAS;
 
   try {
@@ -301,16 +349,28 @@ export async function getAlianzas(): Promise<Aliado[]> {
 export async function getOfertaIds(): Promise<string[]> {
   const supabase = getSupabaseServer();
   const seed = OFERTAS.map((oferta) => oferta.id);
-  if (!supabase) return seed;
+  const publishedIds = await listPublishedAssociateOfferIdsSafe();
+  if (!supabase) return [...publishedIds, ...seed];
 
   try {
     const { data, error } = await supabase.from("fyc_offers").select("id").eq("active", true);
-    if (error) return seed;
+    if (error) return [...publishedIds, ...seed];
     const rows = (data ?? []) as Row[];
-    if (rows.length === 0) return seed;
-    return rows.map((row) => asString(row.id)).filter((id) => id.length > 0);
+    const base =
+      rows.length === 0
+        ? seed
+        : rows.map((row) => asString(row.id)).filter((id) => id.length > 0);
+    return [...publishedIds, ...base];
   } catch {
-    return seed;
+    return [...publishedIds, ...seed];
+  }
+}
+
+async function listPublishedAssociateOfferIdsSafe(): Promise<string[]> {
+  try {
+    return await listPublishedAssociateOfferIds();
+  } catch {
+    return [];
   }
 }
 

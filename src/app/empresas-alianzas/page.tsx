@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ContactoEmpresaForm } from "@/components/alianzas/ContactoEmpresaForm";
 import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
+import { AltaAsociadoForm } from "@/components/portal-asociado/AltaAsociadoForm";
 import { Breadcrumbs, FaqSection, PageHero, SectionHeading } from "@/components/sections";
 import {
   BENEFICIOS_EMPRESA,
@@ -52,11 +53,17 @@ export default async function EmpresasPage() {
       >
         <div className="flex flex-wrap gap-3">
           <a
-            href="#contacto"
+            href="#alta-asociado"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-accent-300"
           >
-            Hablar con el equipo
+            Alta como entidad asociada
             <Icon name="arrow" className="size-4" />
+          </a>
+          <a
+            href="#contacto"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          >
+            Hablar con el equipo
           </a>
           <a
             href="#fundae"
@@ -275,6 +282,60 @@ export default async function EmpresasPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="alta-asociado" className="scroll-mt-24 border-y border-surface-200 bg-surface-50">
+        <div className="shell grid gap-10 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-700">
+              Alta como Entidad Asociada
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink-900">
+              Vuestro propio circuito, separado del alumnado
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-700">
+              Pymes, estudios, centros de FP y academias de la Sierra Oeste podéis solicitar el
+              alta en un formulario. La solicitud llega automáticamente a Webycia OS, que valida
+              el convenio y os da de alta en Empresas &amp; Convenios FUNDAE.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-ink-700">
+              {[
+                "Portal propio con ficha de entidad, sede y aulas.",
+                "Vacantes que pasan a revisión y se publican en /ofertas.",
+                "Candidatos postulados, con sus datos de contacto.",
+                "Alumnos en prácticas y formaciones FUNDAE bajo seguimiento.",
+              ].map((item) => (
+                <li key={item} className="flex gap-2">
+                  <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-ink-700">
+              ¿Ya tenéis cuenta?{" "}
+              <a
+                href="/entrar?rol=empresa"
+                className="font-semibold text-accent-700 underline underline-offset-2"
+              >
+                Entrar al portal asociado
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className={`${card} p-6 sm:p-8`}>
+            <h3 className="font-display text-xl font-semibold text-ink-900">
+              Solicitud de alta
+            </h3>
+            <p className="mt-1 text-sm text-ink-700">
+              Los campos con <span aria-hidden="true">*</span> son obligatorios. El convenio
+              empieza en estado «En validación».
+            </p>
+            <div className="mt-5">
+              <AltaAsociadoForm />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="contacto" className="scroll-mt-24 border-y border-surface-200 bg-white">

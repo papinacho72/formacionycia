@@ -26,7 +26,8 @@ export type EmpresaTipo =
   | "Startup"
   | "Pyme local"
   | "Consultora"
-  | "Industria";
+  | "Industria"
+  | "Entidad asociada";
 
 export interface Oferta {
   id: string;

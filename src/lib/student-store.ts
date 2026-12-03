@@ -68,7 +68,21 @@ interface MemoryApplication {
   ofertaId: string;
   name: string;
   email: string;
+  availability: string;
+  message: string;
   studentId: string | null;
+  status: string;
+  createdAt: string;
+}
+
+/** Candidate view for an associate who owns the offer. */
+export interface OfferCandidate {
+  id: string;
+  offerId: string;
+  name: string;
+  email: string;
+  availability: string;
+  message: string;
   status: string;
   createdAt: string;
 }
@@ -494,6 +508,8 @@ export async function recordApplication(
       ofertaId: input.ofertaId,
       name: input.name,
       email,
+      availability: input.availability,
+      message: input.message,
       studentId: input.studentId ?? null,
       status: "new",
       createdAt: nowIso(),
@@ -805,4 +821,54 @@ export async function recordStudentSyncLog(
 
 export function listStudentSyncLogForTests(studentId: string): SyncLogEntry[] {
   return memory().syncLog.filter((entry) => entry.studentId === studentId);
+}
+
+/**
+ * Candidates for the offers owned by an associate portal account.
+ * Reads the same applications students create from `/ofertas`, so the associate
+ * sees exactly what the candidate submitted.
+ */
+export async function listApplicationsByOfferIds(
+  offerIds: readonly string[],
+): Promise<OfferCandidate[]> {
+  if (offerIds.length === 0) return [];
+  const supabase = db();
+
+  if (!supabase) {
+    return memory()
+      .applications.filter((item) => offerIds.includes(item.ofertaId))
+      .map((item) => ({
+        id: item.id,
+        offerId: item.ofertaId,
+        name: item.name,
+        email: item.email,
+        availability: item.availability,
+        message: item.message,
+        status: item.status,
+        createdAt: item.createdAt,
+      }))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+
+  const { data, error } = await supabase
+    .from("fyc_applications")
+    .select("*")
+    .in("offer_id", [...offerIds])
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("[students] Supabase candidate lookup failed", error.code);
+    return [];
+  }
+
+  return ((data ?? []) as Row[]).map((row) => ({
+    id: str(row.id),
+    offerId: str(row.offer_id),
+    name: str(row.name),
+    email: str(row.email).toLowerCase(),
+    availability: str(row.availability),
+    message: str(row.message),
+    status: str(row.status, "new"),
+    createdAt: str(row.created_at, nowIso()),
+  }));
 }

@@ -34,7 +34,14 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/mi-campus", "/entrar", "/unirme"],
+        disallow: [
+          "/api/",
+          "/_next/",
+          "/mi-campus",
+          "/portal-asociado",
+          "/entrar",
+          "/unirme",
+        ],
       },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,

@@ -55,6 +55,20 @@ verificables (`FYC-2026-XXXX`). Webycia OS provisiona matrículas y diplomas con
 `POST /api/sync/students` y, si `WEBYCIA_OS_WEBHOOK_URL` está definido, recibe el evento de alta
 al instante. Contrato en [`docs/webycia-os-sync.md`](./docs/webycia-os-sync.md).
 
+## Portal asociado (`/portal-asociado`)
+
+Segundo rol privado, separado del alumnado. Pymes, estudios, centros de FP y academias solicitan
+el alta en `/empresas-alianzas` (sección «Alta como Entidad Asociada»). La entidad se guarda en
+`fyc_associates` con convenio `En validación`, hash scrypt y cookie propia
+(`fyc_associate_session`). El acceso se hace desde `/entrar?rol=empresa`; una cookie de alumno
+nunca abre el portal asociado y viceversa.
+
+El portal muestra la ficha corporativa editable (datos, sede y aulas), el estado del convenio, las
+vacantes con sus candidatos y el seguimiento de alumnos en prácticas y formaciones FUNDAE. Las
+vacantes recorren `borrador → revisión → publicada/cerrada`; al publicarse aparecen en `/ofertas`
+con el mismo formulario de candidatura. Webycia OS valida el convenio y provisiona ofertas,
+alumnos y formaciones con `POST /api/sync/asociados`.
+
 ## Scripts
 
 | Script | Qué hace |
@@ -74,11 +88,12 @@ al instante. Contrato en [`docs/webycia-os-sync.md`](./docs/webycia-os-sync.md).
 - `/eventos` · agenda por mes y formato con inscripción en un clic
 - `/rutas-ia` · cuatro itinerarios; `/rutas-ia/[slug]` y guía descargable
 - `/comunidad` · categorías, hilos, respuestas y presentaciones
-- `/empresas-alianzas` · convenios, talento, FUNDAE y formulario B2B
+- `/empresas-alianzas` · convenios, talento, FUNDAE, alta de entidad asociada y formulario B2B
 - `/unirme` · alta real de alumno con consentimiento RGPD
-- `/entrar` · inicio de sesión de alumno
+- `/entrar` · acceso por rol: alumno (`/mi-campus`) o empresa/centro (`/portal-asociado`)
 - `/mi-campus` · área privada: perfil, rutas, eventos, candidaturas y diplomas
 - `/mi-campus/diplomas/[code]` · diploma imprimible verificable
+- `/portal-asociado` · área privada de la entidad: ficha, vacantes, candidatos, alumnos y FUNDAE
 - `/legal/*` · aviso legal, privacidad y cookies
 - `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.webmanifest`, `/opengraph-image`
 

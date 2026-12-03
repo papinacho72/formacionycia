@@ -291,3 +291,93 @@ recurso: `student`, `enrollment` o `diploma`.
 
 El código debe cumplir `^FYC-[0-9]{4}-[A-Z0-9]{4}$`. El alumno lo ve en `/mi-campus` y puede
 imprimirlo o guardarlo en PDF desde `/mi-campus/diplomas/<código>`.
+
+## Portal Asociado · `POST /api/sync/asociados`
+
+Segundo rol privado (empresas y centros). La entidad se crea en el alta pública con convenio
+`pending`; Webycia OS valida el alta, lo pasa a `active` y provisiona ofertas, alumnos y
+formaciones FUNDAE.
+
+Recursos: `associate`, `offer`, `trainee`, `training`.
+
+### Validar el alta de una entidad
+
+```json
+{
+  "resource": "associate",
+  "action": "upsert",
+  "associate": {
+    "email": "alta@aulasierra.example",
+    "convenioStatus": "active"
+  }
+}
+```
+
+Si la entidad aún no existe se puede crear con `razonSocial`, `cif`, `personaContacto`,
+`municipio`, `tipoEntidad`, `password` (mínimo 8 caracteres) y `convenioStatus`. Con `action:
+"delete"` se marca `status: deleted` y la sesión deja de ser válida.
+
+### Aprobar o cerrar una oferta
+
+```json
+{
+  "resource": "offer",
+  "action": "upsert",
+  "offer": {
+    "associateId": "<uuid>",
+    "id": "aso-<uuid>",
+    "status": "published"
+  }
+}
+```
+
+Estados válidos: `draft`, `review`, `published`, `closed`. Solo las `published` aparecen en
+`/ofertas` y aceptan candidaturas.
+
+### Alumno en convenio de prácticas
+
+```json
+{
+  "resource": "trainee",
+  "action": "upsert",
+  "trainee": {
+    "associateId": "<uuid>",
+    "id": "tra-<uuid>",
+    "studentName": "Lucía Gómez",
+    "studentEmail": "lucia@example.com",
+    "programa": "Convenio de prácticas",
+    "routeSlug": "desarrollo-web-ia",
+    "groupName": "Grupo enero",
+    "hours": 300,
+    "progress": 40,
+    "status": "active",
+    "startDate": "2026-01-10",
+    "endDate": "2026-05-10",
+    "tutor": "Ana Torres"
+  }
+}
+```
+
+### Formación bonificada FUNDAE
+
+```json
+{
+  "resource": "training",
+  "action": "upsert",
+  "training": {
+    "associateId": "<uuid>",
+    "id": "for-<uuid>",
+    "title": "IA aplicada para equipos",
+    "groupName": "Grupo A",
+    "hours": 20,
+    "participants": 12,
+    "bonified": true,
+    "status": "in_progress",
+    "startDate": "2026-02-01",
+    "endDate": "2026-02-20"
+  }
+}
+```
+
+La entidad resuelve `associateId` o `email`. Sin `associateId`, se puede enviar el `email`
+corporativo de la entidad. Todos los registros se guardan solo en servidor (RLS sin políticas).

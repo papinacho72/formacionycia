@@ -20,10 +20,13 @@ Operational contract for agents working in this repository. Read it before writi
 | 2. Agenda | `/eventos` | Agenda by month/format; one-click registration API |
 | 3. Rutas IA | `/rutas-ia`, `/rutas-ia/[slug]` | Four itineraries + downloadable text guide `/rutas-ia/[slug]/guia` |
 | 4. Comunidad | `/comunidad` | Categories, threads, replies, new-thread modal |
-| 5. Alianzas | `/empresas-alianzas` | Convenios, talent, FUNDAE, allies, B2B form |
+| 5. Alianzas | `/empresas-alianzas` | Convenios, talent, FUNDAE, allies, alta de Entidad Asociada, B2B form |
+| Portal Asociado | `/portal-asociado` | Private area for empresas y centros: ficha, convenio, vacantes, candidatos, alumnos y FUNDAE |
 | Legal | `/legal/{aviso-legal,privacidad,cookies}` | RGPD/LOPDGDD, CMP |
 
-APIs: `POST /api/candidaturas`, `POST /api/inscripciones`, `GET|POST /api/comunidad/hilos`, `POST /api/comunidad/hilos/[id]/respuestas`, `POST /api/contacto-empresa`. All are rate-limited, validated and fail closed.
+APIs: `POST /api/candidaturas`, `POST /api/inscripciones`, `GET|POST /api/comunidad/hilos`, `POST /api/comunidad/hilos/[id]/respuestas`, `POST /api/contacto-empresa`, `POST /api/asociados/{registro,login,logout}`, `GET /api/asociados/sesion`, `PATCH /api/asociados/perfil`, `POST /api/asociados/ofertas`, `PATCH /api/asociados/ofertas/[id]`, `POST /api/sync/asociados`. All are rate-limited, validated and fail closed.
+
+Private roles: `/mi-campus` (alumno, cookie `fyc_student_session`) and `/portal-asociado` (empresa/centro, cookie `fyc_associate_session`). Sessions are role-tagged and never interchangeable; `/entrar` selects the role.
 
 ## 3. Stack and architecture
 
