@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { ComunidadBoard } from "@/components/comunidad/ComunidadBoard";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHero } from "@/components/sections";
-import { CATEGORIAS, HILOS_SEED } from "@/lib/data/comunidad";
+import { CATEGORIAS } from "@/lib/data/comunidad";
+import { getHilos } from "@/lib/data/queries";
 import { buildBreadcrumbJsonLd, buildJsonLdGraph, buildPageSocial } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -18,7 +19,11 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function ComunidadPage() {
+export const revalidate = 30;
+
+export default async function ComunidadPage() {
+  const hilos = await getHilos();
+
   return (
     <>
       <JsonLd
@@ -39,10 +44,10 @@ export default function ComunidadPage() {
       >
         <ul className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <li className="rounded-full border border-white/20 px-3 py-1.5">
-            {HILOS_SEED.length} hilos abiertos
+            {hilos.length} hilos abiertos
           </li>
           <li className="rounded-full border border-white/20 px-3 py-1.5">
-            {HILOS_SEED.reduce((total, hilo) => total + hilo.respuestas.length, 0)} respuestas
+            {hilos.reduce((total, hilo) => total + hilo.respuestas.length, 0)} respuestas
           </li>
           <li className="rounded-full border border-white/20 px-3 py-1.5">
             Mentoría de profesionales de la zona
@@ -50,7 +55,7 @@ export default function ComunidadPage() {
         </ul>
       </PageHero>
 
-      <ComunidadBoard hilosIniciales={HILOS_SEED} categorias={CATEGORIAS} />
+      <ComunidadBoard hilosIniciales={hilos} categorias={CATEGORIAS} />
 
       <section className="border-t border-surface-200 bg-white" aria-labelledby="normas-titulo">
         <div className="shell py-14 sm:py-16">

@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHero } from "@/components/sections";
-import { RUTAS, getRuta } from "@/lib/data/rutas";
+import { getRutaBySlug, getRutas } from "@/lib/data/queries";
+import { RUTAS } from "@/lib/data/rutas";
 import {
   buildBreadcrumbJsonLd,
   buildCourseJsonLd,
@@ -21,6 +22,8 @@ const ACCENT_BG = {
   ink: "bg-ink-900 text-white ring-ink-800",
 } as const;
 
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return RUTAS.map((ruta) => ({ slug: ruta.slug }));
 }
@@ -31,7 +34,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const ruta = getRuta(slug);
+  const ruta = await getRutaBySlug(slug);
   if (!ruta) {
     return { title: "Ruta no encontrada" };
   }
@@ -54,10 +57,11 @@ export default async function RutaPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const ruta = getRuta(slug);
+  const rutas = await getRutas();
+  const ruta = rutas.find((item) => item.slug === slug);
   if (!ruta) notFound();
 
-  const relacionadas = RUTAS.filter((item) => item.slug !== ruta.slug);
+  const relacionadas = rutas.filter((item) => item.slug !== ruta.slug);
 
   return (
     <>

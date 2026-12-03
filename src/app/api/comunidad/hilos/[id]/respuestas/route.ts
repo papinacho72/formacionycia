@@ -29,7 +29,7 @@ export async function POST(
   const supabase = getSupabaseServer();
   if (supabase) {
     const { data: hilo, error: hiloError } = await supabase
-      .from("hilos")
+      .from("fyc_forum_threads")
       .select("id")
       .eq("id", id)
       .maybeSingle();
@@ -43,13 +43,14 @@ export async function POST(
     }
 
     const { data, error } = await supabase
-      .from("respuestas")
+      .from("fyc_forum_replies")
       .insert({
-        hilo_id: id,
-        autor: validation.data.autor,
-        contenido: validation.data.contenido,
+        thread_id: id,
+        author: validation.data.autor,
+        role: "Miembro",
+        content: validation.data.contenido,
       })
-      .select("id, autor, contenido, created_at")
+      .select("id, author, role, content, created_at")
       .single();
 
     if (error || !data) {
@@ -61,9 +62,9 @@ export async function POST(
       ok: true,
       respuesta: {
         id: String(data.id),
-        autor: String(data.autor),
-        rol: "Miembro",
-        contenido: String(data.contenido),
+        autor: String(data.author),
+        rol: String(data.role ?? "Miembro"),
+        contenido: String(data.content),
         fecha: String(data.created_at).slice(0, 10),
       },
       message: "Respuesta publicada.",

@@ -1,5 +1,6 @@
 import { apiError, apiJson, rateLimitResponse, readJsonBody } from "@/lib/api";
-import { crearHilo, listarHilos } from "@/lib/community-store";
+import { crearHilo } from "@/lib/community-store";
+import { getHilos } from "@/lib/data/queries";
 import { isProbablySpamBot } from "@/lib/email";
 import { checkRateLimit, clientKey } from "@/lib/rate-limit";
 import { getSupabaseServer } from "@/lib/supabase";
@@ -8,7 +9,7 @@ import { validateHilo } from "@/lib/validation";
 export const dynamic = "force-dynamic";
 
 export async function GET(): Promise<Response> {
-  return apiJson({ ok: true, hilos: listarHilos() });
+  return apiJson({ ok: true, hilos: await getHilos() });
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -30,14 +31,15 @@ export async function POST(request: Request): Promise<Response> {
   let hilo;
   if (supabase) {
     const { data, error } = await supabase
-      .from("hilos")
+      .from("fyc_forum_threads")
       .insert({
-        categoria_id: validation.data.categoriaId,
-        titulo: validation.data.titulo,
-        autor: validation.data.autor,
-        contenido: validation.data.contenido,
+        category_id: validation.data.categoriaId,
+        title: validation.data.titulo,
+        author: validation.data.autor,
+        role: "Miembro",
+        content: validation.data.contenido,
       })
-      .select("id, categoria_id, titulo, autor, contenido, created_at")
+      .select("id, category_id, title, author, role, content, created_at")
       .single();
 
     if (error || !data) {
@@ -47,11 +49,11 @@ export async function POST(request: Request): Promise<Response> {
 
     hilo = {
       id: String(data.id),
-      categoriaId: String(data.categoria_id),
-      titulo: String(data.titulo),
-      autor: String(data.autor),
-      rol: "Miembro",
-      contenido: String(data.contenido),
+      categoriaId: String(data.category_id),
+      titulo: String(data.title),
+      autor: String(data.author),
+      rol: String(data.role ?? "Miembro"),
+      contenido: String(data.content),
       fecha: String(data.created_at).slice(0, 10),
       vistas: 0,
       respuestas: [],

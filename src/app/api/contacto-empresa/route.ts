@@ -37,13 +37,13 @@ export async function POST(request: Request): Promise<Response> {
 
   const supabase = getSupabaseServer();
   if (supabase) {
-    const { error } = await supabase.from("contactos_empresa").insert({
-      empresa: validation.data.empresa,
-      nombre: validation.data.nombre,
+    const { error } = await supabase.from("fyc_leads_alliances").insert({
+      company: validation.data.empresa,
+      contact_name: validation.data.nombre,
       email: validation.data.email,
-      tipo: validation.data.tipo,
-      mensaje: validation.data.mensaje,
-      estado: "nueva",
+      organization_type: validation.data.tipo,
+      message: validation.data.mensaje,
+      status: "new",
     });
     if (error) {
       console.error("[empresas] Supabase insert failed", error.code);

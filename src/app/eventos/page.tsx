@@ -5,7 +5,7 @@ import { EventosAgenda } from "@/components/eventos/EventosAgenda";
 import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, CtaBand, PageHero } from "@/components/sections";
-import { EVENTOS } from "@/lib/data/eventos";
+import { getEventos } from "@/lib/data/queries";
 import {
   buildBreadcrumbJsonLd,
   buildEventJsonLd,
@@ -47,7 +47,11 @@ const FORMATOS = [
   },
 ];
 
-export default function EventosPage() {
+export const revalidate = 30;
+
+export default async function EventosPage() {
+  const eventos = await getEventos();
+
   return (
     <>
       <JsonLd
@@ -56,7 +60,7 @@ export default function EventosPage() {
             { name: "Inicio", path: "/" },
             { name: "Eventos", path: "/eventos" },
           ]),
-          ...EVENTOS.map((evento) => buildEventJsonLd(evento)),
+          ...eventos.map((evento) => buildEventJsonLd(evento)),
         ])}
       />
 
@@ -69,10 +73,10 @@ export default function EventosPage() {
       >
         <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <span className="rounded-full border border-white/20 px-3 py-1.5">
-            {EVENTOS.length} encuentros programados
+            {eventos.length} encuentros programados
           </span>
           <span className="rounded-full border border-white/20 px-3 py-1.5">
-            {EVENTOS.reduce((total, evento) => total + evento.plazasLibres, 0)} plazas libres
+            {eventos.reduce((total, evento) => total + evento.plazasLibres, 0)} plazas libres
           </span>
           <span className="rounded-full border border-white/20 px-3 py-1.5">
             Inscripción sin cuenta
@@ -80,7 +84,7 @@ export default function EventosPage() {
         </div>
       </PageHero>
 
-      <EventosAgenda eventos={EVENTOS} />
+      <EventosAgenda eventos={eventos} />
 
       <section className="border-t border-surface-200 bg-white" aria-labelledby="como-son">
         <div className="shell py-14 sm:py-16">

@@ -15,9 +15,7 @@ import {
   METRICAS,
   TESTIMONIOS,
 } from "@/lib/data/comunidad";
-import { EVENTOS } from "@/lib/data/eventos";
-import { OFERTAS } from "@/lib/data/ofertas";
-import { RUTAS } from "@/lib/data/rutas";
+import { getEventos, getOfertas, getRutas } from "@/lib/data/queries";
 import { formatFecha } from "@/lib/format";
 import { buildFaqJsonLd, buildJsonLdGraph } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -114,12 +112,19 @@ const PILARES: Pilar[] = [
   },
 ];
 
-const eventosOrdenados = [...EVENTOS].sort((a, b) => a.fecha.localeCompare(b.fecha));
-const proximoEvento = eventosOrdenados[0];
-const proximosEventos = eventosOrdenados.slice(0, 3);
-const ofertasDestacadas = OFERTAS.filter((oferta) => oferta.destacada).slice(0, 3);
+export const revalidate = 30;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [ofertas, eventos, rutas] = await Promise.all([
+    getOfertas(),
+    getEventos(),
+    getRutas(),
+  ]);
+  const eventosOrdenados = [...eventos].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const proximoEvento = eventosOrdenados[0];
+  const proximosEventos = eventosOrdenados.slice(0, 3);
+  const ofertasDestacadas = ofertas.filter((oferta) => oferta.destacada).slice(0, 3);
+
   return (
     <>
       <JsonLd data={buildJsonLdGraph([buildFaqJsonLd(FAQ_PORTADA)])} />
@@ -441,7 +446,7 @@ export default function HomePage() {
             Rutas formativas de IA
           </h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
-            {RUTAS.map((ruta) => (
+            {rutas.map((ruta) => (
               <li key={ruta.slug} className={`${card} card-hover p-6`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={badgeAccent}>{ruta.area}</span>
@@ -475,7 +480,7 @@ export default function HomePage() {
           description="Condiciones, municipio, modalidad y compensación desde el primer vistazo. Sin «salario competitivo» escondido en la letra pequeña."
           action={
             <Link href="/ofertas" className={btnSecondary}>
-              Ver las {OFERTAS.length} ofertas
+              Ver las {ofertas.length} ofertas
             </Link>
           }
         />

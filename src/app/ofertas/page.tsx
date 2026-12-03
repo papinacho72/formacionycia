@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { OfertasExplorer } from "@/components/ofertas/OfertasExplorer";
 import { Breadcrumbs, CtaBand, PageHero } from "@/components/sections";
-import { OFERTAS } from "@/lib/data/ofertas";
+import { getOfertas } from "@/lib/data/queries";
 import { buildBreadcrumbJsonLd, buildJsonLdGraph, buildPageSocial, absoluteUrl } from "@/lib/seo";
 import { badgeAccent, btnSecondary, card } from "@/lib/styles";
 
@@ -39,13 +39,17 @@ const PASOS = [
   },
 ];
 
-export default function OfertasPage() {
+export const revalidate = 30;
+
+export default async function OfertasPage() {
+  const ofertas = await getOfertas();
+
   const itemList = {
     "@type": "ItemList",
     "@id": `${absoluteUrl("/ofertas")}#listado`,
     name: "Ofertas de prácticas y empleo junior en la Sierra Oeste",
-    numberOfItems: OFERTAS.length,
-    itemListElement: OFERTAS.map((oferta, index) => ({
+    numberOfItems: ofertas.length,
+    itemListElement: ofertas.map((oferta, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: `${oferta.titulo} · ${oferta.empresa}`,
@@ -74,7 +78,7 @@ export default function OfertasPage() {
       >
         <ul className="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
           <li className="rounded-full border border-white/20 px-3 py-1.5">
-            {OFERTAS.length} ofertas activas
+            {ofertas.length} ofertas activas
           </li>
           <li className="rounded-full border border-white/20 px-3 py-1.5">
             Compensación siempre publicada
@@ -85,7 +89,7 @@ export default function OfertasPage() {
         </ul>
       </PageHero>
 
-      <OfertasExplorer ofertas={OFERTAS} />
+      <OfertasExplorer ofertas={ofertas} />
 
       <section className="border-t border-surface-200 bg-white" aria-labelledby="como-funciona">
         <div className="shell py-16 sm:py-20">

@@ -115,7 +115,17 @@ describe("gobernanza del repositorio", () => {
 
   it("existe el esquema SQL de Supabase con RLS", () => {
     const schema = read("supabase/schema.sql");
-    expect(schema).toContain("create table if not exists public.candidaturas");
+    for (const table of [
+      "fyc_offers",
+      "fyc_events",
+      "fyc_routes",
+      "fyc_forum_threads",
+      "fyc_leads_alliances",
+      "fyc_applications",
+      "fyc_registrations",
+    ]) {
+      expect(schema).toContain(`create table if not exists public.${table}`);
+    }
     expect(schema).toContain("enable row level security");
     expect(schema).toContain("create policy");
   });

@@ -1,5 +1,8 @@
-import { RUTAS, getRuta } from "@/lib/data/rutas";
+import { getRutaBySlug } from "@/lib/data/queries";
+import { RUTAS } from "@/lib/data/rutas";
 import { buildGuiaTexto } from "@/lib/guia";
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return RUTAS.map((ruta) => ({ slug: ruta.slug }));
@@ -10,7 +13,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> },
 ): Promise<Response> {
   const { slug } = await params;
-  const ruta = getRuta(slug);
+  const ruta = await getRutaBySlug(slug);
   if (!ruta) {
     return new Response("Ruta no encontrada", { status: 404 });
   }

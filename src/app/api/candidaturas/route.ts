@@ -1,4 +1,5 @@
 import { apiError, apiJson, rateLimitResponse, readJsonBody } from "@/lib/api";
+import { getOfertaIds } from "@/lib/data/queries";
 import { isProbablySpamBot } from "@/lib/email";
 import { checkRateLimit, clientKey } from "@/lib/rate-limit";
 import { getSupabaseServer } from "@/lib/supabase";
@@ -34,19 +35,19 @@ export async function POST(request: Request): Promise<Response> {
     return apiJson({ ok: true, message: "Candidatura recibida." });
   }
 
-  const validation = validateCandidatura(parsed.value);
+  const validation = validateCandidatura(parsed.value, await getOfertaIds());
   if (!validation.ok) return apiError(validation.errors, 422);
 
   const supabase = getSupabaseServer();
   if (supabase) {
-    const { error } = await supabase.from("candidaturas").insert({
-      oferta_id: validation.data.ofertaId,
-      nombre: validation.data.nombre,
+    const { error } = await supabase.from("fyc_applications").insert({
+      offer_id: validation.data.ofertaId,
+      name: validation.data.nombre,
       email: validation.data.email,
-      telefono: validation.data.telefono ?? null,
-      disponibilidad: validation.data.disponibilidad,
-      mensaje: validation.data.mensaje,
-      estado: "nueva",
+      phone: validation.data.telefono ?? null,
+      availability: validation.data.disponibilidad,
+      message: validation.data.mensaje,
+      status: "new",
     });
 
     if (error) {

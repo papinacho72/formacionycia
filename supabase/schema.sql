@@ -1,184 +1,266 @@
 -- Formación&cia · Supabase schema (PostgreSQL)
--- Clean, production-ready schema for offers, events, applications,
--- event registrations, community threads/replies and B2B leads.
--- The public site falls back to the curated seed dataset in src/lib/data
--- when NEXT_PUBLIC_SUPABASE_URL is not configured.
+-- Dynamic content source for Webycia OS.
+--
+-- The public site reads from the `fyc_*` tables and falls back to the curated
+-- seed dataset in src/lib/data when Supabase is not configured or a table is
+-- empty. Every write goes through the server API or the authenticated
+-- `/api/sync/*` endpoints using the service role key.
 
 create extension if not exists "pgcrypto";
+
+-- ---------------------------------------------------------------------------
+-- Remote settings (pre-launch firewall, feature flags)
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.fyc_settings (
+  key text primary key,
+  value text not null,
+  updated_at timestamptz not null default now()
+);
+
+insert into public.fyc_settings (key, value)
+values ('site_lock_enabled', 'true')
+on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- Reference content
 -- ---------------------------------------------------------------------------
 
-create table if not exists public.ofertas (
+create table if not exists public.fyc_offers (
   id text primary key,
-  titulo text not null,
-  empresa text not null,
-  empresa_tipo text not null check (empresa_tipo in ('Centro formativo','Startup','Pyme local','Consultora','Industria')),
-  municipio text not null,
-  modalidad text not null check (modalidad in ('Presencial','Híbrido','Remoto')),
-  tipo text not null check (tipo in ('Prácticas curriculares','Prácticas extracurriculares','Contrato formación','Junior')),
-  area text not null check (area in ('Desarrollo Web & IA','Data Science','Ciberseguridad','Diseño Digital')),
-  duracion text not null,
-  jornada text not null,
-  incorporacion text not null,
-  compensacion text not null,
-  descripcion text not null,
-  responsabilidades text[] not null default '{}',
-  requisitos text[] not null default '{}',
+  title text not null,
+  company text not null,
+  company_type text not null default 'Empresa',
+  municipality text not null default '',
+  mode text not null default 'Presencial',
+  type text not null default 'Junior',
+  area text not null default 'Desarrollo Web & IA',
+  duration text not null default '',
+  schedule text not null default '',
+  start_date text not null default '',
+  compensation text not null default '',
+  description text not null default '',
+  responsibilities text[] not null default '{}',
+  requirements text[] not null default '{}',
   extras text[] not null default '{}',
-  publicada date not null,
-  plazas integer not null default 1 check (plazas > 0),
-  destacada boolean not null default false,
-  activa boolean not null default true,
-  created_at timestamptz not null default now()
+  published_at date not null default current_date,
+  seats integer not null default 1 check (seats > 0),
+  featured boolean not null default false,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 
-create table if not exists public.eventos (
+create table if not exists public.fyc_events (
   id text primary key,
-  titulo text not null,
-  tipo text not null check (tipo in ('Meetup','Taller','Hackathon','Charla','Feria')),
-  fecha date not null,
-  hora time not null,
-  duracion text not null,
-  formato text not null check (formato in ('Presencial','Online','Híbrido')),
-  lugar text not null,
-  municipio text not null,
-  ponentes text[] not null default '{}',
-  descripcion text not null,
-  programa text[] not null default '{}',
-  plazas integer not null check (plazas > 0),
-  plazas_libres integer not null default 0 check (plazas_libres >= 0),
-  nivel text not null,
-  precio text not null default 'Gratis',
-  destacado boolean not null default false,
+  title text not null,
+  type text not null default 'Meetup',
+  event_date date not null default current_date,
+  event_time time not null default '18:00',
+  duration text not null default '',
+  format text not null default 'Presencial',
+  venue text not null default '',
+  municipality text not null default '',
+  speakers text[] not null default '{}',
+  description text not null default '',
+  agenda text[] not null default '{}',
+  seats integer not null default 1 check (seats > 0),
+  seats_available integer not null default 0 check (seats_available >= 0),
+  level text not null default 'Todos los niveles',
+  price text not null default 'Gratis',
+  featured boolean not null default false,
+  published boolean not null default true,
   created_at timestamptz not null default now(),
-  constraint plazas_coherentes check (plazas_libres <= plazas)
+  updated_at timestamptz not null default now(),
+  constraint fyc_event_seats_coherent check (seats_available <= seats)
 );
 
-create table if not exists public.hilos (
+create table if not exists public.fyc_routes (
+  slug text primary key,
+  title text not null,
+  area text not null default 'Desarrollo Web & IA',
+  summary text not null default '',
+  description text not null default '',
+  level text not null default 'Desde cero',
+  duration text not null default '',
+  hours integer not null default 0 check (hours >= 0),
+  key_tools text[] not null default '{}',
+  outcomes text[] not null default '{}',
+  final_project text not null default '',
+  requirements text not null default '',
+  accent text not null default 'accent',
+  modules jsonb not null default '[]'::jsonb,
+  published boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.fyc_forum_threads (
+  id text primary key,
+  category_id text not null,
+  title text not null,
+  author text not null,
+  role text not null default 'Miembro',
+  content text not null,
+  views integer not null default 0,
+  pinned boolean not null default false,
+  published boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.fyc_forum_replies (
   id uuid primary key default gen_random_uuid(),
-  categoria_id text not null check (categoria_id in ('presentaciones','dudas-codigo-ia','portfolio-cv','proyectos-sierra')),
-  titulo text not null check (char_length(titulo) between 8 and 120),
-  autor text not null check (char_length(autor) between 2 and 60),
-  contenido text not null check (char_length(contenido) between 20 and 2000),
-  fijado boolean not null default false,
-  vistas integer not null default 0,
+  thread_id text not null references public.fyc_forum_threads(id) on delete cascade,
+  author text not null,
+  role text not null default 'Miembro',
+  content text not null,
   created_at timestamptz not null default now()
 );
 
-create table if not exists public.respuestas (
-  id uuid primary key default gen_random_uuid(),
-  hilo_id uuid not null references public.hilos(id) on delete cascade,
-  autor text not null check (char_length(autor) between 2 and 60),
-  contenido text not null check (char_length(contenido) between 2 and 1500),
-  created_at timestamptz not null default now()
+create table if not exists public.fyc_alliances (
+  id text primary key,
+  name text not null,
+  type text not null,
+  municipality text not null default '',
+  contribution text not null default '',
+  active boolean not null default true,
+  sort_order integer not null default 100,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 
 -- ---------------------------------------------------------------------------
--- Inbound leads
+-- Inbound leads and applications
 -- ---------------------------------------------------------------------------
 
-create table if not exists public.candidaturas (
+create table if not exists public.fyc_leads_alliances (
   id uuid primary key default gen_random_uuid(),
-  oferta_id text not null references public.ofertas(id) on delete restrict,
-  nombre text not null check (char_length(nombre) between 2 and 80),
+  company text not null,
+  contact_name text not null,
   email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'),
-  telefono text,
-  disponibilidad text not null,
-  mensaje text not null check (char_length(mensaje) between 20 and 1200),
-  estado text not null default 'nueva' check (estado in ('nueva','revisada','contactada','descartada')),
+  organization_type text not null,
+  message text not null,
+  status text not null default 'new'
+    check (status in ('new','contacted','agreement','discarded')),
   created_at timestamptz not null default now()
 );
 
-create table if not exists public.inscripciones (
+create table if not exists public.fyc_applications (
   id uuid primary key default gen_random_uuid(),
-  evento_id text not null references public.eventos(id) on delete restrict,
-  nombre text not null check (char_length(nombre) between 2 and 80),
+  offer_id text not null,
+  name text not null,
   email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'),
-  municipio text not null,
-  estado text not null default 'confirmada' check (estado in ('confirmada','lista_espera','cancelada')),
+  phone text,
+  availability text not null default '',
+  message text not null,
+  status text not null default 'new'
+    check (status in ('new','reviewed','contacted','discarded')),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.fyc_registrations (
+  id uuid primary key default gen_random_uuid(),
+  event_id text not null,
+  name text not null,
+  email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'),
+  municipality text not null default '',
+  status text not null default 'confirmed'
+    check (status in ('confirmed','waitlist','cancelled')),
   created_at timestamptz not null default now(),
-  unique (evento_id, email)
-);
-
-create table if not exists public.contactos_empresa (
-  id uuid primary key default gen_random_uuid(),
-  empresa text not null,
-  nombre text not null,
-  email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'),
-  tipo text not null check (tipo in ('Centro formativo','Pyme','Ayuntamiento','Otro')),
-  mensaje text not null check (char_length(mensaje) between 20 and 1500),
-  estado text not null default 'nueva' check (estado in ('nueva','contactada','convenio','descartada')),
-  created_at timestamptz not null default now()
+  unique (event_id, email)
 );
 
 -- ---------------------------------------------------------------------------
 -- Indexes
 -- ---------------------------------------------------------------------------
 
-create index if not exists ofertas_publicadas_idx on public.ofertas (activa, publicada desc);
-create index if not exists ofertas_filtros_idx on public.ofertas (municipio, modalidad, tipo, area);
-create index if not exists eventos_fecha_idx on public.eventos (fecha);
-create index if not exists hilos_categoria_idx on public.hilos (categoria_id, created_at desc);
-create index if not exists respuestas_hilo_idx on public.respuestas (hilo_id, created_at);
-create index if not exists candidaturas_oferta_idx on public.candidaturas (oferta_id, created_at desc);
-create index if not exists inscripciones_evento_idx on public.inscripciones (evento_id, created_at desc);
+create index if not exists fyc_offers_active_idx on public.fyc_offers (active, published_at desc);
+create index if not exists fyc_offers_filters_idx on public.fyc_offers (municipality, mode, type, area);
+create index if not exists fyc_events_date_idx on public.fyc_events (published, event_date);
+create index if not exists fyc_routes_published_idx on public.fyc_routes (published);
+create index if not exists fyc_threads_category_idx on public.fyc_forum_threads (published, category_id, created_at desc);
+create index if not exists fyc_replies_thread_idx on public.fyc_forum_replies (thread_id, created_at);
+create index if not exists fyc_alliances_order_idx on public.fyc_alliances (active, sort_order);
+create index if not exists fyc_leads_status_idx on public.fyc_leads_alliances (status, created_at desc);
+create index if not exists fyc_applications_offer_idx on public.fyc_applications (offer_id, created_at desc);
+create index if not exists fyc_registrations_event_idx on public.fyc_registrations (event_id, created_at desc);
 
 -- ---------------------------------------------------------------------------
 -- Row Level Security
--- Public read for published content; all writes go through the server API
--- using the service role key. Direct anonymous writes are denied.
+-- Public reads for published content; every write goes through the server
+-- with the service role key. Direct anonymous writes are denied.
 -- ---------------------------------------------------------------------------
 
-alter table public.ofertas enable row level security;
-alter table public.eventos enable row level security;
-alter table public.hilos enable row level security;
-alter table public.respuestas enable row level security;
-alter table public.candidaturas enable row level security;
-alter table public.inscripciones enable row level security;
-alter table public.contactos_empresa enable row level security;
+alter table public.fyc_settings enable row level security;
+alter table public.fyc_offers enable row level security;
+alter table public.fyc_events enable row level security;
+alter table public.fyc_routes enable row level security;
+alter table public.fyc_forum_threads enable row level security;
+alter table public.fyc_forum_replies enable row level security;
+alter table public.fyc_alliances enable row level security;
+alter table public.fyc_leads_alliances enable row level security;
+alter table public.fyc_applications enable row level security;
+alter table public.fyc_registrations enable row level security;
 
-drop policy if exists "ofertas lectura publica" on public.ofertas;
-create policy "ofertas lectura publica" on public.ofertas
-  for select using (activa = true);
+drop policy if exists "fyc_settings lock flag read" on public.fyc_settings;
+create policy "fyc_settings lock flag read" on public.fyc_settings
+  for select using (key = 'site_lock_enabled');
 
-drop policy if exists "eventos lectura publica" on public.eventos;
-create policy "eventos lectura publica" on public.eventos
-  for select using (true);
+drop policy if exists "fyc_offers public read" on public.fyc_offers;
+create policy "fyc_offers public read" on public.fyc_offers
+  for select using (active = true);
 
-drop policy if exists "hilos lectura publica" on public.hilos;
-create policy "hilos lectura publica" on public.hilos
-  for select using (true);
+drop policy if exists "fyc_events public read" on public.fyc_events;
+create policy "fyc_events public read" on public.fyc_events
+  for select using (published = true);
 
-drop policy if exists "respuestas lectura publica" on public.respuestas;
-create policy "respuestas lectura publica" on public.respuestas
-  for select using (true);
+drop policy if exists "fyc_routes public read" on public.fyc_routes;
+create policy "fyc_routes public read" on public.fyc_routes
+  for select using (published = true);
 
--- No insert/update/delete policies for candidaturas, inscripciones,
--- contactos_empresa, hilos or respuestas: only the service role (server)
--- can write. This keeps validation, rate limiting and moderation in one place.
+drop policy if exists "fyc_threads public read" on public.fyc_forum_threads;
+create policy "fyc_threads public read" on public.fyc_forum_threads
+  for select using (published = true);
+
+drop policy if exists "fyc_replies public read" on public.fyc_forum_replies;
+create policy "fyc_replies public read" on public.fyc_forum_replies
+  for select using (
+    exists (
+      select 1 from public.fyc_forum_threads thread
+      where thread.id = fyc_forum_replies.thread_id
+        and thread.published = true
+    )
+  );
+
+drop policy if exists "fyc_alliances public read" on public.fyc_alliances;
+create policy "fyc_alliances public read" on public.fyc_alliances
+  for select using (active = true);
+
+-- No insert/update/delete policies: only the service role (server) can write.
 
 -- ---------------------------------------------------------------------------
 -- Helpers
 -- ---------------------------------------------------------------------------
 
-create or replace function public.decrementar_plazas()
+create or replace function public.fyc_decrement_event_seats()
 returns trigger
 language plpgsql
 security definer
 as $$
 begin
-  update public.eventos
-    set plazas_libres = greatest(plazas_libres - 1, 0)
-    where id = new.evento_id and plazas_libres > 0;
+  update public.fyc_events
+    set seats_available = greatest(seats_available - 1, 0),
+        updated_at = now()
+    where id = new.event_id
+      and seats_available > 0;
   return new;
 end;
 $$;
 
-drop trigger if exists inscripcion_descuenta_plaza on public.inscripciones;
-create trigger inscripcion_descuenta_plaza
-  after insert on public.inscripciones
+drop trigger if exists fyc_registration_decrements_seats on public.fyc_registrations;
+create trigger fyc_registration_decrements_seats
+  after insert on public.fyc_registrations
   for each row
-  when (new.estado = 'confirmada')
-  execute function public.decrementar_plazas();
+  when (new.status = 'confirmed')
+  execute function public.fyc_decrement_event_seats();

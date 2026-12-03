@@ -5,12 +5,12 @@ import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, FaqSection, PageHero, SectionHeading } from "@/components/sections";
 import {
-  ALIADOS,
   BENEFICIOS_EMPRESA,
   CONVENIOS,
   FAQ_ALIANZAS,
   FUNDAE_PASOS,
 } from "@/lib/data/alianzas";
+import { getAlianzas } from "@/lib/data/queries";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildJsonLdGraph, buildPageSocial } from "@/lib/seo";
 import { badgeAccent, card } from "@/lib/styles";
 
@@ -26,7 +26,11 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function EmpresasPage() {
+export const revalidate = 30;
+
+export default async function EmpresasPage() {
+  const aliados = await getAlianzas();
+
   return (
     <>
       <JsonLd
@@ -258,7 +262,7 @@ export default function EmpresasPage() {
           Aliados de Formación&cia
         </h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ALIADOS.map((aliado) => (
+          {aliados.map((aliado) => (
             <li key={aliado.nombre} className={`${card} flex h-full flex-col p-5`}>
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-accent-700">
                 {aliado.tipo}

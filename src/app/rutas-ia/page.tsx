@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, CtaBand, PageHero, SectionHeading } from "@/components/sections";
-import { RUTAS } from "@/lib/data/rutas";
+import { getRutas } from "@/lib/data/queries";
 import { buildBreadcrumbJsonLd, buildJsonLdGraph, buildPageSocial } from "@/lib/seo";
 import { badgeAccent, badgeCobalt, badgeInk, badgeSlate, btnPrimary, btnSecondary, card } from "@/lib/styles";
 
@@ -50,7 +50,11 @@ const METODO = [
   },
 ];
 
-export default function RutasPage() {
+export const revalidate = 30;
+
+export default async function RutasPage() {
+  const rutas = await getRutas();
+
   return (
     <>
       <JsonLd
@@ -62,8 +66,8 @@ export default function RutasPage() {
           {
             "@type": "ItemList",
             name: "Rutas formativas de Formación&cia",
-            numberOfItems: RUTAS.length,
-            itemListElement: RUTAS.map((ruta, index) => ({
+            numberOfItems: rutas.length,
+            itemListElement: rutas.map((ruta, index) => ({
               "@type": "ListItem",
               position: index + 1,
               name: ruta.titulo,
@@ -94,7 +98,7 @@ export default function RutasPage() {
           Las cuatro rutas formativas
         </h2>
         <ul className="grid gap-5 lg:grid-cols-2">
-          {RUTAS.map((ruta) => (
+          {rutas.map((ruta) => (
             <li key={ruta.slug} className={`${card} card-hover flex h-full flex-col p-6 sm:p-7`}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className={BADGES[ruta.accent]}>{ruta.area}</span>

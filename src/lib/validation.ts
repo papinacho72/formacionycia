@@ -42,7 +42,10 @@ function asRecord(payload: unknown): Record<string, unknown> | null {
   return payload as Record<string, unknown>;
 }
 
-export function validateCandidatura(payload: unknown): ValidationResult<CandidaturaInput> {
+export function validateCandidatura(
+  payload: unknown,
+  allowedOfertaIds: readonly string[] = OFERTA_IDS,
+): ValidationResult<CandidaturaInput> {
   const body = asRecord(payload);
   const errors: ValidationErrors = {};
   if (!body) {
@@ -50,7 +53,7 @@ export function validateCandidatura(payload: unknown): ValidationResult<Candidat
   }
 
   const ofertaId = sanitizeText(body.ofertaId, 120);
-  if (!OFERTA_IDS.includes(ofertaId)) {
+  if (!allowedOfertaIds.includes(ofertaId)) {
     errors.ofertaId = "La oferta seleccionada no existe.";
   }
 
@@ -92,7 +95,10 @@ export function validateCandidatura(payload: unknown): ValidationResult<Candidat
   };
 }
 
-export function validateInscripcion(payload: unknown): ValidationResult<InscripcionInput> {
+export function validateInscripcion(
+  payload: unknown,
+  allowedEventoIds: readonly string[] = EVENTO_IDS,
+): ValidationResult<InscripcionInput> {
   const body = asRecord(payload);
   const errors: ValidationErrors = {};
   if (!body) {
@@ -100,7 +106,7 @@ export function validateInscripcion(payload: unknown): ValidationResult<Inscripc
   }
 
   const eventoId = sanitizeText(body.eventoId, 120);
-  if (!EVENTO_IDS.includes(eventoId)) {
+  if (!allowedEventoIds.includes(eventoId)) {
     errors.eventoId = "El evento seleccionado no existe.";
   }
 

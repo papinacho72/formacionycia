@@ -1,4 +1,5 @@
 import { apiError, apiJson, rateLimitResponse, readJsonBody } from "@/lib/api";
+import { getEventoIds } from "@/lib/data/queries";
 import { isProbablySpamBot } from "@/lib/email";
 import { checkRateLimit, clientKey } from "@/lib/rate-limit";
 import { getSupabaseServer } from "@/lib/supabase";
@@ -31,17 +32,17 @@ export async function POST(request: Request): Promise<Response> {
     return apiJson({ ok: true, message: "Inscripción confirmada." });
   }
 
-  const validation = validateInscripcion(parsed.value);
+  const validation = validateInscripcion(parsed.value, await getEventoIds());
   if (!validation.ok) return apiError(validation.errors, 422);
 
   const supabase = getSupabaseServer();
   if (supabase) {
-    const { error } = await supabase.from("inscripciones").insert({
-      evento_id: validation.data.eventoId,
-      nombre: validation.data.nombre,
+    const { error } = await supabase.from("fyc_registrations").insert({
+      event_id: validation.data.eventoId,
+      name: validation.data.nombre,
       email: validation.data.email,
-      municipio: validation.data.municipio,
-      estado: "confirmada",
+      municipality: validation.data.municipio,
+      status: "confirmed",
     });
     if (error) {
       console.error("[inscripciones] Supabase insert failed", error.code);
