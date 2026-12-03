@@ -50,7 +50,7 @@ const METODO = [
   },
 ];
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function RutasPage() {
   const rutas = await getRutas();

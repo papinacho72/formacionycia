@@ -39,7 +39,7 @@ const PASOS = [
   },
 ];
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function OfertasPage() {
   const ofertas = await getOfertas();

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ),
 };
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function ComunidadPage() {
   const hilos = await getHilos();

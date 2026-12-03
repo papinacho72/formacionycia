@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ),
 };
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function EmpresasPage() {
   const aliados = await getAlianzas();

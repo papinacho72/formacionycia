@@ -112,7 +112,7 @@ const PILARES: Pilar[] = [
   },
 ];
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function HomePage() {
   const [ofertas, eventos, rutas] = await Promise.all([

@@ -47,7 +47,7 @@ const FORMATOS = [
   },
 ];
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function EventosPage() {
   const eventos = await getEventos();
