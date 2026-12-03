@@ -20,7 +20,8 @@ export type IconName =
   | "mountain"
   | "book"
   | "copy"
-  | "external";
+  | "external"
+  | "lock";
 
 const PATHS: Record<IconName, string[]> = {
   briefcase: [
@@ -50,6 +51,7 @@ const PATHS: Record<IconName, string[]> = {
   book: ["M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2V5z", "M8 7h7M8 11h7"],
   copy: ["M9 9h10v10H9z", "M5 15V5h10"],
   external: ["M14 4h6v6", "M20 4l-9 9", "M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"],
+  lock: ["M6 11h12v9H6v-9z", "M9 11V8a3 3 0 0 1 6 0v3", "M12 15v2"],
 };
 
 export function Icon({

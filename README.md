@@ -20,6 +20,29 @@ cp .env.example .env.local
 # ejecuta supabase/schema.sql en tu proyecto Supabase
 ```
 
+## Cortafuegos de pre-lanzamiento
+
+Mientras `SITE_LOCK_ENABLED` sea `true` o no esté definido, todas las rutas públicas
+muestran la pantalla **«Formación&cia · En construcción (Acceso privado de equipo y aliados)»**.
+El acceso se abre con `SITE_ACCESS_PASSWORD` y la cookie firmada resultante. En ese estado se
+emite `X-Robots-Tag: noindex, nofollow` y un `robots.txt` restrictivo que bloquea buscadores y
+rastreadores de IA. Para abrir el sitio públicamente, define `SITE_LOCK_ENABLED=false` o usa la
+API remota de sincronización.
+
+En local, si solo quieres navegar mientras desarrollas, añade a `.env.local`:
+
+```bash
+SITE_LOCK_ENABLED=false
+```
+
+## Contenido dinámico desde Webycia OS
+
+Las cinco secciones leen de Supabase (`fyc_offers`, `fyc_events`, `fyc_routes`,
+`fyc_forum_threads`, `fyc_alliances` + `fyc_leads_alliances`) y caen al seed local cuando una
+tabla está vacía o Supabase no está configurado. La API autenticada `/api/sync/*` permite a
+Webycia OS crear, actualizar, publicar y conmutar el cortafuegos. Contrato completo en
+[`docs/webycia-os-sync.md`](./docs/webycia-os-sync.md).
+
 ## Scripts
 
 | Script | Qué hace |

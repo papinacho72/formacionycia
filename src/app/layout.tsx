@@ -7,10 +7,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
 import { buildJsonLdGraph, buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 import { SITE, SITE_URL } from "@/lib/site";
+import { resolveSiteLock } from "@/lib/site-lock";
 
 import "./globals.css";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Formación&cia · Comunidad tech y formación en IA en la Sierra Oeste",
@@ -63,19 +64,28 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: ["/opengraph-image"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
   formatDetection: { email: false, address: false, telephone: false },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locked = await resolveSiteLock();
+  return {
+    ...baseMetadata,
+    robots: locked
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0f172a",

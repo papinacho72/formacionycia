@@ -143,40 +143,89 @@ describe("GEO · llms.txt", () => {
 });
 
 describe("sitemap y robots", () => {
-  it("incluye todas las rutas públicas y las guías", () => {
-    const entries = sitemap();
-    const urls = entries.map((entry) => entry.url);
-    expect(urls).toContain(`${SITE_URL}/`);
-    expect(urls).toContain(`${SITE_URL}/ofertas`);
-    expect(urls).toContain(`${SITE_URL}/eventos`);
-    expect(urls).toContain(`${SITE_URL}/rutas-ia`);
-    expect(urls).toContain(`${SITE_URL}/comunidad`);
-    expect(urls).toContain(`${SITE_URL}/empresas-alianzas`);
-    for (const ruta of RUTAS) {
-      expect(urls).toContain(`${SITE_URL}/rutas-ia/${ruta.slug}`);
-    }
-    for (const entry of entries) {
-      expect(entry.priority).toBeGreaterThan(0);
-      expect(entry.priority).toBeLessThanOrEqual(1);
+  it("incluye todas las rutas públicas y las guías", async () => {
+    const previous = process.env.SITE_LOCK_ENABLED;
+    process.env.SITE_LOCK_ENABLED = "false";
+    try {
+      const entries = await sitemap();
+      const urls = entries.map((entry) => entry.url);
+      expect(urls).toContain(`${SITE_URL}/`);
+      expect(urls).toContain(`${SITE_URL}/ofertas`);
+      expect(urls).toContain(`${SITE_URL}/eventos`);
+      expect(urls).toContain(`${SITE_URL}/rutas-ia`);
+      expect(urls).toContain(`${SITE_URL}/comunidad`);
+      expect(urls).toContain(`${SITE_URL}/empresas-alianzas`);
+      for (const ruta of RUTAS) {
+        expect(urls).toContain(`${SITE_URL}/rutas-ia/${ruta.slug}`);
+      }
+      for (const entry of entries) {
+        expect(entry.priority).toBeGreaterThan(0);
+        expect(entry.priority).toBeLessThanOrEqual(1);
+      }
+    } finally {
+      if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
+      else process.env.SITE_LOCK_ENABLED = previous;
     }
   });
 
-  it("bloquea /api y declara el sitemap", () => {
-    const result = robots();
-    expect(result.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
-    expect(result.host).toBe(SITE_URL);
-    const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
-    const wildcard = rules.find((rule) => rule?.userAgent === "*");
-    expect(wildcard?.disallow).toContain("/api/");
+  it("no publica sitemap mientras el cortafuegos está activo", async () => {
+    const previous = process.env.SITE_LOCK_ENABLED;
+    process.env.SITE_LOCK_ENABLED = "true";
+    try {
+      await expect(sitemap()).resolves.toEqual([]);
+    } finally {
+      if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
+      else process.env.SITE_LOCK_ENABLED = previous;
+    }
   });
 
-  it("permite explícitamente a los rastreadores de IA", () => {
-    const result = robots();
-    const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
-    const agents = rules.map((rule) => rule?.userAgent).flat();
-    expect(agents).toContain("GPTBot");
-    expect(agents).toContain("ClaudeBot");
-    expect(agents).toContain("PerplexityBot");
+  it("bloquea todo mientras el cortafuegos está activo", async () => {
+    const previous = process.env.SITE_LOCK_ENABLED;
+    process.env.SITE_LOCK_ENABLED = "true";
+    try {
+      const result = await robots();
+      const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+      expect(rules.length).toBeGreaterThan(0);
+      for (const rule of rules) {
+        expect(rule?.disallow).toBe("/");
+      }
+      expect(result.sitemap).toBeUndefined();
+    } finally {
+      if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
+      else process.env.SITE_LOCK_ENABLED = previous;
+    }
+  });
+
+  it("al abrir el sitio bloquea /api y declara el sitemap", async () => {
+    const previous = process.env.SITE_LOCK_ENABLED;
+    process.env.SITE_LOCK_ENABLED = "false";
+    try {
+      const result = await robots();
+      expect(result.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
+      expect(result.host).toBe(SITE_URL);
+      const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+      const wildcard = rules.find((rule) => rule?.userAgent === "*");
+      expect(wildcard?.disallow).toContain("/api/");
+    } finally {
+      if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
+      else process.env.SITE_LOCK_ENABLED = previous;
+    }
+  });
+
+  it("al abrir el sitio permite explícitamente a los rastreadores de IA", async () => {
+    const previous = process.env.SITE_LOCK_ENABLED;
+    process.env.SITE_LOCK_ENABLED = "false";
+    try {
+      const result = await robots();
+      const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+      const agents = rules.map((rule) => rule?.userAgent).flat();
+      expect(agents).toContain("GPTBot");
+      expect(agents).toContain("ClaudeBot");
+      expect(agents).toContain("PerplexityBot");
+    } finally {
+      if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
+      else process.env.SITE_LOCK_ENABLED = previous;
+    }
   });
 });
 
