@@ -99,3 +99,7 @@ Change implemented + focused test + full gates green + docs/help text updated + 
 - Community writes are in-memory without Supabase credentials; wire `SUPABASE_SERVICE_ROLE_KEY` for durable storage.
 - Transactional email is not sent yet; forms return confirmation copy.
 - Pending: e2e browser suite, real analytics provider behind consent, image assets for partners.
+
+## Puerta de Auditoría Cruzada (Antes de cada git push)
+
+**Obligatorio antes de cada `git push`, incluido `origin/main`.** Sobre árbol limpio y commits congelados, un auditor limpio, sin contexto de la implementación, audita el diff a publicar (`git diff origin/main...HEAD`) en cuatro categorías (**seguridad**, **pérdida de datos**, **regresión visual/funcional** y **editorial**) conforme a §1, §3, §4, §5, §6 y §7. Corrige todo hallazgo y re-audita antes de publicar: uno abierto bloquea el push. Reporta `Audit: PASS` con SHA auditado y hallazgos, o `Audit: BLOCKED`.
