@@ -96,6 +96,22 @@ describe("gobernanza del repositorio", () => {
     }
   });
 
+  it("AGENTS.md exige la puerta de auditoría cruzada antes de push", () => {
+    const agents = read("AGENTS.md");
+    const heading = "## Puerta de Auditoría Cruzada (Antes de cada git push)";
+    const start = agents.indexOf(heading);
+    expect(start).toBeGreaterThan(agents.indexOf("## 8. Known limits (v1)"));
+
+    // The gate is pinned verbatim: any added, reworded or removed sentence fails
+    // deliberately, so downgrading the rule requires an explicit test change.
+    expect(agents.slice(start)).toBe(
+      `${heading}
+
+**Obligatorio antes de cada \`git push\`, incluido \`origin/main\`.** Sobre árbol limpio y commits congelados, un auditor limpio, sin contexto de la implementación, audita el diff a publicar (\`git diff origin/main...HEAD\`) en cuatro categorías (**seguridad**, **pérdida de datos**, **regresión visual/funcional** y **editorial**) conforme a §1, §3, §4, §5, §6 y §7. Corrige todo hallazgo y re-audita antes de publicar: uno abierto bloquea el push. Reporta \`Audit: PASS\` con SHA auditado y hallazgos, o \`Audit: BLOCKED\`.
+`,
+    );
+  });
+
   it("feature_list.json mantiene F-001 a F-006", () => {
     const inventory = JSON.parse(read("feature_list.json")) as {
       features: Array<{ id: string; status: string; routes: string[] }>;
