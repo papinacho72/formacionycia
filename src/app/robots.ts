@@ -37,6 +37,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         disallow: [
           "/api/",
           "/_next/",
+          "/lock",
           "/mi-campus",
           "/portal-asociado",
           "/entrar",

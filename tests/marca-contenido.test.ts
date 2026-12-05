@@ -91,6 +91,7 @@ describe("gobernanza del repositorio", () => {
       "GEO",
       "Security and privacy",
       "Fast & Furious",
+      "Higiene SEO & Indexación (regla permanente)",
     ]) {
       expect(agents).toContain(section);
     }
@@ -107,7 +108,7 @@ describe("gobernanza del repositorio", () => {
     expect(agents.slice(start)).toBe(
       `${heading}
 
-**Obligatorio antes de cada \`git push\`, incluido \`origin/main\`.** Sobre árbol limpio y commits congelados, un auditor limpio, sin contexto de la implementación, audita el diff a publicar (\`git diff origin/main...HEAD\`) en cuatro categorías (**seguridad**, **pérdida de datos**, **regresión visual/funcional** y **editorial**) conforme a §1, §3, §4, §5, §6 y §7. Corrige todo hallazgo y re-audita antes de publicar: uno abierto bloquea el push. Reporta \`Audit: PASS\` con SHA auditado y hallazgos, o \`Audit: BLOCKED\`.
+**Obligatorio antes de cada \`git push\`, incluido \`origin/main\`.** Sobre árbol limpio y commits congelados, un auditor limpio, sin contexto de la implementación, audita el diff a publicar (\`git diff origin/main...HEAD\`) en cinco categorías (**seguridad**, **pérdida de datos**, **regresión visual/funcional**, **editorial** e **higiene SEO**) conforme a §1, §3, §4, §5, §6 y §7. Corrige todo hallazgo y re-audita antes de publicar: uno abierto bloquea el push. Reporta \`Audit: PASS\` con SHA auditado y hallazgos, o \`Audit: BLOCKED\`.
 `,
     );
   });

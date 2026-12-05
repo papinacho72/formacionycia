@@ -4,7 +4,7 @@ import { getRutas } from "@/lib/data/queries";
 import { resolveSiteLock } from "@/lib/site-lock";
 import { SITE_URL } from "@/lib/site";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // No sitemap while the pre-launch firewall is on.

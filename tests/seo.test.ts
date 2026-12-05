@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { FAQ_PORTADA } from "@/lib/data/comunidad";
@@ -222,6 +225,62 @@ describe("sitemap y robots", () => {
       expect(agents).toContain("GPTBot");
       expect(agents).toContain("ClaudeBot");
       expect(agents).toContain("PerplexityBot");
+    } finally {
+      if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
+      else process.env.SITE_LOCK_ENABLED = previous;
+    }
+  });
+});
+
+describe("higiene SEO e indexación", () => {
+  const PUBLIC_PAGES = [
+    "src/app/page.tsx",
+    "src/app/ofertas/page.tsx",
+    "src/app/eventos/page.tsx",
+    "src/app/rutas-ia/page.tsx",
+    "src/app/rutas-ia/[slug]/page.tsx",
+    "src/app/comunidad/page.tsx",
+    "src/app/empresas-alianzas/page.tsx",
+    "src/app/legal/aviso-legal/page.tsx",
+    "src/app/legal/privacidad/page.tsx",
+    "src/app/legal/cookies/page.tsx",
+  ];
+
+  const UTILITY_PATHS = ["/lock", "/entrar", "/unirme", "/mi-campus", "/portal-asociado"];
+
+  it("ninguna página comercial, local o de contenido declara noindex", () => {
+    for (const page of PUBLIC_PAGES) {
+      const source = readFileSync(join(process.cwd(), page), "utf8");
+      expect(source).not.toMatch(/index:\s*false/);
+      expect(source).not.toMatch(/noindex/);
+    }
+  });
+
+  it("cada página comercial, local o de contenido declara canonical propio", () => {
+    for (const page of PUBLIC_PAGES) {
+      const source = readFileSync(join(process.cwd(), page), "utf8");
+      expect(source).toContain("canonical:");
+    }
+  });
+
+  it("toda ruta con noindex queda vetada en robots y fuera del sitemap", async () => {
+    const previous = process.env.SITE_LOCK_ENABLED;
+    process.env.SITE_LOCK_ENABLED = "false";
+    try {
+      const result = await robots();
+      const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+      const wildcard = rules.find((rule) => rule?.userAgent === "*");
+      const disallow = Array.isArray(wildcard?.disallow)
+        ? wildcard.disallow
+        : [wildcard?.disallow ?? ""];
+      const urls = (await sitemap()).map((entry) => entry.url);
+      for (const path of UTILITY_PATHS) {
+        expect(disallow).toContain(path);
+        expect(urls.some((url) => url.endsWith(path))).toBe(false);
+      }
+      for (const url of urls) {
+        expect(url.startsWith(SITE_URL)).toBe(true);
+      }
     } finally {
       if (previous === undefined) delete process.env.SITE_LOCK_ENABLED;
       else process.env.SITE_LOCK_ENABLED = previous;
