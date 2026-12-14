@@ -24,7 +24,7 @@ Operational contract for agents. Read it before writing code.
 | Portal Asociado | `/portal-asociado` | Empresas y centros: ficha, convenio, vacantes, candidatos, alumnos, FUNDAE |
 | Legal | `/legal/{aviso-legal,privacidad,cookies}` | RGPD/LOPDGDD, CMP |
 
-APIs: `POST /api/candidaturas`, `POST /api/inscripciones`, `GET|POST /api/comunidad/hilos`, `POST /api/comunidad/hilos/[id]/respuestas`, `POST /api/contacto-empresa`, `POST /api/asociados/{registro,login,logout}`, `GET /api/asociados/sesion`, `PATCH /api/asociados/perfil`, `POST /api/asociados/ofertas`, `PATCH /api/asociados/ofertas/[id]`, `POST /api/sync/asociados`. All are rate-limited, validated and fail closed.
+APIs: `POST /api/candidaturas`, `POST /api/inscripciones`, `GET|POST /api/comunidad/hilos`, `POST /api/comunidad/hilos/[id]/respuestas`, `POST /api/contacto-empresa`, `POST /api/asociados/{registro,login,logout}`, `GET /api/asociados/sesion`, `PATCH /api/asociados/perfil`, `POST /api/asociados/ofertas`, `PATCH /api/asociados/ofertas/[id]`, `POST /api/sync/asociados`. All rate-limited, validated, fail closed.
 
 Private roles: `/mi-campus` (`fyc_student_session`) and `/portal-asociado` (`fyc_associate_session`). Sessions are role-tagged and never interchangeable; `/entrar` selects the role.
 
@@ -34,14 +34,14 @@ Private roles: `/mi-campus` (`fyc_student_session`) and `/portal-asociado` (`fyc
 - Default to Server Components. Add `"use client"` only for state, effects, refs or browser APIs.
 - Content lives in `src/lib/data/*`, types in `src/lib/types.ts`. Never hardcode listing data in components.
 - Supabase: `src/lib/supabase.ts` returns a server client or `null`; when `null`, forms use process memory and content uses seed data. Persistence lives in `supabase/schema.sql` (RLS on, writes only via service role).
-- Shared UI: `src/components/sections.tsx`, `src/components/icons.tsx`, class tokens in `src/lib/styles.ts`. Reuse them; do not invent per-page button or badge styles.
+- Shared UI: `src/components/sections.tsx`, `src/components/icons.tsx`, class tokens in `src/lib/styles.ts`. Reuse them; no per-page button or badge styles.
 - SEO/GEO helpers: `src/lib/seo.ts`. Every page declares its own canonical. Sitemap, robots and `llms.txt` are generated.
 - Email is never rendered literally: `src/lib/email.ts` assembles it at runtime; use `<ObfuscatedEmail />`.
 
 ## 4. Fast & Furious workflow
 
 1. Read the relevant code before proposing changes.
-2. Small, understood change → execute inline. Large, multi-session work → track in `odd/tasks/` and commit work units of ~400 authored lines.
+2. Small, understood change → inline. Multi-session work → track in `odd/tasks/`, ~400-line work units.
 3. Test-first: observe RED, implement GREEN, refactor green. If no runnable test is meaningful, state the exception and run structural checks.
 4. Do not stop to ask for permission on in-scope, already-authorized steps. Stop only for real product decisions, consent, destructive actions or missing proof.
 5. Conventional Commits, English, no AI attribution, no `Co-Authored-By`.
@@ -53,7 +53,10 @@ npm run typecheck
 npm run lint
 npm run test
 npm run build
+npm run harness:check
 ```
+
+`npm run harness:check` es obligatorio antes de commit, push y auditoría cruzada.
 
 ### Accessibility — WCAG 2.1 AA
 - `<html lang="es">`, one `<h1>` per page, logical heading order.
@@ -83,7 +86,7 @@ npm run build
 - Security headers in `next.config.ts`: CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, Permissions-Policy, COOP/CORP.
 - Validate and sanitize every body (`src/lib/validation.ts`); cap body size; honeypot `website`; per-IP rate limit.
 - No secrets in client code. Only `NEXT_PUBLIC_*` may reach the browser.
-- Do not add `dangerouslySetInnerHTML` except the typed JSON-LD path. Do not use `eval`, `new Function` or remote scripts.
+- `dangerouslySetInnerHTML` only via typed JSON-LD. No `eval`, `new Function` or remote scripts.
 - CMP blocks all non-essential storage until explicit consent (`src/lib/consent.ts`). Consent is versioned and revocable.
 - Personal data: minimum fields, documented purpose, retention in the privacy page.
 
@@ -97,7 +100,7 @@ npm run build
 
 ## 7. Definition of done
 
-Change implemented + focused test + full gates green + docs/help text updated + responsive check at 390px/1280px + no console errors. Report failed, skipped or pending checks explicitly.
+Change implemented + focused test + gates green + docs/help updated + responsive check 390px/1280px + no console errors. Report failed, skipped or pending checks.
 
 ## 8. Known limits (v1)
 
