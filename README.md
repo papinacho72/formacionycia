@@ -79,7 +79,8 @@ alumnos y formaciones con `POST /api/sync/asociados`.
 | `npm run typecheck` | TypeScript estricto, sin emitir |
 | `npm run lint` | ESLint (Next core-web-vitals) |
 | `npm run test` | Vitest + Testing Library |
-| `npm run verify` | Las cuatro puertas en orden |
+| `npm run harness:check` | Invariantes de cierre: techo de AGENTS.md, inventario, secretos y URLs locales |
+| `npm run verify` | Las puertas de calidad en orden |
 
 ## Rutas
 

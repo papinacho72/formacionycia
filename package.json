@@ -12,7 +12,7 @@
     "test": "vitest run",
     "harness:check": "node scripts/harness-check.mjs",
     "test:watch": "vitest",
-    "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run harness:check && npm run build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

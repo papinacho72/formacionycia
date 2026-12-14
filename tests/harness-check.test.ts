@@ -84,6 +84,48 @@ describe("harness:check", () => {
     expect(output).toContain("src/config.ts");
   });
 
+  it("fails when localhost appears without an explicit port", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "src/api.ts": 'export const API = "http://localhost/api/hilos";\n',
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status).toBe(1);
+    expect(output).toContain("environment-urls");
+  });
+
+  it("fails on an unquoted credential constant", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "src/env.ts": "const PASSWORD = hunter2hunter2hunter2;\n",
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status).toBe(1);
+    expect(output).toContain("secrets");
+  });
+
+  it("exempts test files from the secret scan", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "src/leak.test.ts": 'export const S = "sk_live_1234567890abcdef";\n',
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status, output).toBe(0);
+  });
+
+  it("honours the harness-check:ignore escape hatch", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "src/config.ts": 'export const API = "http://localhost:3000"; // harness-check:ignore\n',
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status, output).toBe(0);
+  });
+
   it("stays clean on an empty fixture without secrets or temporary URLs", () => {
     const dir = fixture({
       "AGENTS.md": "# AGENTS.md\n",

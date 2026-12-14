@@ -1,6 +1,6 @@
 # AGENTS.md — Formación&cia
 
-Operational contract for agents. Read it before writing code.
+Operational contract. Read it before writing code.
 
 ## 1. Brand contract (non-negotiable)
 
@@ -9,7 +9,7 @@ Operational contract for agents. Read it before writing code.
 - Tagline: “Tu carrera tech y tu salto en IA empiezan aquí · Comunidad, prácticas y formación aplicada en Valdemorillo y la Sierra Oeste de Madrid”.
 - Voice: warm, direct, senior-mentor. Spanish (es-ES) for UI and editorial content. No hype, no invented metrics, no promises of employment.
 - Technical artifacts (code, identifiers, commit subjects, comments) are English unless a file is user-facing copy.
-- Palette (Web&cia): slate ink for type (`ink-*`: `#0F172A` headings, `#475569` body), white/grey surfaces (`surface-*`: `#FFFFFF`, `#F8FAFC`, `#F1F5F9`, border `#E2E8F0`), orange primary action (`accent-*`: `#F97316`, hover `#EA580C`) and cobalt secondary accent (`cobalt-*`: `#2563EB`, slate `#334155`). Orange buttons use `ink-950` text for AA (7.4:1); never white text on `accent-500/600`. No green, no cream. Display type is serif; body is sans.
+- Palette (Web&cia): slate ink for type (`ink-*`: `#0F172A` headings, `#475569` body), white/grey surfaces (`surface-*`: `#FFFFFF`, `#F8FAFC`, `#F1F5F9`, border `#E2E8F0`), orange primary action (`accent-*`: `#F97316`, hover `#EA580C`) and cobalt secondary accent (`cobalt-*`: `#2563EB`, slate `#334155`). Orange buttons use `ink-950` text for AA; never white text on `accent-500/600`. No green, no cream. Display type is serif; body is sans.
 
 ## 2. Product map
 
@@ -33,15 +33,15 @@ Private roles: `/mi-campus` (`fyc_student_session`) and `/portal-asociado` (`fyc
 - Next.js App Router, React 19, TypeScript strict (`noUncheckedIndexedAccess`), Tailwind CSS v4 (CSS-first `@theme`), Vitest + Testing Library, optional Supabase.
 - Default to Server Components. Add `"use client"` only for state, effects, refs or browser APIs.
 - Content lives in `src/lib/data/*`, types in `src/lib/types.ts`. Never hardcode listing data in components.
-- Supabase: `src/lib/supabase.ts` returns a server client or `null`; when `null`, forms use process memory and content uses seed data. Persistence lives in `supabase/schema.sql` (RLS on, writes only via service role).
-- Shared UI: `src/components/sections.tsx`, `src/components/icons.tsx`, class tokens in `src/lib/styles.ts`. Reuse them; no per-page button or badge styles.
+- Supabase: `src/lib/supabase.ts` returns a server client or `null`; when `null`, forms use process memory and seed data. Persistence lives in `supabase/schema.sql` (RLS on, service-role writes only).
+- Shared UI: `src/components/sections.tsx`, `src/components/icons.tsx`, class tokens in `src/lib/styles.ts`. Reuse them; do not invent per-page button or badge styles.
 - SEO/GEO helpers: `src/lib/seo.ts`. Every page declares its own canonical. Sitemap, robots and `llms.txt` are generated.
 - Email is never rendered literally: `src/lib/email.ts` assembles it at runtime; use `<ObfuscatedEmail />`.
 
 ## 4. Fast & Furious workflow
 
 1. Read the relevant code before proposing changes.
-2. Small, understood change → inline. Multi-session work → track in `odd/tasks/`, ~400-line work units.
+2. Small, understood change → execute inline. Large, multi-session work → track in `odd/tasks/` and commit work units of ~400 authored lines.
 3. Test-first: observe RED, implement GREEN, refactor green. If no runnable test is meaningful, state the exception and run structural checks.
 4. Do not stop to ask for permission on in-scope, already-authorized steps. Stop only for real product decisions, consent, destructive actions or missing proof.
 5. Conventional Commits, English, no AI attribution, no `Co-Authored-By`.
@@ -53,10 +53,8 @@ npm run typecheck
 npm run lint
 npm run test
 npm run build
-npm run harness:check
+npm run harness:check # obligatorio antes de commit, push y auditoría cruzada
 ```
-
-`npm run harness:check` es obligatorio antes de commit, push y auditoría cruzada.
 
 ### Accessibility — WCAG 2.1 AA
 - `<html lang="es">`, one `<h1>` per page, logical heading order.
@@ -100,11 +98,11 @@ npm run harness:check
 
 ## 7. Definition of done
 
-Change implemented + focused test + gates green + docs/help updated + responsive check 390px/1280px + no console errors. Report failed, skipped or pending checks.
+Change implemented + focused test + full gates green + docs/help text updated + responsive check at 390px/1280px + no console errors. Report failed, skipped or pending checks explicitly.
 
 ## 8. Known limits (v1)
 
-- Community writes are in-memory without Supabase credentials; wire `SUPABASE_SERVICE_ROLE_KEY` for durable storage.
+- Community writes are in-memory without Supabase; wire `SUPABASE_SERVICE_ROLE_KEY` for durable storage.
 - Transactional email is not sent yet; forms return confirmation copy.
 - Pending: e2e browser suite, real analytics provider behind consent, image assets for partners.
 
