@@ -218,11 +218,11 @@ const SECRET_PATTERNS = [
   ],
   [
     "hardcoded credential assignment",
-    /\b(?:api[_-]?key|apikey|access[_-]?token|auth[_-]?token|client[_-]?secret|private[_-]?key|refresh[_-]?token|password|passwd)\s*[:=]\s*["'][A-Za-z0-9_\-+=/]{16,}["']/i,
+    /\b[A-Za-z0-9_]*(?:API_KEY|APIKEY|SERVICE_ROLE_KEY|TOKEN|PASSWORD|PASSWD|SECRET)[A-Za-z0-9_]*\s*[:=]\s*["'][A-Za-z0-9_\-+=/.:]{16,}["']/i,
   ],
   [
     "hardcoded credential constant",
-    /\b[A-Z0-9_]*(?:API_KEY|APIKEY|TOKEN|PASSWORD|PASSWD|SECRET)[A-Z0-9_]*\s*=\s*[A-Za-z0-9_\-+=/]{16,}\s*(?:[;,)]|$)/,
+    /\b[A-Za-z0-9_]*(?:API_KEY|APIKEY|SERVICE_ROLE_KEY|TOKEN|PASSWORD|PASSWD|SECRET)[A-Za-z0-9_]*\s*=\s*[A-Za-z0-9_\-+=/.]{16,}\s*(?:[;,)]|$)/i,
   ],
 ];
 

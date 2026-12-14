@@ -12,7 +12,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export const ASSOCIATE_COOKIE = "fyc_associate_session";
 export const ASSOCIATE_SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 
-const DEV_SESSION_SECRET = "fyc-development-session-secret";
+const DEV_SESSION_SECRET = "fyc-development-session-secret"; // dev-only fallback, never in production: harness-check:ignore
 const TOKEN_VERSION = "a1";
 const TOKEN_PURPOSE = "associate";
 

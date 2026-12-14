@@ -14,7 +14,7 @@ export { hashPassword, verifyPassword } from "@/lib/password";
 export const STUDENT_COOKIE = "fyc_student_session";
 export const STUDENT_SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 
-const DEV_SESSION_SECRET = "fyc-development-session-secret";
+const DEV_SESSION_SECRET = "fyc-development-session-secret"; // dev-only fallback, never in production: harness-check:ignore
 const TOKEN_VERSION = "v1";
 
 function sessionSecret(): string | null {

@@ -106,6 +106,21 @@ describe("harness:check", () => {
     expect(output).toContain("secrets");
   });
 
+  it("fails on a quoted bare token or a service role key", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "src/t.ts": 'const TOKEN = "abcdefghijklmnopqrstuvwxyz123456";\n',
+      "src/j.ts":
+        'const SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.c2ln";\n',
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status).toBe(1);
+    expect(output).toContain("secrets");
+    expect(output).toContain("src/t.ts");
+    expect(output).toContain("src/j.ts");
+  });
+
   it("exempts test files from the secret scan", () => {
     const dir = fixture({
       "AGENTS.md": "# AGENTS.md\n",
