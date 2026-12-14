@@ -201,6 +201,31 @@ function isExempt(file) {
   return TEST_FILE.test(rel) || rel.split(/[\\/]/).includes("__tests__");
 }
 
+const CREDENTIAL_NAME =
+  /([A-Za-z0-9_]*(?:API[_-]?KEY|SERVICE[_-]?ROLE[_-]?KEY|PRIVATE[_-]?KEY|TOKEN|PASSWORD|PASSWD|SECRET)[A-Za-z0-9_]*)/i;
+
+// A value only counts as key material when it cannot be a path, a cookie or a
+// human label: no whitespace, not path-like, and mixes letters with digits.
+function looksLikeKeyMaterial(value) {
+  if (value.length < 12) return false;
+  if (/\s/.test(value)) return false;
+  if (/^[./]/.test(value)) return false;
+  if (!/[A-Za-z]/.test(value) || !/\d/.test(value)) return false;
+  return true;
+}
+
+function credentialMatch(line) {
+  const quoted = /\s*[:=]\s*["']([^"']+)["']/.exec(line);
+  if (quoted?.[1] && CREDENTIAL_NAME.test(line) && looksLikeKeyMaterial(quoted[1])) {
+    return quoted[0];
+  }
+  const bare = /\s*=\s*([A-Za-z0-9_\-+=/.]{12,})\s*(?:[;,)]|$)/.exec(line);
+  if (bare?.[1] && CREDENTIAL_NAME.test(line) && looksLikeKeyMaterial(bare[1])) {
+    return bare[0];
+  }
+  return null;
+}
+
 const SECRET_PATTERNS = [
   ["Stripe live key", new RegExp("\\b[sr]k_" + "live_[A-Za-z0-9]{8,}")],
   ["Supabase secret key", new RegExp("\\bsb_" + "secret_[A-Za-z0-9_-]{8,}")],
@@ -216,14 +241,7 @@ const SECRET_PATTERNS = [
     "private key block",
     new RegExp("-{5}BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-{5}"),
   ],
-  [
-    "hardcoded credential assignment",
-    /\b[A-Za-z0-9_]*(?:API_KEY|APIKEY|SERVICE_ROLE_KEY|TOKEN|PASSWORD|PASSWD|SECRET)[A-Za-z0-9_]*\s*[:=]\s*["'][A-Za-z0-9_\-+=/.:]{16,}["']/i,
-  ],
-  [
-    "hardcoded credential constant",
-    /\b[A-Za-z0-9_]*(?:API_KEY|APIKEY|SERVICE_ROLE_KEY|TOKEN|PASSWORD|PASSWD|SECRET)[A-Za-z0-9_]*\s*=\s*[A-Za-z0-9_\-+=/.]{16,}\s*(?:[;,)]|$)/i,
-  ],
+  ["hardcoded credential assignment", credentialMatch],
 ];
 
 const ENVIRONMENT_PATTERNS = [
@@ -246,7 +264,8 @@ function scan(roots, patterns) {
         for (let index = 0; index < lines.length; index += 1) {
           const line = lines[index];
           if (line.includes(IGNORE_MARKER)) continue;
-          if (!pattern.test(line)) continue;
+          const hit = typeof pattern === "function" ? pattern(line) : pattern.test(line);
+          if (!hit) continue;
           findings.push({
             label,
             location: `${relative(ROOT, file)}:${index + 1}`,

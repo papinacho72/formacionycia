@@ -112,6 +112,7 @@ describe("harness:check", () => {
       "src/t.ts": 'const TOKEN = "abcdefghijklmnopqrstuvwxyz123456";\n',
       "src/j.ts":
         'const SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.c2ln";\n',
+      "src/k.ts": 'const privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASC";\n',
     });
     const { status, output } = runHarness(dir);
 
@@ -119,6 +120,18 @@ describe("harness:check", () => {
     expect(output).toContain("secrets");
     expect(output).toContain("src/t.ts");
     expect(output).toContain("src/j.ts");
+    expect(output).toContain("src/k.ts");
+  });
+
+  it("does not flag cookie names or paths that mention credentials", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "src/routes.ts": 'const PASSWORD_RESET_PATH = "/recuperar-contrasena";\n',
+      "src/cookies.ts": 'const SESSION_TOKEN_COOKIE = "fyc_associate_session";\n',
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status, output).toBe(0);
   });
 
   it("exempts test files from the secret scan", () => {
