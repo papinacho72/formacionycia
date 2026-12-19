@@ -18,13 +18,107 @@ export type ValidationResult<T> =
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+// Zero-Trust: public input is passive data, never markup or instructions.
+const ZERO_WIDTH_CHARS = /[\u200B-\u200D\uFEFF]/g;
+const HTML_COMMENT = /([ \t]*)<!--[\s\S]*?(?:-->|$)([ \t]*)/g;
+const HIDDEN_STYLE =
+  /(?:display\s*:\s*none|opacity\s*:\s*0(?:\.0+)?(?![\d.])|font-size\s*:\s*0(?:\.0+)?(?:px|em|rem|%|pt)?(?![\w.%]))/i;
+const OPENING_TAG = /<([a-z][a-z0-9:-]*)\b([^>]*)>/gi;
+const STYLE_ATTR = /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i;
+const SELF_CLOSING_TAG = /\/\s*>$/;
+const VOID_TAGS = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr",
+]);
+const PROMPT_INJECTION_PATTERNS = [
+  /[ \t]*\bignore\s+(?:all\s+)?previous\s+instructions\b[ \t]*/gi,
+  /[ \t]*\bignora\s+las\s+instrucciones\s+anteriores\b[ \t]*/gi,
+  /[ \t]*\bsystem\s+override\b[ \t]*/gi,
+];
+
+function hasHiddenStyle(attrs: string): boolean {
+  const styleMatch = STYLE_ATTR.exec(attrs);
+  const style = styleMatch?.[1] ?? styleMatch?.[2] ?? styleMatch?.[3] ?? "";
+  return style !== "" && HIDDEN_STYLE.test(style);
+}
+
+function findClosingTagEnd(value: string, tag: string, fromIndex: number): number | null {
+  const tagPattern = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+  tagPattern.lastIndex = fromIndex;
+  let depth = 0;
+  let match = tagPattern.exec(value);
+  while (match) {
+    if (match[1] === "/") {
+      if (depth === 0) return tagPattern.lastIndex;
+      depth -= 1;
+    } else if (!SELF_CLOSING_TAG.test(match[0])) {
+      depth += 1;
+    }
+    match = tagPattern.exec(value);
+  }
+  return null;
+}
+
+function stripHiddenElements(value: string): string {
+  const opening = new RegExp(OPENING_TAG.source, "gi");
+  let result = "";
+  let cursor = 0;
+  let match = opening.exec(value);
+  while (match) {
+    const tag = (match[1] ?? "").toLowerCase();
+    const attrs = match[2] ?? "";
+    const openStart = match.index;
+    const openEnd = opening.lastIndex;
+    if (!hasHiddenStyle(attrs)) {
+      match = opening.exec(value);
+      continue;
+    }
+    const removalEnd =
+      VOID_TAGS.has(tag) || SELF_CLOSING_TAG.test(match[0])
+        ? openEnd
+        : (findClosingTagEnd(value, tag, openEnd) ?? value.length);
+    result += value.slice(cursor, openStart);
+    const hasBeforeSpace = /[ \t]$/.test(result);
+    let afterIndex = removalEnd;
+    while (value[afterIndex] === " " || value[afterIndex] === "\t") afterIndex += 1;
+    if (!hasBeforeSpace && afterIndex > removalEnd) {
+      result += value.slice(removalEnd, afterIndex);
+    }
+    cursor = afterIndex;
+    opening.lastIndex = afterIndex;
+    match = opening.exec(value);
+  }
+  result += value.slice(cursor);
+  return result;
+}
 
 export function sanitizeText(value: unknown, maxLength = 2000): string {
   if (typeof value !== "string") return "";
-  return value
+  let cleaned = value
     .normalize("NFC")
+    .replace(ZERO_WIDTH_CHARS, "")
+    .replace(HTML_COMMENT, (_match: string, before: string, after: string) =>
+      before || after ? " " : "",
+    )
     .replace(CONTROL_CHARS, "")
-    .replace(/\r\n/g, "\n")
+    .replace(/\r\n/g, "\n");
+  cleaned = stripHiddenElements(cleaned);
+  for (const pattern of PROMPT_INJECTION_PATTERNS) {
+    cleaned = cleaned.replace(pattern, " ");
+  }
+  return cleaned
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim()
