@@ -16,14 +16,21 @@ next-env.d.ts
 /coverage
 /.vitest
 
-# environment
+# environment and secrets
 .env
-.env*.local
+.env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+/.secrets/
+/credentials/
+/.credentials/
 
 # misc
 .DS_Store
-*.pem
 *.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
