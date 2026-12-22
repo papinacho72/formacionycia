@@ -60,6 +60,41 @@ describe("harness:check", () => {
     expect(output).toMatch(/over the constitutional ceiling/);
   });
 
+  it("fails when a feature lacks architectural memory (what/why/where)", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "feature_list.json": JSON.stringify({
+        features: [{ id: "F-001", name: "Demo", status: "done" }],
+      }),
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status).toBe(1);
+    expect(output).toContain("inventory");
+    expect(output).toContain("architectural memory");
+    expect(output).toContain("F-001");
+  });
+
+  it("accepts features with complete architectural memory", () => {
+    const dir = fixture({
+      "AGENTS.md": "# AGENTS.md\n",
+      "feature_list.json": JSON.stringify({
+        features: [
+          {
+            id: "F-001",
+            name: "Demo",
+            status: "done",
+            memory: { what: "Built", why: "Because", where: ["src/demo.ts"] },
+          },
+        ],
+      }),
+    });
+    const { status, output } = runHarness(dir);
+
+    expect(status, output).toBe(0);
+    expect(output).toContain("inventory");
+  });
+
   it("fails when a hardcoded secret lives in src/", () => {
     const dir = fixture({
       "AGENTS.md": "# AGENTS.md\n",

@@ -8,7 +8,8 @@
  * Checks:
  *   1. agents-ceiling   AGENTS.md exists and is <= 8_600 bytes.
  *   2. inventory        feature_list.json is valid JSON and recent (active)
- *                       features have a task document in odd/tasks/.
+ *                       features have a task document in odd/tasks/ and every
+ *                       feature records architectural memory (what/why/where).
  *   3. secrets          No hardcoded API keys, tokens or passwords in src/ or scripts/.
  *   4. environment-urls No local dev hosts, loopback or temporary deploy hosts in src/ or scripts/.
  *
@@ -88,6 +89,21 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
+function hasArchitecturalMemory(feature) {
+  const memory = feature?.memory;
+  if (!memory || typeof memory !== "object" || Array.isArray(memory)) return false;
+  if (typeof memory.what !== "string" || memory.what.trim() === "") return false;
+  if (typeof memory.why !== "string" || memory.why.trim() === "") return false;
+  if (typeof memory.where === "string") return memory.where.trim() !== "";
+  if (Array.isArray(memory.where)) {
+    return (
+      memory.where.length > 0 &&
+      memory.where.every((entry) => typeof entry === "string" && entry.trim() !== "")
+    );
+  }
+  return false;
+}
+
 function checkInventory() {
   const listFile = join(ROOT, "feature_list.json");
   if (!isFile(listFile)) {
@@ -119,6 +135,17 @@ function checkInventory() {
       return fail("inventory", `duplicated feature id ${feature.id}`);
     }
     ids.add(feature.id);
+  }
+
+  const missingMemory = features
+    .filter((feature) => !hasArchitecturalMemory(feature))
+    .map((feature) => feature.id);
+  if (missingMemory.length > 0) {
+    return fail(
+      "inventory",
+      `features missing architectural memory (what/why/where): ${missingMemory.join(", ")}`,
+      missingMemory,
+    );
   }
 
   const tasksDir = join(ROOT, "odd", "tasks");

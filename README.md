@@ -109,9 +109,25 @@ supabase/schema.sql esquema PostgreSQL con RLS
 tests/              Vitest: marca, SEO/GEO, a11y, seguridad, API
 ```
 
+Este proyecto sigue la **Regla F&F #11 (Módulos ≤ 250 líneas · Spec-Driven Development)**:
+cada archivo nuevo tiene una única responsabilidad y no supera las 250 líneas; si una feature
+crece más, se divide en submódulos cohesivos antes de escribir código. Detalle en
+[`AGENTS.md`](./AGENTS.md) · «Regla Fast & Furious #11».
+
 Convenciones y puertas de calidad: [`AGENTS.md`](./AGENTS.md).
 Inventario de producto: [`feature_list.json`](./feature_list.json).
 Bitácora: [`odd/tasks/fundacional.md`](./odd/tasks/fundacional.md).
+
+## Regla Fast & Furious #12: Ingeniería de Contexto & Contrato de Evidencia (Anti-Context Rot)
+
+1. **Escritorio limpio (Anti-Context Rot & Lost in the Middle):** usar `/new` entre entregas
+   independientes, no acumular borradores contradictorios en el historial y mantener activos solo
+   los MCP/tools estrictamente necesarios para evitar sobrecarga de tokens.
+2. **Determinismo sobre IA:** priorizar scripts, validaciones estáticas (`typecheck`, `lint`,
+   `build`) y comparadores deterministas frente a delegar comprobaciones mecánicas a un agente.
+3. **Contrato de Evidencia en Subagentes y Auditorías:** toda revisión delegada debe devolver
+   siempre 4 puntos verificables: (a) Qué encontró, (b) Ubicación exacta (`archivo:línea`),
+   (c) Qué prueba o comando ejecutó y (d) Qué quedó sin verificar.
 
 ## Privacidad
 

@@ -1,8 +1,8 @@
 {
   "project": "Formación&cia",
   "domain": "formacionycia.com",
-  "version": "1.1.0",
-  "updated": "2026-12-02",
+  "version": "1.2.0",
+  "updated": "2026-12-22",
   "owner": "Formación&cia · ecosistema Web&cia · Design&cia",
   "qualityGates": [
     "npm run typecheck",
@@ -11,6 +11,11 @@
     "npm run build",
     "npm run harness:check"
   ],
+  "decisionMemory": {
+    "rule": "Regla Fast & Furious #13 (AGENTS.md)",
+    "required": ["what", "why", "where"],
+    "policy": "Ninguna feature o cambio F-xxx se cierra sin documentar Qué se construyó, Por qué se tomó la decisión arquitectónica y Dónde (archivos clave) en feature_list.json y/o odd/tasks/fxxx-*.md."
+  },
   "features": [
     {
       "id": "F-001",
@@ -26,7 +31,13 @@
         "AGENTS.md <= 8600 bytes, feature_list.json y odd/tasks fundacional",
         "Cabecera con 5 pilares y botón Unirme gratis a la comunidad; footer de ecosistema y legal"
       ],
-      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/a11y.test.tsx"]
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/a11y.test.tsx"],
+      "memory": {
+        "what": "v1 completa: portada, cinco pilares, SEO/GEO, accesibilidad WCAG 2.1 AA, cabeceras de seguridad, CMP con bloqueo previo y seed tipado de la Sierra Oeste.",
+        "why": "Lanzar Formación&cia como comunidad y formación aplicada con Supabase opcional y fallback en memoria para desarrollo y tests, sin inventar marcas, cifras ni promesas de empleo.",
+        "where": ["src/app/page.tsx", "src/lib/data/*", "src/lib/seo.ts", "src/components/sections.tsx", "supabase/schema.sql", "odd/tasks/fundacional.md"],
+        "evidence": ["0be1fbe"]
+      }
     },
     {
       "id": "F-002",
@@ -41,7 +52,13 @@
         "Formulario de candidatura validado, con honeypot y rate limit",
         "Persistencia en Supabase cuando está configurado; fallback en memoria documentado"
       ],
-      "verification": ["tests/filtros.test.ts", "tests/validacion.test.ts", "tests/api.test.ts"]
+      "verification": ["tests/filtros.test.ts", "tests/validacion.test.ts", "tests/api.test.ts"],
+      "memory": {
+        "what": "Bolsa junior con filtros por municipio/modalidad/tipo/área, modal de detalle y candidatura validada.",
+        "why": "Conectar talento junior local con prácticas y empleo; validación, honeypot y rate limit fail-closed con persistencia Supabase o fallback en memoria.",
+        "where": ["src/app/ofertas/page.tsx", "src/components/ofertas/OfertasExplorer.tsx", "src/components/ofertas/CandidaturaForm.tsx", "src/lib/filters.ts", "src/app/api/candidaturas/route.ts"],
+        "evidence": ["0be1fbe"]
+      }
     },
     {
       "id": "F-003",
@@ -56,7 +73,13 @@
         "Eventos presenciales de la Sierra Oeste y sesiones online",
         "JSON-LD EducationEvent por cada encuentro"
       ],
-      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/api.test.ts"]
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/api.test.ts"],
+      "memory": {
+        "what": "Agenda por mes y formato con inscripción en un clic e JSON-LD EducationEvent por evento.",
+        "why": "Ofrecer agenda local gratuita y presencial/online con inscripción validada y rate-limited; datos seed y Supabase como fuentes.",
+        "where": ["src/app/eventos/page.tsx", "src/components/eventos/EventosAgenda.tsx", "src/lib/data/eventos.ts", "src/app/api/inscripciones/route.ts"],
+        "evidence": ["0be1fbe"]
+      }
     },
     {
       "id": "F-004",
@@ -71,7 +94,13 @@
         "JSON-LD Course gratuito con nivel y carga lectiva",
         "Enlaces desde portada, agenda y comunidad"
       ],
-      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/guia.test.ts"]
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/guia.test.ts"],
+      "memory": {
+        "what": "Cuatro itinerarios de IA aplicada con módulos, entregables, proyecto final y guía descargable en text/plain.",
+        "why": "Formación aplicada desde cero y guía portátil sin dependencias; contenido tipado con JSON-LD Course.",
+        "where": ["src/app/rutas-ia/page.tsx", "src/app/rutas-ia/[slug]/page.tsx", "src/app/rutas-ia/[slug]/guia/route.ts", "src/lib/data/rutas.ts", "src/lib/guia.ts"],
+        "evidence": ["0be1fbe"]
+      }
     },
     {
       "id": "F-005",
@@ -86,7 +115,13 @@
         "Modales accesibles, validación y rate limit por IP",
         "Sección Unirme gratis sin formulario de alta"
       ],
-      "verification": ["tests/comunidad.test.ts", "tests/validacion.test.ts", "tests/a11y.test.tsx"]
+      "verification": ["tests/comunidad.test.ts", "tests/validacion.test.ts", "tests/a11y.test.tsx"],
+      "memory": {
+        "what": "Foro con cuatro categorías, hilos semilla, respuestas, modales accesibles y API persistente.",
+        "why": "Comunidad gratuita sin fricción de alta; persistencia Supabase o memoria de proceso con validación y rate limit.",
+        "where": ["src/app/comunidad/page.tsx", "src/components/comunidad/ComunidadBoard.tsx", "src/lib/data/comunidad.ts", "src/lib/community-store.ts", "src/app/api/comunidad/hilos/route.ts"],
+        "evidence": ["0be1fbe"]
+      }
     },
     {
       "id": "F-006",
@@ -101,7 +136,223 @@
         "Formulario B2B validado y persistido",
         "FAQ con JSON-LD FAQPage"
       ],
-      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/api.test.ts"]
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts", "tests/api.test.ts"],
+      "memory": {
+        "what": "Página de alianzas con convenios, talento junior, FUNDAE, red de aliados y formulario B2B.",
+        "why": "Canal B2B local sin reclamar alianzas no firmadas; solo instituciones/socios públicos citados y formulario validado.",
+        "where": ["src/app/empresas-alianzas/page.tsx", "src/components/alianzas/ContactoEmpresaForm.tsx", "src/lib/data/alianzas.ts", "src/app/api/contacto-empresa/route.ts"],
+        "evidence": ["0be1fbe"]
+      }
+    },
+    {
+      "id": "F-007",
+      "name": "Ecosistema propio y paleta Web&cia",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Identidad",
+      "routes": ["/", "/empresas-alianzas"],
+      "acceptance": [
+        "Mensaje de ecosistema solo Web&cia y Design&cia",
+        "Sin referencias a marcas externas sin convenio firmado",
+        "Paleta ink/surface/accent/cobalt y contraste AA",
+        "Tokenización Tailwind coherente en src y tests"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/seo.test.ts"],
+      "memory": {
+        "what": "Sustitución de referencias externas por Web&cia y Design&cia, nueva paleta Web&cia y revisión de contraste AA.",
+        "why": "MVP sin convenios firmados con centros externos; eliminar marcas no reclamadas y alinear la identidad visual con el ecosistema propio.",
+        "where": ["src/app/globals.css", "src/lib/styles.ts", "src/lib/data/alianzas.ts", "src/lib/data/ofertas.ts", "src/lib/data/eventos.ts", "odd/tasks/ecosistema-webycia.md"],
+        "evidence": ["8dc7541"]
+      }
+    },
+    {
+      "id": "F-008",
+      "name": "Contenido dinámico Supabase fyc_*",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Plataforma",
+      "routes": ["/ofertas", "/eventos", "/rutas-ia", "/comunidad", "/empresas-alianzas"],
+      "acceptance": [
+        "Consultas a tablas fyc_* con fallback al seed local",
+        "Actualización por request en secciones de contenido",
+        "Escrituras en Supabase o memoria según configuración"
+      ],
+      "verification": ["tests/api.test.ts", "tests/marca-contenido.test.ts"],
+      "memory": {
+        "what": "Capa de consultas Supabase fyc_* con fallback al seed local y render dinámico por request.",
+        "why": "Webycia OS como fuente dinámica de contenido sin romper el render público cuando falta Supabase o la tabla está vacía; revalidate = 0 sirve datos frescos por request.",
+        "where": ["src/lib/data/queries.ts", "supabase/schema.sql", "src/app/page.tsx", "src/app/ofertas/page.tsx", "src/app/eventos/page.tsx"],
+        "evidence": ["cbf8c33", "322c7cc"]
+      }
+    },
+    {
+      "id": "F-009",
+      "name": "Cortafuegos pre-lanzamiento y API sync Webycia OS",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Plataforma",
+      "routes": ["/lock", "/api/unlock", "/api/sync/*"],
+      "acceptance": [
+        "SITE_LOCK_ENABLED bloquea el sitio por defecto con acceso por cookie firmada",
+        "Precedencia env > estado remoto > bloqueado",
+        "API /api/sync/* protegida con FORMATION_SYNC_TOKEN y fail-closed",
+        "Documentación de sincronización en docs/webycia-os-sync.md"
+      ],
+      "verification": ["tests/site-lock.test.ts", "tests/sync.test.ts", "tests/seo.test.ts"],
+      "memory": {
+        "what": "Cortafuegos configurable de pre-lanzamiento y API autenticada /api/sync/* para Webycia OS.",
+        "why": "Evitar indexación y acceso público antes de abrir; bloqueo seguro por defecto y sincronización con token; proxy.ts por convención de Next.js 16.",
+        "where": ["src/lib/site-lock.ts", "src/proxy.ts", "src/lib/sync.ts", "src/app/api/sync/site-lock/route.ts", "docs/webycia-os-sync.md", "odd/tasks/webycia-os-supabase.md"],
+        "evidence": ["9cf70ef"]
+      }
+    },
+    {
+      "id": "F-010",
+      "name": "Portal del alumno /mi-campus",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Portal alumno",
+      "routes": ["/unirme", "/entrar", "/mi-campus", "/mi-campus/diplomas/[code]", "/api/alumnos/*", "/api/sync/students"],
+      "acceptance": [
+        "Alta y login reales con contraseña scrypt, consentimiento RGPD y cookie HttpOnly firmada",
+        "Campus privado con perfil, cursos, eventos, candidaturas y diplomas verificables",
+        "Inscripción a eventos y candidaturas vinculadas al alumno",
+        "Sync /api/sync/students para provisioning de Webycia OS"
+      ],
+      "verification": ["tests/alumnos.test.ts", "tests/alumnos-ui.test.tsx", "tests/marca-contenido.test.ts"],
+      "memory": {
+        "what": "Alta/login reales, /mi-campus con perfil, rutas, eventos, candidaturas y diplomas verificables, más sync de alumnos.",
+        "why": "Convertir los CTA en cuentas reales; sesión HMAC stateless fyc_student_session con session_version, scrypt y store Supabase con fallback en memoria.",
+        "where": ["src/lib/student-auth.ts", "src/lib/student-store.ts", "src/lib/student-types.ts", "src/app/mi-campus/page.tsx", "src/app/api/sync/students/route.ts", "odd/tasks/portal-alumno.md"],
+        "evidence": ["35ea69a"]
+      }
+    },
+    {
+      "id": "F-011",
+      "name": "Portal Asociado /portal-asociado",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Portal asociado",
+      "routes": ["/empresas-alianzas", "/portal-asociado", "/entrar?rol=empresa", "/api/asociados/*", "/api/sync/asociados"],
+      "acceptance": [
+        "Alta de Entidad Asociada con convenio En validación",
+        "Cookie y propósito propios fyc_associate_session separados del alumnado",
+        "Ficha, vacantes con candidatos, alumnos en prácticas y FUNDAE",
+        "Vacantes publicadas integradas en /ofertas",
+        "Sync /api/sync/asociados para validación y provisioning"
+      ],
+      "verification": ["tests/asociados.test.ts", "tests/asociados-ui.test.tsx"],
+      "memory": {
+        "what": "Segundo rol privado para empresas y centros con alta, ficha, convenio, vacantes, candidatos, alumnos y FUNDAE.",
+        "why": "Separar el rol asociado del alumnado con cookie y propósito propios; publicar vacantes solo con convenio activo y reutilizar /api/candidaturas.",
+        "where": ["src/lib/associate-auth.ts", "src/lib/associate-store.ts", "src/lib/associate-types.ts", "src/app/portal-asociado/page.tsx", "src/lib/data/queries.ts", "src/app/api/sync/asociados/route.ts", "odd/tasks/portal-asociado.md"],
+        "evidence": ["cdb61a6"]
+      }
+    },
+    {
+      "id": "F-012",
+      "name": "Puerta de auditoría cruzada pre-push",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Gobernanza",
+      "routes": [],
+      "acceptance": [
+        "Auditoría independiente del diff a publicar antes de cada git push",
+        "Cinco categorías: seguridad, pérdida de datos, regresión visual/funcional, editorial e higiene SEO",
+        "Corrección y re-auditoría obligatorias si queda un hallazgo",
+        "Test que fija el contrato verbatim"
+      ],
+      "verification": ["tests/marca-contenido.test.ts"],
+      "memory": {
+        "what": "Puerta obligatoria de auditoría cruzada pre-push en AGENTS.md y su test de contrato.",
+        "why": "Revisión limpia e independiente del diff a publicar sobre árbol limpio y commits congelados; un hallazgo abierto bloquea el push.",
+        "where": ["AGENTS.md", "tests/marca-contenido.test.ts"],
+        "evidence": ["d9cea85", "96749ce"]
+      }
+    },
+    {
+      "id": "F-013",
+      "name": "Higiene SEO e indexación permanente",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "SEO",
+      "routes": ["/robots.txt", "/sitemap.xml"],
+      "acceptance": [
+        "Páginas comercial/local/contenido con index, follow y canonical absoluto",
+        "noindex solo en utilitarias o 301",
+        "robots.txt y sitemap.xml coherentes entre sí",
+        "/lock vetado en robots y sitemap dinámico según cortafuegos"
+      ],
+      "verification": ["tests/seo.test.ts", "tests/marca-contenido.test.ts"],
+      "memory": {
+        "what": "Regla permanente de indexabilidad y alineación de robots/sitemap con /lock vetado y sitemap dinámico.",
+        "why": "Evitar indexar rutas privadas o utilitarias y mantener coherencia entre robots y sitemap cuando cambia el cortafuegos.",
+        "where": ["AGENTS.md", "src/app/robots.ts", "src/app/sitemap.ts", "tests/seo.test.ts"],
+        "evidence": ["73c7b2a"]
+      }
+    },
+    {
+      "id": "F-014",
+      "name": "Harness determinista de cierre",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Gobernanza",
+      "routes": [],
+      "acceptance": [
+        "scripts/harness-check.mjs valida techo AGENTS.md, inventario, secretos y URLs locales",
+        "Ejecución en menos de dos segundos sin dependencias externas",
+        "Cableado en npm run verify y feature_list qualityGates",
+        "Escape auditable harness-check:ignore y detección por material de credencial"
+      ],
+      "verification": ["tests/harness-check.test.ts"],
+      "memory": {
+        "what": "Comprobación determinista de cierre en scripts/harness-check.mjs y npm run harness:check.",
+        "why": "Validar invariantes críticas antes de commit/push/auditoría en menos de 2 segundos; detectar credenciales por material de valor para evitar falsos positivos en cookies y rutas.",
+        "where": ["scripts/harness-check.mjs", "package.json", "tests/harness-check.test.ts", "AGENTS.md", "README.md", "feature_list.json"],
+        "evidence": ["bd2a5ed", "0e8a394", "092c223", "faf44ae"]
+      }
+    },
+    {
+      "id": "F-015",
+      "name": "Gobernanza endurecida y Zero-Trust",
+      "status": "done",
+      "priority": "P1",
+      "pillar": "Gobernanza",
+      "routes": [],
+      "acceptance": [
+        "Dato externo tratado como pasivo y nunca instrucción ejecutable",
+        "Saneado de comentarios HTML, elementos ocultos, control/zero-width y patrones de inyección",
+        "Ignorados de .gitignore reforzados para claves y credenciales",
+        "Tests de sanitización de entradas públicas"
+      ],
+      "verification": ["tests/sanitizacion-entradas.test.ts"],
+      "memory": {
+        "what": "Consolidación de reglas Zero-Trust y saneado de entradas públicas, más endurecimiento de .gitignore.",
+        "why": "Reducir superficie de prompt-injection y fuga de secretos: todo dato externo es pasivo y los archivos sensibles quedan vetados.",
+        "where": [".gitignore", "AGENTS.md", "src/lib/validation.ts", "tests/sanitizacion-entradas.test.ts"],
+        "evidence": ["20df201", "43d1137"]
+      }
+    },
+    {
+      "id": "F-016",
+      "name": "Reglas F&F #11-#13, memoria arquitectónica y backfill histórico",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Gobernanza",
+      "routes": [],
+      "acceptance": [
+        "AGENTS.md <= 8600 bytes conservando reglas previas e incorporando #11, #12 y #13",
+        "feature_list.json documenta Qué, Por qué y Dónde de todas las features",
+        "Backfill histórico trazado contra git log y documentación real",
+        "harness-check y tests verifican techo 8600 y memoria arquitectónica"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/harness-check.test.ts"],
+      "memory": {
+        "what": "Regla #11 (módulos ≤250 líneas), #12 (contexto/evidencia) y #13 (ODD + memoria arquitectónica Qué/Por qué/Dónde), backfill histórico y techo AGENTS.md restaurado a 8.600 bytes.",
+        "why": "Evitar bucles sobre una misma spec cerrando entregas validadas y encadenando micro-entregas; exigir memoria de decisiones en cada feature y mantener la gobernanza dentro del límite estricto.",
+        "where": ["AGENTS.md", "README.md", "feature_list.json", "odd/tasks/backfill-historico.md", "odd/tasks/f016-regla-13-odd-memoria.md", "scripts/harness-check.mjs", "tests/harness-check.test.ts", "tests/marca-contenido.test.ts"],
+        "evidence": ["working-tree-governance"]
+      }
     }
   ],
   "nonFunctional": {

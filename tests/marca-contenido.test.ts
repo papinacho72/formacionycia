@@ -80,6 +80,32 @@ describe("gobernanza del repositorio", () => {
     expect(size).toBeLessThanOrEqual(8600);
   });
 
+  it("AGENTS.md fija la Regla Fast & Furious #13 (ODD y memoria arquitectónica)", () => {
+    const agents = read("AGENTS.md");
+    expect(agents).toContain("Regla Fast & Furious #13");
+    expect(agents).toContain("Flujo Orgánico (ODD)");
+    expect(agents).toContain("Memoria Persistente de Decisiones Arquitectónicas");
+    expect(agents).toContain("F-166");
+    expect(agents).toContain("F-xxx+1");
+    expect(agents).toContain("**Qué**");
+    expect(agents).toContain("**Por qué**");
+    expect(agents).toContain("**Dónde**");
+    expect(agents).toContain("Backfill histórico");
+    expect(agents).toContain("Regla Fast & Furious #11");
+    expect(agents).toContain("Regla Fast & Furious #12");
+  });
+
+  it("existe el backfill histórico con Qué, Por qué y Dónde trazables", () => {
+    const backfill = read("odd/tasks/backfill-historico.md");
+    expect(backfill).toContain("**Qué:**");
+    expect(backfill).toContain("**Por qué:**");
+    expect(backfill).toContain("**Dónde:**");
+    for (const sha of ["0be1fbe", "8dc7541", "9cf70ef", "35ea69a", "cdb61a6", "73c7b2a"]) {
+      expect(backfill).toContain(sha);
+    }
+    expect(read("odd/tasks/f016-regla-13-odd-memoria.md")).toContain("Regla Fast & Furious #13");
+  });
+
   it("AGENTS.md contiene marca, arquitectura, puertas y seguridad", () => {
     const agents = read("AGENTS.md");
     for (const section of [
@@ -113,13 +139,46 @@ describe("gobernanza del repositorio", () => {
     );
   });
 
-  it("feature_list.json mantiene F-001 a F-006", () => {
+  it("feature_list.json registra F-001 a F-016 con memoria Qué/Por qué/Dónde", () => {
     const inventory = JSON.parse(read("feature_list.json")) as {
-      features: Array<{ id: string; status: string; routes: string[] }>;
+      features: Array<{
+        id: string;
+        status: string;
+        routes: string[];
+        memory?: { what?: string; why?: string; where?: unknown };
+      }>;
     };
     const ids = inventory.features.map((feature) => feature.id);
-    expect(ids).toEqual(["F-001", "F-002", "F-003", "F-004", "F-005", "F-006"]);
+    expect(ids).toEqual([
+      "F-001",
+      "F-002",
+      "F-003",
+      "F-004",
+      "F-005",
+      "F-006",
+      "F-007",
+      "F-008",
+      "F-009",
+      "F-010",
+      "F-011",
+      "F-012",
+      "F-013",
+      "F-014",
+      "F-015",
+      "F-016",
+    ]);
     expect(inventory.features.every((feature) => feature.status === "done")).toBe(true);
+    for (const feature of inventory.features) {
+      expect(feature.memory?.what?.trim(), `${feature.id} what`).toBeTruthy();
+      expect(feature.memory?.why?.trim(), `${feature.id} why`).toBeTruthy();
+      const where = feature.memory?.where;
+      expect(
+        Array.isArray(where)
+          ? where.length > 0 && where.every((entry) => typeof entry === "string" && entry.trim())
+          : typeof where === "string" && where.trim(),
+        `${feature.id} where`,
+      ).toBeTruthy();
+    }
   });
 
   it("existe la bitácora fundacional con la petición original", () => {
