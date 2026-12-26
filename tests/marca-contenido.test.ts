@@ -106,6 +106,21 @@ describe("gobernanza del repositorio", () => {
     expect(agents).toContain("escalar");
   });
 
+  it("AGENTS.md fija la Regla Auditoría UX/UI de 5 Estados (Design&cia Standard)", () => {
+    const agents = read("AGENTS.md");
+    expect(agents).toContain("Regla Auditoría UX/UI de 5 Estados");
+    expect(agents).toContain("Design&cia Standard");
+    for (const estado of [
+      "1. Inicial",
+      "2. En uso",
+      "3. Vacío con CTA",
+      "4. Carga/Skeleton",
+      "5. Error humano con Reintentar",
+    ]) {
+      expect(agents).toContain(estado);
+    }
+  });
+
   it("existe el backfill histórico con Qué, Por qué y Dónde trazables", () => {
     const backfill = read("odd/tasks/backfill-historico.md");
     expect(backfill).toContain("**Qué:**");
@@ -150,7 +165,7 @@ describe("gobernanza del repositorio", () => {
     );
   });
 
-  it("feature_list.json registra F-001 a F-017 con memoria Qué/Por qué/Dónde", () => {
+  it("feature_list.json registra F-001 a F-018 con memoria Qué/Por qué/Dónde", () => {
     const inventory = JSON.parse(read("feature_list.json")) as {
       features: Array<{
         id: string;
@@ -178,6 +193,7 @@ describe("gobernanza del repositorio", () => {
       "F-015",
       "F-016",
       "F-017",
+      "F-018",
     ]);
     expect(inventory.features.every((feature) => feature.status === "done")).toBe(true);
     for (const feature of inventory.features) {

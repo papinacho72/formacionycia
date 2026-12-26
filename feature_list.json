@@ -374,6 +374,27 @@
         "where": ["AGENTS.md", "feature_list.json", "odd/tasks/f017-regla-2-strike-pivot.md", "tests/marca-contenido.test.ts"],
         "evidence": ["working-tree-governance"]
       }
+    },
+    {
+      "id": "F-018",
+      "name": "Regla Auditoría UX/UI de 5 Estados (Design&cia Standard)",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Gobernanza",
+      "routes": [],
+      "acceptance": [
+        "AGENTS.md incorpora la Regla Auditoría UX/UI de 5 Estados (Design&cia Standard) sin superar 8.600 bytes ni borrar reglas previas",
+        "Toda nueva pantalla o flujo interactivo verifica sus 5 estados: 1. Inicial, 2. En uso, 3. Vacío con CTA, 4. Carga/Skeleton y 5. Error humano con Reintentar",
+        "feature_list.json y odd/tasks documentan Qué, Por qué y Dónde del ajuste",
+        "Tests de contrato fijan la regla y el inventario F-001 a F-018"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/harness-check.test.ts"],
+      "memory": {
+        "what": "Regla Auditoría UX/UI de 5 Estados (Design&cia Standard) incorporada en AGENTS.md con compactación del contrato para mantener el techo de 8.600 bytes.",
+        "why": "Estandarizar la verificación de los cinco estados de toda pantalla o flujo interactivo (inicial, en uso, vacío con CTA, carga/skeleton y error humano con Reintentar) antes de considerarlo terminado; preservar todas las reglas previas dentro del límite estricto.",
+        "where": ["AGENTS.md", "feature_list.json", "odd/tasks/f018-auditoria-ux-ui-5-estados.md", "tests/marca-contenido.test.ts"],
+        "evidence": ["working-tree-governance"]
+      }
     }
   ],
   "nonFunctional": {
