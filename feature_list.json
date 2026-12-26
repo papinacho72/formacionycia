@@ -1,8 +1,8 @@
 {
   "project": "Formación&cia",
   "domain": "formacionycia.com",
-  "version": "1.2.0",
-  "updated": "2026-12-22",
+  "version": "1.3.0",
+  "updated": "2026-12-26",
   "owner": "Formación&cia · ecosistema Web&cia · Design&cia",
   "qualityGates": [
     "npm run typecheck",
@@ -351,6 +351,27 @@
         "what": "Regla #11 (módulos ≤250 líneas), #12 (contexto/evidencia) y #13 (ODD + memoria arquitectónica Qué/Por qué/Dónde), backfill histórico y techo AGENTS.md restaurado a 8.600 bytes.",
         "why": "Evitar bucles sobre una misma spec cerrando entregas validadas y encadenando micro-entregas; exigir memoria de decisiones en cada feature y mantener la gobernanza dentro del límite estricto.",
         "where": ["AGENTS.md", "README.md", "feature_list.json", "odd/tasks/backfill-historico.md", "odd/tasks/f016-regla-13-odd-memoria.md", "scripts/harness-check.mjs", "tests/harness-check.test.ts", "tests/marca-contenido.test.ts"],
+        "evidence": ["working-tree-governance"]
+      }
+    },
+    {
+      "id": "F-017",
+      "name": "Regla 2-Strike Pivot y pivote arquitectónico",
+      "status": "done",
+      "priority": "P0",
+      "pillar": "Gobernanza",
+      "routes": [],
+      "acceptance": [
+        "AGENTS.md incorpora la Regla 2-Strike Pivot sin superar 8.600 bytes ni borrar reglas previas",
+        "Si implementación, test o auditoría F-166 falla 2 veces consecutivas por la misma vía, se cambia de enfoque arquitectónico antes de insistir en el mismo parche o escalar",
+        "feature_list.json y odd/tasks documentan Qué, Por qué y Dónde del ajuste",
+        "Tests de contrato fijan la regla y el inventario F-001 a F-017"
+      ],
+      "verification": ["tests/marca-contenido.test.ts", "tests/harness-check.test.ts"],
+      "memory": {
+        "what": "Regla 2-Strike Pivot incorporada en AGENTS.md con compactación del contrato para mantener el techo de 8.600 bytes.",
+        "why": "Evitar bucles de parches ante dos fallos consecutivos por la misma vía y forzar un cambio de enfoque arquitectónico antes de escalar; preservar todas las reglas previas dentro del límite estricto.",
+        "where": ["AGENTS.md", "feature_list.json", "odd/tasks/f017-regla-2-strike-pivot.md", "tests/marca-contenido.test.ts"],
         "evidence": ["working-tree-governance"]
       }
     }

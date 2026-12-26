@@ -95,6 +95,17 @@ describe("gobernanza del repositorio", () => {
     expect(agents).toContain("Regla Fast & Furious #12");
   });
 
+  it("AGENTS.md fija la Regla 2-Strike Pivot ante dos fallos por la misma vía", () => {
+    const agents = read("AGENTS.md");
+    expect(agents).toContain("Regla 2-Strike Pivot");
+    expect(agents).toContain("F-166");
+    expect(agents).toContain("2 veces consecutivas");
+    expect(agents).toContain("enfoque arquitectónico");
+    expect(agents).toContain("alternativa");
+    expect(agents).toContain("mismo parche");
+    expect(agents).toContain("escalar");
+  });
+
   it("existe el backfill histórico con Qué, Por qué y Dónde trazables", () => {
     const backfill = read("odd/tasks/backfill-historico.md");
     expect(backfill).toContain("**Qué:**");
@@ -139,7 +150,7 @@ describe("gobernanza del repositorio", () => {
     );
   });
 
-  it("feature_list.json registra F-001 a F-016 con memoria Qué/Por qué/Dónde", () => {
+  it("feature_list.json registra F-001 a F-017 con memoria Qué/Por qué/Dónde", () => {
     const inventory = JSON.parse(read("feature_list.json")) as {
       features: Array<{
         id: string;
@@ -166,6 +177,7 @@ describe("gobernanza del repositorio", () => {
       "F-014",
       "F-015",
       "F-016",
+      "F-017",
     ]);
     expect(inventory.features.every((feature) => feature.status === "done")).toBe(true);
     for (const feature of inventory.features) {
